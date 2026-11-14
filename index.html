@@ -2,425 +2,421 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Life OS">
-<title>Kamil's Life OS v19</title>
+<meta name="theme-color" content="#F7F5F0">
+<title>Kamil's Life OS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg:#F7F5F0;--surface:#FFFFFF;--surface2:#F0EDE8;
-  --border:rgba(0,0,0,0.08);--border-med:rgba(0,0,0,0.14);
-  --text:#1A1A18;--text2:#6B6860;--text3:#A8A59E;
+  --border:rgba(0,0,0,0.08);--border-med:rgba(0,0,0,0.16);
+  --text:#1A1A18;--text2:#5F5C55;--text3:#8C887F;
   --mov:#0F6E56;--mov-bg:#E1F5EE;
-  --radius:14px;--radius-sm:8px;
+  --warn:#8A560F;--warn-bg:#FAEEDA;--danger:#A8452B;--danger-bg:#FBEAE5;
+  --radius:14px;--radius-sm:8px;--col:720px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:90px}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--mov);outline-offset:2px}
 
-.topbar{position:sticky;top:0;z-index:100;background:rgba(247,245,240,0.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:12px 20px 10px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.topbar-brand{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
-.topbar-title{font-family:'DM Serif Display',serif;font-size:17px;color:var(--text)}
-.topbar-date{font-size:11px;color:var(--text3)}
+/* ── FRAME ─────────────────────────────────────────────────────────────── */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(247,245,240,0.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:0.5px solid var(--border);padding-top:env(safe-area-inset-top)}
+.topbar-in{max-width:var(--col);margin:0 auto;padding:10px 20px 9px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.topbar-brand{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--text)}
+.topbar-right{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
+.topbar-date{font-size:12px;color:var(--text3);white-space:nowrap}
+.icon-btn{width:34px;height:34px;border-radius:50%;border:none;background:transparent;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
+.icon-btn:active{background:var(--surface2)}
+.icon-btn svg{width:19px;height:19px;stroke:var(--text2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn .dot{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#BA7517}
 
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(247,245,240,0.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:0.5px solid var(--border);display:flex;padding:8px 0 env(safe-area-inset-bottom)}
-.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;cursor:pointer;border:none;background:none;font-family:'DM Sans',sans-serif}
-.nav-icon{width:22px;height:22px;display:flex;align-items:center;justify-content:center}
-.nav-icon svg{width:20px;height:20px;stroke:var(--text3);fill:none;stroke-width:1.5;stroke-linecap:round;transition:stroke .15s}
-.nav-label{font-size:10px;font-weight:500;color:var(--text3);letter-spacing:.03em;transition:color .15s}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(247,245,240,0.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:0.5px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+.bottom-nav-in{max-width:var(--col);margin:0 auto;display:flex;padding:6px 0 4px}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;border:none;background:none;position:relative}
+.nav-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;position:relative}
+.nav-icon svg{width:21px;height:21px;stroke:var(--text3);fill:none;stroke-width:1.5;stroke-linecap:round;transition:stroke .15s}
+.nav-label{font-size:11px;font-weight:500;color:var(--text3);letter-spacing:.02em;transition:color .15s}
 .nav-item.on .nav-icon svg{stroke:var(--text)}
 .nav-item.on .nav-label{color:var(--text)}
+.nav-dot{position:absolute;top:-1px;right:-4px;width:8px;height:8px;border-radius:50%;background:#BA7517;border:1.5px solid var(--bg);display:none}
+.nav-dot.on{display:block}
 
-.page{display:none;padding:20px}
+.page{display:none;padding:20px;max-width:var(--col);margin:0 auto}
 .page.on{display:block}
-.page-title{font-family:'DM Serif Display',serif;font-size:26px;color:var(--text);margin-bottom:4px}
-.page-sub{font-size:13px;color:var(--text2);margin-bottom:20px}
-.sl{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);margin-bottom:12px}
-
+.page-title{font-family:'DM Serif Display',serif;font-size:28px;color:var(--text);margin-bottom:4px;line-height:1.15}
+.page-sub{font-size:14px;color:var(--text2);margin-bottom:18px}
+.sl{font-size:11px;font-weight:500;letter-spacing:.11em;text-transform:uppercase;color:var(--text3);margin:22px 0 11px}
+.sl:first-child{margin-top:0}
 .card{background:var(--surface);border-radius:var(--radius);border:0.5px solid var(--border);overflow:hidden;margin-bottom:12px}
+.card-body{padding:14px 16px}
+.empty-hint{font-size:13px;color:var(--text3);line-height:1.6}
 
-.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-.cat-card{background:var(--surface);border-radius:var(--radius);border:0.5px solid var(--border);padding:14px;cursor:pointer;transition:all .15s;position:relative;overflow:hidden}
+/* ── BUTTONS & FIELDS ──────────────────────────────────────────────────── */
+.btn{width:100%;padding:14px;border-radius:var(--radius-sm);font-size:15px;font-weight:500;border:0.5px solid transparent}
+.btn:active{opacity:.82}
+.btn-primary{background:var(--text);color:var(--surface)}
+.btn-ghost{background:transparent;color:var(--text2);border-color:var(--border-med)}
+.btn-danger{background:transparent;color:var(--danger);border-color:rgba(168,69,43,0.3)}
+.btn-sm{width:auto;padding:9px 14px;font-size:13px;border-radius:var(--radius-sm);white-space:nowrap}
+.field{width:100%;font-size:16px;padding:11px 12px;border:0.5px solid var(--border-med);border-radius:var(--radius-sm);background:var(--surface);line-height:1.45}
+.field:focus{outline:none;border-color:var(--text3)}
+textarea.field{resize:vertical;min-height:76px}
+.fl{display:block;font-size:11px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--text3);margin:14px 0 6px}
+.chips{display:flex;gap:7px}
+.chip{flex:1;padding:10px 6px;border-radius:var(--radius-sm);border:0.5px solid var(--border-med);background:var(--surface);color:var(--text2);font-size:13px}
+.chip.on{color:#fff;font-weight:500}
+
+/* ── HOME: PULSE + BANNER + GRID ───────────────────────────────────────── */
+.pulse-row{display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:10px;padding:9px 0}
+.pulse-name{font-size:14px;font-weight:500;color:var(--text)}
+.pulse-bar{height:5px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.pulse-bar>div{height:100%;background:var(--mov);border-radius:3px;transition:width .4s}
+.pulse-meta{font-size:12px;color:var(--text2);text-align:right;white-space:nowrap}
+.pulse-meta b{font-weight:500;color:var(--text)}
+.pulse-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:0.5px solid var(--border);margin-top:6px;padding-top:12px}
+.pulse-foot-t{font-size:13px;color:var(--text2);line-height:1.4}
+.pulse-foot-t b{font-weight:500;color:var(--text)}
+
+.review-banner{background:var(--surface);border:0.5px solid var(--border-med);border-left:3px solid #BA7517;border-radius:var(--radius-sm);padding:13px 14px;margin-bottom:12px}
+.rvb-title{font-size:15px;font-weight:500;color:var(--text);line-height:1.4}
+.rvb-sub{font-size:12.5px;color:var(--text2);margin-top:3px;line-height:1.5}
+.rvb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.rvb-chip{font-size:13px;font-weight:500;padding:8px 13px;border-radius:999px;background:var(--warn-bg);color:var(--warn);border:0.5px solid rgba(186,117,23,0.3)}
+.rvb-chip:active{transform:scale(0.97)}
+
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:640px){.cat-grid{grid-template-columns:repeat(4,1fr)}}
+.cat-card{background:var(--surface);border-radius:var(--radius);border:0.5px solid var(--border);padding:15px 14px 13px;text-align:left;position:relative;overflow:hidden;transition:transform .12s}
 .cat-card:active{transform:scale(0.98)}
 .cat-accent{position:absolute;top:0;left:0;width:100%;height:3px}
-.cat-num{font-size:10px;color:var(--text3);margin-bottom:4px;font-weight:500}
-.cat-name{font-size:14px;font-weight:500;color:var(--text);margin-bottom:2px}
-.cat-theme{font-size:11px;color:var(--text2)}
-.cat-prog{display:flex;gap:2px;margin-top:10px;flex-wrap:wrap}
-.cpd{width:6px;height:6px;border-radius:50%;background:var(--border-med)}
-.cpd.done{background:var(--mov)}
-.cat-frac{font-size:10px;color:var(--text3);margin-top:5px}
+.cat-num{font-size:11px;color:var(--text3);margin-bottom:4px;font-weight:500}
+.cat-name{font-size:15px;font-weight:500;color:var(--text);margin-bottom:2px}
+.cat-theme{font-size:12px;color:var(--text2);margin-bottom:11px;line-height:1.35}
+.cat-line{display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:7px;margin-top:6px}
+.cat-line span{font-size:10.5px;font-weight:500;color:var(--text3)}
+.cat-line .cl-bar{height:4px;background:var(--surface2);border-radius:2px;overflow:hidden}
+.cat-line .cl-bar>div{height:100%;border-radius:2px}
+.cat-line em{font-style:normal;font-size:11px;color:var(--text2);min-width:26px;text-align:right}
 
-.detail-header{display:flex;gap:12px;align-items:flex-start;padding:16px;border-bottom:0.5px solid var(--border)}
-.detail-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-.detail-name{font-size:17px;font-weight:500;color:var(--text)}
-.detail-theme{font-size:12px;color:var(--text2);margin-top:2px}
-
-.info-block{padding:14px 16px;border-bottom:0.5px solid var(--border)}
-.info-lbl{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:7px}
-.info-txt{font-size:13px;color:var(--text2);line-height:1.65}
-.info-txt.it{font-style:italic}
+/* ── AREA DETAIL ───────────────────────────────────────────────────────── */
+.back-btn{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--text2);background:none;border:none;padding:6px 8px 6px 0;margin:-6px 0 10px}
+.detail-header{display:flex;gap:12px;align-items:center;padding:16px}
+.detail-icon{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.detail-name{font-size:18px;font-weight:500;color:var(--text)}
+.detail-theme{font-size:13px;color:var(--text2);margin-top:1px}
+.detail-nav{margin-left:auto;display:flex;gap:2px}
+.detail-nav button{width:34px;height:34px;border-radius:50%;border:0.5px solid var(--border);background:var(--surface);font-size:17px;color:var(--text2);line-height:1}
+.about{padding:0 16px 12px}
+.about-vision{font-size:14px;color:var(--text2);line-height:1.6;font-style:italic}
+.about-vision.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.about-toggle{font-size:12.5px;font-weight:500;color:var(--text2);background:none;border:none;padding:8px 0 2px;text-decoration:underline;text-decoration-color:var(--border-med);text-underline-offset:3px}
+.info-block{padding:12px 0 0}
+.info-lbl{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+.info-txt{font-size:14px;color:var(--text2);line-height:1.65}
 .tags-wrap{display:flex;flex-wrap:wrap;gap:5px}
-.tag{font-size:11px;padding:3px 9px;border-radius:12px;font-weight:500}
+.tag{font-size:12px;padding:4px 10px;border-radius:12px;font-weight:500}
 
-.period-tabs{display:flex;background:var(--surface2);border-radius:var(--radius-sm);padding:3px;gap:3px;margin:14px 16px}
-.ptab{flex:1;font-size:11px;font-weight:500;padding:6px 4px;text-align:center;border-radius:6px;cursor:pointer;color:var(--text3);border:none;background:transparent;font-family:'DM Sans',sans-serif;transition:all .15s}
-.ptab.on{background:var(--surface);color:var(--text);border:0.5px solid var(--border)}
-
-.goals-list{padding:0 16px 16px;display:flex;flex-direction:column;gap:8px}
-.goal-row{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);border:0.5px solid var(--border);background:var(--surface);cursor:pointer;transition:all .15s}
-.goal-row:active{background:var(--surface2)}
-.gcheck{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border-med);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.period-tabs{display:flex;background:var(--surface2);border-radius:var(--radius-sm);padding:3px;gap:3px;margin:4px 16px 14px}
+.ptab{flex:1;font-size:13px;font-weight:500;padding:8px 4px;text-align:center;border-radius:6px;color:var(--text2);border:0.5px solid transparent;background:transparent;transition:all .15s}
+.ptab.on{background:var(--surface);color:var(--text);border-color:var(--border)}
+.gsec{padding:0 16px 16px}
+.gsec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.gsec-title{font-size:16px;font-weight:500;color:var(--text)}
+.gsec-left{font-size:12px;color:var(--text3)}
+.gbar{height:5px;background:var(--surface2);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.gbar>div{height:100%;border-radius:3px;transition:width .4s}
+.gsum{font-size:12px;color:var(--text2);margin-bottom:12px}
+.glist{display:flex;flex-direction:column;gap:7px}
+.grow{display:flex;align-items:flex-start;gap:4px;border-radius:var(--radius-sm);border:0.5px solid var(--border);background:var(--surface)}
+.gcheck-btn{padding:11px 6px 11px 12px;background:none;border:none;flex-shrink:0}
+.gcheck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border-med);display:flex;align-items:center;justify-content:center;transition:all .2s}
 .gcheck.on{background:var(--mov);border-color:var(--mov)}
-.gcheck.on::after{content:'';display:block;width:5px;height:9px;border-right:2px solid white;border-bottom:2px solid white;transform:rotate(45deg) translate(-1px,-1px)}
-.gtext{font-size:13px;color:var(--text);line-height:1.5;flex:1}
-.gtext.done{color:var(--text3);text-decoration:line-through}
-.fiveyear-box{margin:0 16px 16px;background:var(--surface2);border-radius:var(--radius-sm);padding:12px 14px;font-size:13px;color:var(--text2);line-height:1.7;border-left:2px solid var(--border-med)}
-
-.metric-goal{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:var(--radius-sm);border:0.5px solid var(--border);background:var(--surface)}
-.metric-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.metric-lbl{font-size:13px;color:var(--text);flex:1}
-.metric-inp{font-size:14px;font-weight:500;width:110px;padding:5px 8px;border:0.5px solid var(--border-med);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);font-family:'DM Sans',sans-serif;text-align:right}
+.gcheck.on::after{content:'';display:block;width:5px;height:10px;border-right:2px solid white;border-bottom:2px solid white;transform:rotate(45deg) translate(-1px,-1px)}
+.gtext{flex:1;min-width:0;text-align:left;background:none;border:none;font-size:15px;color:var(--text);line-height:1.45;padding:11px 12px 11px 4px}
+div.gtext{cursor:default}
+.grow.done .gtext{color:var(--text3);text-decoration:line-through}
+.gmeta{display:inline-block;font-size:10.5px;font-weight:500;letter-spacing:.04em;color:var(--text3);margin-left:6px;text-decoration:none;white-space:nowrap}
+.gmeta.cf{color:var(--warn);background:var(--warn-bg);border-radius:999px;padding:1px 7px}
+.mrow{border-radius:var(--radius-sm);border:0.5px solid var(--border);background:var(--surface);padding:10px 12px}
+.mtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mtop .gtext{padding:2px 0}
+.metric-inp{font-size:16px;font-weight:500;width:118px;padding:6px 9px;border:0.5px solid var(--border-med);border-radius:var(--radius-sm);background:var(--surface2);text-align:right;flex-shrink:0}
 .metric-inp:focus{outline:none;border-color:var(--mov)}
-.metric-prog{height:4px;background:var(--surface2);border-radius:2px;overflow:hidden}
-.metric-bar{height:100%;border-radius:2px;background:var(--mov);transition:width .4s ease}
-.metric-pct{font-size:10px;color:var(--text3);text-align:right;margin-top:3px}
+.metric-val{font-size:15px;font-weight:500;color:var(--text)}
+.mbar{height:4px;background:var(--surface2);border-radius:2px;overflow:hidden;margin-top:9px}
+.mbar>div{height:100%;border-radius:2px;transition:width .4s}
+.mpct{font-size:11.5px;color:var(--text3);margin-top:5px;display:flex;justify-content:space-between;gap:8px}
+.mpct .hit{color:var(--mov);font-weight:500}
+.add-row{display:flex;gap:8px;margin-top:10px}
+.add-row .field{padding:10px 12px;background:var(--surface2);border-color:var(--border)}
+.ghint{font-size:12px;color:var(--text3);margin-top:9px;line-height:1.5}
+.fiveyear-box{margin:0 16px 16px;background:var(--surface2);border-radius:var(--radius-sm);padding:14px 16px;font-size:14.5px;color:var(--text2);line-height:1.7;border-left:2px solid var(--border-med)}
+.pend{border-top:0.5px dashed var(--border-med);margin-top:18px;padding-top:14px}
+.pend-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.pend-title{font-size:14px;font-weight:500;color:var(--text)}
+.pending-tag{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);background:var(--warn-bg);border-radius:999px;padding:3px 8px;margin-left:6px;vertical-align:1px}
+.pend-frac{font-size:12px;color:var(--text3);white-space:nowrap}
 
+/* ── CHECK-IN ──────────────────────────────────────────────────────────── */
 .week-card{background:var(--surface);border-radius:var(--radius);border:0.5px solid var(--border);padding:14px;margin-bottom:10px}
-.week-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;gap:8px}
-.wcat-name{font-size:14px;font-weight:500;color:var(--text)}
-.wcat-theme{font-size:11px;color:var(--text2);margin-top:1px}
-.score-row{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:160px}
-.sbtn{width:28px;height:28px;border-radius:50%;border:0.5px solid var(--border-med);background:transparent;cursor:pointer;font-size:11px;font-weight:500;color:var(--text2);font-family:'DM Sans',sans-serif}
+.week-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.wcat-name{font-size:15px;font-weight:500;color:var(--text)}
+.wcat-theme{font-size:12px;color:var(--text2);margin-top:1px}
+.wlast{font-size:12px;color:var(--text3);white-space:nowrap}
+.score-row{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.sbtn{aspect-ratio:1;max-height:40px;border-radius:50%;border:0.5px solid var(--border-med);background:transparent;font-size:13px;font-weight:500;color:var(--text2);padding:0}
 .sbtn:active{transform:scale(0.92)}
 .sbtn.on{background:var(--text);color:var(--surface);border-color:var(--text)}
-.week-ta{width:100%;font-size:13px;padding:10px 12px;border:0.5px solid var(--border);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);font-family:'DM Sans',sans-serif;resize:none;min-height:72px;margin-top:10px;line-height:1.5}
-.week-ta:focus{outline:none;border-color:var(--border-med)}
+.week-ta{margin-top:10px;background:var(--surface2);border-color:var(--border);min-height:64px;font-size:16px}
 .parsed-metrics{margin-top:8px;display:flex;flex-wrap:wrap;gap:5px}
-.parsed-pill{font-size:11px;padding:3px 9px;border-radius:12px;background:var(--mov-bg);color:var(--mov);font-weight:500}
-.save-btn{width:100%;padding:14px;border-radius:var(--radius);background:var(--text);color:var(--surface);font-size:15px;font-weight:500;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:4px}
-.save-btn:active{opacity:0.8}
-.save-confirm{text-align:center;font-size:13px;color:var(--mov);margin-top:10px;font-weight:500;display:none}
+.parsed-pill{font-size:12px;padding:3px 9px;border-radius:12px;background:var(--mov-bg);color:var(--mov);font-weight:500}
+.week-done{display:flex;align-items:center;gap:8px;background:var(--mov-bg);color:var(--mov);border-radius:var(--radius-sm);padding:11px 13px;font-size:13.5px;font-weight:500;margin-bottom:12px;line-height:1.4}
+.week-note{font-size:12px;color:var(--text3);text-align:center;margin-top:10px;line-height:1.5}
 
-.mmm-horizon{background:var(--surface);border-radius:var(--radius);border:0.5px solid var(--border);margin-bottom:12px;overflow:hidden}
-.mmm-hhead{padding:14px 16px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.mmm-htitle{font-size:15px;font-weight:500;color:var(--text)}
-.mmm-hrange{font-size:11px;color:var(--text3)}
-.mmm-tabs{display:flex;border-bottom:0.5px solid var(--border)}
-.mct{flex:1;font-size:12px;font-weight:500;padding:10px 8px;text-align:center;cursor:pointer;color:var(--text3);border:none;background:transparent;font-family:'DM Sans',sans-serif;border-bottom:2px solid transparent}
-.mct.on{color:var(--text)}
-.mmm-entries{padding:12px 16px;display:flex;flex-direction:column;gap:7px;min-height:80px}
-.entry-pill{display:flex;align-items:flex-start;gap:8px;background:var(--surface2);border-radius:var(--radius-sm);padding:8px 10px}
-.entry-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px}
-.entry-t{font-size:13px;color:var(--text);line-height:1.45;flex:1}
-.entry-del{font-size:16px;color:var(--text3);cursor:pointer;background:none;border:none;flex-shrink:0;padding:0 2px;font-family:'DM Sans',sans-serif;line-height:1}
-.add-bar{display:flex;gap:8px;padding:0 16px 14px}
-.add-inp{flex:1;font-size:13px;padding:9px 12px;border:0.5px solid var(--border);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);font-family:'DM Sans',sans-serif}
-.add-inp:focus{outline:none;border-color:var(--border-med)}
-.add-btn-sm{font-size:13px;font-weight:500;padding:9px 14px;border-radius:var(--radius-sm);border:0.5px solid var(--border-med);background:transparent;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap}
-.add-btn-sm:active{background:var(--surface2)}
-.empty-hint{font-size:12px;color:var(--text3);font-style:italic}
+/* ── JOURNAL ───────────────────────────────────────────────────────────── */
+.mmm-hhead{padding:14px 16px 12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.mmm-htitle{font-size:16px;font-weight:500;color:var(--text)}
+.mmm-hsub{font-size:12px;color:var(--text3);margin-top:1px}
+.mmm-hrange{font-size:12px;color:var(--text3);white-space:nowrap}
+.mmm-tabs{display:flex;border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)}
+.mct{flex:1;font-size:13px;font-weight:500;padding:11px 6px 9px;text-align:center;color:var(--text3);border:none;background:transparent;border-bottom:2px solid transparent}
+.mct i{font-style:normal;font-weight:400;opacity:.75;margin-left:3px}
+.mmm-entries{padding:12px 16px 4px;display:flex;flex-direction:column;gap:7px}
+.entry-pill{display:flex;align-items:flex-start;gap:9px;background:var(--surface2);border-radius:var(--radius-sm);padding:9px 11px;border:none;text-align:left;width:100%}
+.entry-pill:active{background:#E8E4DD}
+.entry-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:8px}
+.entry-t{font-size:14.5px;color:var(--text);line-height:1.45;flex:1}
+.entry-p{font-size:10.5px;color:var(--text3);white-space:nowrap;margin-top:3px}
+.mmm-more{font-size:13px;color:var(--text2);background:none;border:none;padding:6px 0;text-align:left;text-decoration:underline;text-decoration-color:var(--border-med);text-underline-offset:3px}
+.add-bar{display:flex;gap:8px;padding:10px 16px 14px}
+.add-bar .field{padding:10px 12px;background:var(--surface2);border-color:var(--border)}
 
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
-.stat-card{background:var(--surface);border-radius:var(--radius-sm);padding:14px 12px;text-align:center;border:0.5px solid var(--border)}
-.stat-num{font-size:26px;font-weight:300;color:var(--text);font-family:'DM Serif Display',serif}
-.stat-label{font-size:10px;color:var(--text3);margin-top:3px;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
+/* ── REPORT ────────────────────────────────────────────────────────────── */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px}
+.stat-card{background:var(--surface);border-radius:var(--radius-sm);padding:14px 8px;text-align:center;border:0.5px solid var(--border)}
+.stat-num{font-size:27px;color:var(--text);font-family:'DM Serif Display',serif;line-height:1.1}
+.stat-label{font-size:10.5px;color:var(--text3);margin-top:5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
 .bar-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--border)}
 .bar-row:last-child{border-bottom:none}
-.bar-name{font-size:13px;color:var(--text);width:110px;flex-shrink:0;display:flex;align-items:center;gap:6px}
+.bar-name{font-size:14px;color:var(--text);width:128px;flex-shrink:0;display:flex;align-items:center;gap:7px}
 .bar-dot-sm{width:7px;height:7px;border-radius:50%;flex-shrink:0}
 .bar-wrap{flex:1;height:5px;background:var(--surface2);border-radius:3px;overflow:hidden}
 .bar-fill{height:100%;border-radius:3px;transition:width .5s ease}
-.bar-score{font-size:12px;font-weight:500;color:var(--text2);width:34px;text-align:right}
+.bar-score{font-size:13px;font-weight:500;color:var(--text2);width:44px;text-align:right;white-space:nowrap}
+.trend{display:flex;align-items:flex-end;gap:6px;height:74px;padding-top:6px}
+.trend-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.trend-bar{width:100%;max-width:34px;background:var(--mov);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}
+.trend-col.empty .trend-bar{background:var(--surface2)}
+.trend-v{font-size:11px;font-weight:500;color:var(--text2)}
+.trend-labels{display:flex;gap:6px;margin-top:5px}
+.trend-labels span{flex:1;text-align:center;font-size:10px;color:var(--text3)}
+.num-row{padding:10px 0;border-bottom:0.5px solid var(--border)}
+.num-row:last-child{border-bottom:none}
+.num-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:7px;font-size:14px;color:var(--text)}
+.num-top span:last-child{font-size:13px;color:var(--text2);white-space:nowrap}
+.num-top b{font-weight:500;color:var(--text)}
+.num-row .bar-wrap{flex:none}
+.rec-row{display:flex;align-items:center;gap:12px;padding:12px 0;border:none;border-bottom:0.5px solid var(--border);background:none;width:100%;text-align:left}
+.rec-row:last-child{border-bottom:none}
+.rec-pct{font-family:'DM Serif Display',serif;font-size:21px;color:var(--text);width:54px;flex-shrink:0}
+.rec-main{flex:1;min-width:0}
+.rec-title{font-size:14.5px;font-weight:500;color:var(--text)}
+.rec-note{font-size:12.5px;color:var(--text2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-arrow{color:var(--text3);font-size:18px}
+.hist-row{padding:10px 0;border-bottom:0.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hist-row:last-child{border-bottom:none}
 .myself-card{background:var(--surface);border-radius:var(--radius);border:0.5px solid var(--border);padding:14px 16px;margin-bottom:10px}
-.myself-horizon{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
-.myself-text{font-size:14px;color:var(--text);line-height:1.7;font-style:italic;font-family:'DM Serif Display',serif}
-.gen-btn{width:100%;padding:14px;border-radius:var(--radius);border:0.5px solid var(--border-med);background:transparent;color:var(--text);font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:4px}
-.gen-btn:active{background:var(--surface2)}
+.myself-horizon{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
+.myself-text{font-size:15px;color:var(--text);line-height:1.65;font-style:italic;font-family:'DM Serif Display',serif}
 
-.modal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(26,26,24,0.5);align-items:flex-end}
-.modal-overlay.on{display:flex}
-.modal-sheet{background:var(--surface);border-radius:var(--radius) var(--radius) 0 0;padding:24px 20px;padding-bottom:calc(24px + env(safe-area-inset-bottom));width:100%}
-.modal-title{font-size:17px;font-weight:500;color:var(--text);margin-bottom:6px}
-.modal-body{font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:20px}
-.modal-actions{display:flex;flex-direction:column;gap:8px}
-.modal-yes{padding:14px;border-radius:var(--radius-sm);background:var(--text);color:var(--surface);font-size:15px;font-weight:500;border:none;cursor:pointer;font-family:'DM Sans',sans-serif}
-.modal-skip{padding:14px;border-radius:var(--radius-sm);background:transparent;color:var(--text2);font-size:15px;border:0.5px solid var(--border-med);cursor:pointer;font-family:'DM Sans',sans-serif}
+/* ── SHEET + TOAST ─────────────────────────────────────────────────────── */
+.overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(26,26,24,0.5);align-items:flex-end;justify-content:center}
+.overlay.on{display:flex}
+.sheet{background:var(--surface);border-radius:18px 18px 0 0;padding:22px 20px;padding-bottom:calc(22px + env(safe-area-inset-bottom));width:100%;max-width:560px;max-height:88vh;overflow-y:auto}
+@media(min-width:640px){.overlay{align-items:center}.sheet{border-radius:18px}}
+.sheet-title{font-size:18px;font-weight:500;color:var(--text);margin-bottom:6px}
+.sheet-body{font-size:14.5px;color:var(--text2);line-height:1.6;margin-bottom:6px}
+.sheet-actions{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.switch-row{display:flex;align-items:flex-start;gap:12px;margin-top:16px;padding:12px;border-radius:var(--radius-sm);background:var(--surface2);cursor:pointer}
+.switch-row input{width:20px;height:20px;margin-top:1px;accent-color:var(--mov);flex-shrink:0}
+.switch-row b{display:block;font-size:14.5px;font-weight:500;color:var(--text)}
+.switch-row small{display:block;font-size:12.5px;color:var(--text2);margin-top:2px;line-height:1.45}
+.set-row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;border:none;border-bottom:0.5px solid var(--border);background:none;text-align:left}
+.set-row:last-of-type{border-bottom:none}
+.set-ic{width:36px;height:36px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.set-ic svg{width:17px;height:17px;stroke:var(--text2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.set-t{font-size:15px;font-weight:500;color:var(--text)}
+.set-d{font-size:12.5px;color:var(--text2);margin-top:2px;line-height:1.45}
+.set-note{font-size:12.5px;color:var(--text2);background:var(--surface2);border-radius:var(--radius-sm);padding:11px 12px;line-height:1.55;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:400;background:var(--text);color:var(--surface);border-radius:999px;padding:11px 16px;font-size:14px;display:flex;align-items:center;gap:14px;opacity:0;pointer-events:none;transition:all .22s;max-width:calc(100vw - 32px);box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{background:none;border:none;color:#9FE1CB;font-size:14px;font-weight:500;padding:0;white-space:nowrap}
 
-.rollover-banner{background:var(--mov-bg);border:0.5px solid var(--mov);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:16px;font-size:13px;color:var(--mov);line-height:1.6;display:none}
-.rollover-banner b{font-weight:500}
-
-/* ── MONTH REVIEW ─────────────────────────────────────────────────────── */
-.review-banner{background:var(--surface);border:0.5px solid var(--border-med);border-left:3px solid #BA7517;border-radius:var(--radius-sm);padding:13px 14px;margin-bottom:16px;display:none}
-.rvb-title{font-size:14px;font-weight:500;color:var(--text);line-height:1.4}
-.rvb-sub{font-size:11px;color:var(--text2);margin-top:3px;line-height:1.5}
-.rvb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
-.rvb-chip{font-size:12px;font-weight:500;padding:7px 12px;border-radius:999px;background:#FAEEDA;color:#8A560F;border:0.5px solid rgba(186,117,23,0.3);cursor:pointer;font-family:'DM Sans',sans-serif}
-.rvb-chip:active{transform:scale(0.97)}
-.pending-tag{display:inline-block;font-size:9px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#8A560F;background:#FAEEDA;border-radius:999px;padding:3px 8px}
-.rv-open-btn{width:100%;margin-top:10px;padding:11px;border-radius:var(--radius-sm);border:0.5px solid var(--border-med);background:transparent;color:var(--text);font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif}
-.rv-open-btn:active{background:var(--surface2)}
-
+/* ── PERIOD REVIEW ─────────────────────────────────────────────────────── */
 .review-overlay{display:none;position:fixed;inset:0;z-index:150;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .review-overlay.on{display:block}
-.rv-head{position:sticky;top:0;z-index:2;background:rgba(247,245,240,0.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:16px 20px 13px;border-bottom:0.5px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.rv-eyebrow{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
-.rv-month{font-family:'DM Serif Display',serif;font-size:24px;color:var(--text);line-height:1.15;margin-top:3px}
-.rv-x{font-size:22px;line-height:1;color:var(--text3);background:none;border:none;cursor:pointer;padding:2px 4px;flex-shrink:0}
-.rv-body{padding:20px 20px 40px}
-.rv-headline{display:flex;align-items:baseline;gap:9px;margin-bottom:16px}
-.rv-headline-num{font-family:'DM Serif Display',serif;font-size:38px;color:var(--text);line-height:1}
-.rv-headline-txt{font-size:13px;color:var(--text2);line-height:1.5}
-.rv-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:6px}
-.rv-row{display:flex;align-items:center;gap:9px;padding:7px 0}
+.rv-head{position:sticky;top:0;z-index:2;background:rgba(247,245,240,0.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:0.5px solid var(--border);padding-top:env(safe-area-inset-top)}
+.rv-head-in{max-width:var(--col);margin:0 auto;padding:14px 20px 12px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.rv-eyebrow{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
+.rv-month{font-family:'DM Serif Display',serif;font-size:25px;color:var(--text);line-height:1.15;margin-top:3px}
+.rv-x{font-size:24px;line-height:1;color:var(--text2);background:none;border:none;padding:4px 6px;flex-shrink:0}
+.rv-body{max-width:var(--col);margin:0 auto;padding:20px 20px calc(40px + env(safe-area-inset-bottom))}
+.rv-headline{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.rv-headline-num{font-family:'DM Serif Display',serif;font-size:40px;color:var(--text);line-height:1}
+.rv-headline-txt{font-size:14px;color:var(--text2);line-height:1.5}
+.rv-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:8px 16px;margin-bottom:6px}
+.rv-row{display:flex;align-items:center;gap:9px;padding:8px 0}
 .rv-row-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.rv-row-name{font-size:13px;color:var(--text);width:104px;flex-shrink:0}
+.rv-row-name{font-size:14px;color:var(--text);width:116px;flex-shrink:0}
 .rv-row-bar{flex:1;height:4px;background:var(--surface2);border-radius:2px;overflow:hidden}
-.rv-row-frac{font-size:11px;color:var(--text3);width:32px;text-align:right;flex-shrink:0}
-.rv-met{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:7px 0}
-.rv-met-l{font-size:13px;color:var(--text2)}
-.rv-met-v{font-size:13px;font-weight:500;color:var(--text);text-align:right}
-.rv-met-p{font-size:11px;font-weight:400;color:var(--text3)}
-.rv-empty{font-size:13px;color:var(--text3);line-height:1.6;padding:4px 0}
+.rv-row-frac{font-size:12px;color:var(--text2);width:36px;text-align:right;flex-shrink:0}
+.rv-met{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
+.rv-met-l{font-size:14px;color:var(--text);flex:1;min-width:0}
+.rv-met-l small{display:block;font-size:11.5px;color:var(--text3);margin-top:1px}
+.rv-empty{font-size:14px;color:var(--text3);line-height:1.6;padding:6px 0}
 .rv-quick{display:flex;gap:7px;margin-bottom:10px}
-.rv-quick button{flex:1;padding:8px;border-radius:var(--radius-sm);border:0.5px solid var(--border);background:var(--surface);color:var(--text2);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif}
-.rv-open{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:13px 14px;margin-bottom:8px;transition:opacity .15s}
-.rv-open.decided{opacity:.55}
+.rv-quick button{flex:1;padding:10px;border-radius:var(--radius-sm);border:0.5px solid var(--border);background:var(--surface);color:var(--text2);font-size:13px}
+.rv-open{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:13px 14px;margin-bottom:8px}
 .rv-open-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
-.rv-open-cat{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
-.rv-done-btn{font-size:11px;color:var(--mov);background:var(--mov-bg);border:none;border-radius:999px;padding:4px 9px;cursor:pointer;font-family:'DM Sans',sans-serif;flex-shrink:0}
-.rv-open-label{font-size:14px;color:var(--text);line-height:1.45;margin-bottom:11px}
-.rv-open-acts{display:flex;gap:7px}
-.rv-act{flex:1;padding:9px;border-radius:var(--radius-sm);border:0.5px solid var(--border-med);background:transparent;color:var(--text2);font-size:12.5px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.rv-open-cat{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.rv-done-btn{font-size:12px;color:var(--mov);background:var(--mov-bg);border:none;border-radius:999px;padding:5px 10px;flex-shrink:0}
+.rv-open-label{font-size:15px;color:var(--text);line-height:1.45}
+.rv-open-acts{display:flex;gap:7px;margin-top:11px}
+.rv-act{flex:1;padding:10px;border-radius:var(--radius-sm);border:0.5px solid var(--border-med);background:transparent;color:var(--text2);font-size:13.5px}
 .rv-act.on{background:var(--mov);border-color:var(--mov);color:#fff;font-weight:500}
-.rv-act.on.drop{background:var(--text3);border-color:var(--text3)}
-.rv-note{width:100%;min-height:96px;padding:12px 13px;border-radius:var(--radius);border:0.5px solid var(--border-med);background:var(--surface);color:var(--text);font-size:14px;line-height:1.6;font-family:'DM Sans',sans-serif;resize:vertical}
-.rv-note:focus{outline:none;border-color:var(--text3)}
-.rv-types{display:flex;gap:7px;margin-top:9px}
-.rv-type{flex:1;padding:9px;border-radius:var(--radius-sm);border:0.5px solid var(--border);background:var(--surface);color:var(--text2);font-size:12.5px;cursor:pointer;font-family:'DM Sans',sans-serif}
-.rv-type.on{font-weight:500;color:#fff}
-.rv-warn{display:none;font-size:12.5px;color:#A8452B;background:#FBEAE5;border-radius:var(--radius-sm);padding:10px 12px;margin-bottom:10px;line-height:1.5}
-.rv-close-btn{width:100%;padding:15px;border-radius:var(--radius-sm);background:var(--text);color:var(--surface);font-size:15px;font-weight:500;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:22px}
-.rv-close-btn:active{opacity:.85}
-.rv-foot{font-size:11px;color:var(--text3);text-align:center;margin-top:11px;line-height:1.6}
-.card-body{padding:14px 16px}
-
-.goal-edit-row{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:var(--radius-sm);border:0.5px solid var(--border);background:var(--surface);margin-bottom:6px}
-.goal-edit-inp{flex:1;font-size:13px;padding:5px 8px;border:0.5px solid var(--border);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);font-family:'DM Sans',sans-serif}
-.goal-edit-inp:focus{outline:none;border-color:var(--border-med)}
-.goal-del-btn{font-size:16px;color:var(--text3);background:none;border:none;cursor:pointer;padding:0 4px;line-height:1;flex-shrink:0}
-.goal-del-btn:hover{color:var(--text)}
-.add-goal-row{display:flex;gap:8px;padding:4px 16px 14px}
-.add-goal-inp{flex:1;font-size:13px;padding:9px 12px;border:0.5px solid var(--border);border-radius:var(--radius-sm);background:var(--surface2);color:var(--text);font-family:'DM Sans',sans-serif}
-.add-goal-inp:focus{outline:none;border-color:var(--border-med)}
-.add-goal-btn{font-size:13px;font-weight:500;padding:9px 14px;border-radius:var(--radius-sm);border:0.5px solid var(--border-med);background:transparent;color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap}
-.add-goal-btn:active{background:var(--surface2)}
-.q-contrib{font-size:10px;color:var(--text3);margin-top:3px;font-style:italic}
-.period-summary{margin:0 16px 12px;background:var(--surface2);border-radius:var(--radius-sm);padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
-.period-summary-label{font-size:12px;color:var(--text2)}
-.period-summary-pct{font-size:16px;font-weight:500;color:var(--text)}
-.review-goal-row{padding:12px 0;border-bottom:0.5px solid var(--border);display:flex;flex-direction:column;gap:8px}
-.review-goal-row:last-child{border-bottom:none}
-.review-goal-label{font-size:14px;color:var(--text);line-height:1.4}
-.review-goal-actions{display:flex;gap:8px}
-.review-btn{flex:1;padding:8px;border-radius:var(--radius-sm);font-size:12px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;border:0.5px solid var(--border-med)}
-.review-btn.carry{background:var(--text);color:var(--surface);border-color:var(--text)}
-.review-btn.drop{background:transparent;color:var(--text2)}
-.prev-period-section{margin:0 16px 16px;border-top:0.5px dashed var(--border);padding-top:14px}
-.prev-period-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.prev-period-lbl{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
-.prev-period-frac{font-size:11px;color:var(--text3)}
-.prev-period-frac.all-done{color:var(--mov)}
+.rv-act.on.drop{background:var(--text2);border-color:var(--text2)}
+.rv-missed{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--border)}
+.rv-missed:last-child{border-bottom:none}
+.rv-missed-t{font-size:14px;color:var(--text2);line-height:1.4}
+.rv-missed-t small{display:block;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1px}
+.rv-list{font-size:14px;color:var(--text2);line-height:1.6;padding-left:18px}
+.rv-quote{font-family:'DM Serif Display',serif;font-style:italic;font-size:16px;color:var(--text);line-height:1.6;background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;white-space:pre-wrap}
+.rv-warn{display:none;font-size:13px;color:var(--danger);background:var(--danger-bg);border-radius:var(--radius-sm);padding:10px 12px;margin-top:14px;line-height:1.5}
+.rv-foot{font-size:12px;color:var(--text3);text-align:center;margin-top:11px;line-height:1.6}
 </style>
 </head>
 <body>
 
-<div class="topbar">
+<div class="topbar"><div class="topbar-in">
   <div class="topbar-brand">Integre Life OS</div>
   <div class="topbar-title">Kamil</div>
-  <div class="topbar-date" id="topbar-date"></div>
-</div>
+  <div class="topbar-right">
+    <span class="topbar-date" id="topbar-date"></span>
+    <button class="icon-btn" onclick="openSettings()" aria-label="Backup and sharing">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span class="dot" id="backup-dot" style="display:none"></span>
+    </button>
+  </div>
+</div></div>
 
-<div class="page on" id="page-home">
-  <div class="page-title">Life Plan</div>
-  <div class="page-sub" id="home-sub"></div>
-  <div class="rollover-banner" id="rollover-banner"></div>
-  <div class="review-banner" id="review-banner"></div>
-  <div class="sl">Your categories</div>
-  <div class="cat-grid" id="cat-grid"></div>
-  <div id="cat-detail"></div>
-</div>
+<div class="page on" id="page-home"><div id="home-view"></div></div>
 
 <div class="page" id="page-weekly">
   <div class="page-title">Weekly check-in</div>
-  <div class="page-sub" id="weekly-sub">Score each area &amp; drop your note</div>
-  <div id="weekly-cards"></div>
-  <button class="save-btn" onclick="saveWeekly()">Save this week</button>
-  <div class="save-confirm" id="save-confirm"></div>
+  <div class="page-sub" id="weekly-sub"></div>
+  <div id="weekly-view"></div>
 </div>
 
 <div class="page" id="page-journal">
   <div class="page-title">Memories, Moves &amp; Magic</div>
-  <div class="page-sub" id="journal-sub">Five time horizons</div>
+  <div class="page-sub" id="journal-sub"></div>
   <div id="journal-view"></div>
 </div>
 
 <div class="page" id="page-report">
-  <div class="page-title">Quarterly report</div>
-  <div class="page-sub" id="report-sub">Live snapshot</div>
+  <div class="page-title">Report</div>
+  <div class="page-sub" id="report-sub"></div>
   <div id="report-view"></div>
 </div>
 
-<nav class="bottom-nav">
-  <button class="nav-item on" onclick="showPage('home',this)">
-    <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+<nav class="bottom-nav"><div class="bottom-nav-in">
+  <button class="nav-item on" id="nav-home" onclick="showPage('home')">
+    <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-dot" id="dot-home"></span></div>
     <span class="nav-label">Life Plan</span>
   </button>
-  <button class="nav-item" onclick="showPage('weekly',this)">
-    <div class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+  <button class="nav-item" id="nav-weekly" onclick="showPage('weekly')">
+    <div class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="nav-dot" id="dot-weekly"></span></div>
     <span class="nav-label">Check-in</span>
   </button>
-  <button class="nav-item" onclick="showPage('journal',this)">
+  <button class="nav-item" id="nav-journal" onclick="showPage('journal')">
     <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
     <span class="nav-label">Journal</span>
   </button>
-  <button class="nav-item" onclick="showPage('report',this)">
+  <button class="nav-item" id="nav-report" onclick="showPage('report')">
     <div class="nav-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
     <span class="nav-label">Report</span>
   </button>
-</nav>
+</div></nav>
 
 <div class="review-overlay" id="review-overlay"></div>
 
-<div class="modal-overlay" id="modal" onclick="closeModal()">
-  <div class="modal-sheet" onclick="event.stopPropagation()">
-    <div class="modal-title" id="modal-title">Log to journal?</div>
-    <div class="modal-body" id="modal-body"></div>
-    <div class="modal-actions">
-      <button class="modal-yes" id="modal-yes-btn" onclick="confirmLog()">Yes, add to Moves</button>
-      <button class="modal-skip" id="modal-skip" onclick="closeModal()">Skip</button>
-    </div>
-  </div>
+<div class="overlay" id="sheet" onclick="closeSheet()">
+  <div class="sheet" id="sheet-in" onclick="event.stopPropagation()" role="dialog" aria-modal="true"></div>
 </div>
 
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="import-file" accept="application/json,.json,.txt" style="display:none" onchange="importFile(this)">
+
 <script>
+// ============================================================
+// DATES & PERIODS
+// Everything is stored against an absolute period key — "2026-11" for a
+// month, "2026-Q4" for a quarter, "2026" for a year — never against a
+// relative slot like "current quarter". Nothing has to be moved when the
+// calendar turns; the app just looks at a different key.
+// ============================================================
+const pad2 = n => String(n).padStart(2,'0');
+const PERIODS = ['monthly','quarterly','yearly'];
+const PERIOD_WORD = {monthly:'month', quarterly:'quarter', yearly:'year'};
+function qNum(d){ return Math.floor(d.getMonth()/3)+1; }
+function monthKeyOf(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1); }
+function quarterKeyOf(d){ return d.getFullYear()+'-Q'+qNum(d); }
+function pkNow(period, d){
+  d = d || new Date();
+  return period==='monthly' ? monthKeyOf(d) : period==='quarterly' ? quarterKeyOf(d) : String(d.getFullYear());
+}
+function pkStart(period, pk){
+  if(period==='monthly'){ const [y,m]=pk.split('-').map(Number); return new Date(y,m-1,1); }
+  if(period==='quarterly'){ const [y,q]=pk.split('-Q').map(Number); return new Date(y,(q-1)*3,1); }
+  return new Date(Number(pk),0,1);
+}
+function pkEnd(period, pk){   // first moment of the NEXT period
+  const s = pkStart(period,pk);
+  if(period==='monthly') return new Date(s.getFullYear(), s.getMonth()+1, 1);
+  if(period==='quarterly') return new Date(s.getFullYear(), s.getMonth()+3, 1);
+  return new Date(s.getFullYear()+1, 0, 1);
+}
+function pkPrev(period, pk){ const s=pkStart(period,pk); return pkNow(period, new Date(s.getFullYear(), s.getMonth()-1, 1)); }
+function pkLabel(period, pk, short){
+  if(period==='monthly') return pkStart(period,pk).toLocaleDateString('en-US',{month:short?'short':'long',year:'numeric'});
+  if(period==='quarterly'){ const [y,q]=pk.split('-Q'); return 'Q'+q+' '+y; }
+  return pk;
+}
+function daysLeft(period){ return Math.max(1, Math.ceil((pkEnd(period,pkNow(period)) - new Date())/86400000)); }
+function daysLeftText(period){ const n=daysLeft(period); return n===1 ? 'last day' : n+' days left'; }
+function monthShort(d){ return d.toLocaleDateString('en-US',{month:'short',year:'numeric'}); }
+
+// Weeks run Monday to Sunday and are keyed by their Monday.
+function weekKeyOf(d){
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  x.setDate(x.getDate() - ((x.getDay()+6)%7));
+  return x.getFullYear()+'-'+pad2(x.getMonth()+1)+'-'+pad2(x.getDate());
+}
+function weekDate(wk){ const [y,m,d]=wk.split('-').map(Number); return new Date(y,m-1,d); }
+function weekLabel(wk){ return 'Week of '+weekDate(wk).toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
+
 
 // ============================================================
-// DYNAMIC DATE UTILITIES
-// ============================================================
-function getQuarterNum(d){ return Math.floor(d.getMonth()/3)+1; }
-function getQuarterKey(d){ return `${d.getFullYear()}-Q${getQuarterNum(d)}`; }
-function getYearKey(d){ return `${d.getFullYear()}`; }
-
-function currentQuarterLabel(d){
-  d = d || new Date();
-  return `Q${getQuarterNum(d)} ${d.getFullYear()}`;
-}
-
-function currentMonthLabel(d){
-  d = d || new Date();
-  return d.toLocaleDateString('en-US',{month:'long',year:'numeric'});
-}
-
-// Returns the first day and last day of the current quarter
-function currentQuarterRange(d){
-  d = d || new Date();
-  const q = getQuarterNum(d);
-  const y = d.getFullYear();
-  const starts = [0,3,6,9]; // Jan, Apr, Jul, Oct
-  const ends   = [2,5,8,11];
-  const start = new Date(y, starts[q-1], 1);
-  const end   = new Date(y, ends[q-1]+1, 0);
-  const fmt = (dt) => dt.toLocaleDateString('en-US',{month:'short',year:'numeric'});
-  return `${fmt(start)} – ${fmt(end)}`;
-}
-
-// Last 12 months range label
-function last12MonthsRange(d){
-  d = d || new Date();
-  const end = new Date(d);
-  const start = new Date(d.getFullYear()-1, d.getMonth()+1, 1);
-  const fmt = (dt) => dt.toLocaleDateString('en-US',{month:'short',year:'numeric'});
-  return `${fmt(start)} – ${fmt(end)}`;
-}
-
-// Last 3 years range
-function last3YearsRange(d){
-  d = d || new Date();
-  return `${d.getFullYear()-3} – ${d.getFullYear()}`;
-}
-
-// 5 year vision range
-function fiveYearRange(d){
-  d = d || new Date();
-  return `${d.getFullYear()} – ${d.getFullYear()+5}`;
-}
-
-function lastQuarterRange(d){
-  d = d || new Date();
-  const q = getQuarterNum(d);
-  const y = d.getFullYear();
-  const prevQ = q === 1 ? 4 : q - 1;
-  const prevY = q === 1 ? y - 1 : y;
-  const starts = [0,3,6,9];
-  const ends   = [2,5,8,11];
-  const mFmt = (m,yr) => new Date(yr, m, 1).toLocaleDateString('en-US',{month:'short',year:'numeric'});
-  return mFmt(starts[prevQ-1],prevY) + ' – ' + mFmt(ends[prevQ-1],prevY);
-}
-
-function lastYearRange(d){
-  d = d || new Date();
-  return 'Jan ' + (d.getFullYear()-1) + ' – Dec ' + (d.getFullYear()-1);
-}
-
-function twoQuartersAgoRange(d){
-  d = d || new Date();
-  const q = getQuarterNum(d);
-  const y = d.getFullYear();
-  const tqNum = q <= 2 ? q + 2 : q - 2;
-  const tqY = q <= 2 ? y - 1 : y;
-  const starts = [0,3,6,9];
-  const ends   = [2,5,8,11];
-  const mFmt = (m,yr) => new Date(yr, m, 1).toLocaleDateString('en-US',{month:'short',year:'numeric'});
-  return mFmt(starts[tqNum-1],tqY) + ' – ' + mFmt(ends[tqNum-1],tqY);
-}
-
-function getHorizons(){
-  const now = new Date();
-  const q = getQuarterNum(now);
-  const y = now.getFullYear();
-  const prevQ = q === 1 ? 4 : q - 1;
-  const prevY = q === 1 ? y - 1 : y;
-  const tqNum = q <= 2 ? q + 2 : q - 2;
-  const tqY = q <= 2 ? y - 1 : y;
-  return [
-    {id:'cq', label:'Q' + q + ' ' + y + ' — Current Quarter', range: currentQuarterRange(now)},
-    {id:'lq', label:'Q' + prevQ + ' ' + prevY + ' — Last Quarter', range: lastQuarterRange(now)},
-    {id:'tq', label:'Q' + tqNum + ' ' + tqY + ' — Two Quarters Ago', range: twoQuartersAgoRange(now)},
-    {id:'ly', label:'' + (y-1) + ' — Last Year', range: lastYearRange(now)},
-    {id:'3y', label:'Last 3 Years', range: last3YearsRange(now)}
-  ];
-}
-
-// Quarter end dates (rolling — always compute from now)
-function getQuarterEnds(){
-  const now = new Date();
-  const q = getQuarterNum(now);
-  const y = now.getFullYear();
-  const qEnds = [[2,31],[5,30],[8,30],[11,31]]; // [month, day]
-  const ends = [];
-  for(let i=0;i<5;i++){
-    const qi = (q-1+i)%4;
-    const yi = y + Math.floor((q-1+i)/4);
-    ends.push(new Date(yi, qEnds[qi][0], qEnds[qi][1]));
-  }
-  return ends;
-}
-
-// ============================================================
-// CATEGORIES
+// THE PLAN — seven areas, as Kamil wrote them
 // ============================================================
 const CATS = [
   {
@@ -533,8 +529,10 @@ const CATS = [
 ];
 
 // ============================================================
-// SEEDS — initial journal content
-// Buckets: cq=current quarter, lq=last quarter, ly=last year, 3y=last 3 years
+// BUILT-IN JOURNAL ENTRIES
+// cq = Q3 2026, lq = Q2 2026, tq = Q1 2026, ly = 2025, 3y = 2023–2024
+// (see SEED_PERIOD). Each is placed once; after that the journal on the
+// device is the truth.
 // ============================================================
 const SEEDS = {
   // cq: Q3 2026 — Jul through Sep 2026 (current)
@@ -614,9 +612,7 @@ const SEEDS = {
       'Great adventure with Nel',
       'Great adventure days in the city with Patrycja and Taya',
       'Bali couples trip',
-      'YPO forum in Curaçao',
-      'Great adventure with Nel',
-      'Great adventure days in the city with Patrycja and Taya',
+      'YPO forum in Curaçao'
     ],
     mov:[
       'New Tech Quarterly Meeting — Financial and Business Engine Team Alignment',
@@ -750,1082 +746,1142 @@ const SEEDS = {
 };
 
 // ============================================================
-// METRIC PATTERNS — auto-parse from check-in notes
+// SMALL HELPERS
+// ============================================================
+const $ = id => document.getElementById(id);
+function esc(x){ return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function newId(p){ return p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function hashKey(s){ let h=5381; for(let i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))|0; return (h>>>0).toString(36)+s.length.toString(36); }
+function pct(a,b){ return b ? Math.round(a/b*100) : 0; }
+function plural(n,w){ return n+' '+w+(n===1?'':'s'); }
+
+// ============================================================
+// METRICS — parsing and formatting
 // ============================================================
 const METRIC_PATTERNS = [
-  {re:/b&b\s+rev(?:enue)?\s*[:\-=]?\s*\$?([\d,\.]+[km]?)/i, id:'bb_rev', label:'B&B revenue'},
-  {re:/b&b\s+net\s*[:\-=]?\s*\$?([\d,\.]+[km]?)/i, id:'bb_net', label:'B&B net'},
-  {re:/b&b\s+appt\w*\s*[:\-=]?\s*([\d,]+)/i, id:'bb_appt', label:'B&B appointments'},
-  {re:/rpa\s*[:\-=]?\s*\$?([\d,\.]+[km]?)/i, id:'bb_rpa', label:'RPA'},
-  {re:/nu[\-\s]?tek\s+rev(?:enue)?\s*[:\-=]?\s*\$?([\d,\.]+[km]?)/i, id:'nt_rev', label:'Nu-Tek revenue'},
-  {re:/nu[\-\s]?tek\s+net\s*[:\-=]?\s*\$?([\d,\.]+[km]?)/i, id:'nt_net', label:'Nu-Tek net'},
-  {re:/ntrs\s+rev(?:enue)?\s*[:\-=]?\s*\$?([\d,\.]+[km]?)/i, id:'nt_rev', label:'Nu-Tek revenue'}
+  {re:/b&b\s+rev(?:enue)?\s*[:\-=]?\s*\$?([\d,\.]+[km]?)/i, id:'bb_rev', label:'B&B revenue', unit:'$'},
+  {re:/b&b\s+net\s*[:\-=]?\s*\$?([\d,\.]+[km]?)/i, id:'bb_net', label:'B&B net', unit:'$'},
+  {re:/b&b\s+appt\w*\s*[:\-=]?\s*([\d,]+)/i, id:'bb_appt', label:'B&B appointments', unit:'#'},
+  {re:/rpa\s*[:\-=]?\s*\$?([\d,\.]+[km]?)/i, id:'bb_rpa', label:'RPA', unit:'$'},
+  {re:/nu[\-\s]?tek\s+rev(?:enue)?\s*[:\-=]?\s*\$?([\d,\.]+[km]?)/i, id:'nt_rev', label:'Nu-Tek revenue', unit:'$'},
+  {re:/nu[\-\s]?tek\s+net\s*[:\-=]?\s*\$?([\d,\.]+[km]?)/i, id:'nt_net', label:'Nu-Tek net', unit:'$'},
+  {re:/ntrs\s+rev(?:enue)?\s*[:\-=]?\s*\$?([\d,\.]+[km]?)/i, id:'nt_rev', label:'Nu-Tek revenue', unit:'$'}
 ];
-
-function parseMoney(s){s=s.replace(/,/g,'');if(/k$/i.test(s))return parseFloat(s)*1000;if(/m$/i.test(s))return parseFloat(s)*1000000;return parseFloat(s);}
-function fmtVal(v,u){if(u==='$'){if(v>=1000000)return '$'+(v/1000000).toFixed(2)+'M';if(v>=1000)return '$'+Math.round(v/1000)+'K';return '$'+v.toLocaleString();}if(u==='#')return '#'+v.toLocaleString();return v;}
-function parseMetrics(note){const r=[];METRIC_PATTERNS.forEach(p=>{const m=note.match(p.re);if(m){const v=parseMoney(m[1]);if(!isNaN(v))r.push({id:p.id,val:v,label:p.label});}});return r;}
+function parseMoney(s){
+  s = String(s).replace(/[$#,\s]/g,'');
+  if(/k$/i.test(s)) return parseFloat(s)*1000;
+  if(/m$/i.test(s)) return parseFloat(s)*1000000;
+  return parseFloat(s);
+}
+function fmtVal(v,u){
+  if(v==null || isNaN(v)) return '—';
+  if(u==='$'){
+    if(v>=1000000) return '$'+(v/1000000).toFixed(2).replace(/\.?0+$/,'')+'M';
+    if(v>=10000) return '$'+Math.round(v/1000)+'K';
+    return '$'+Math.round(v).toLocaleString();
+  }
+  return Number(v).toLocaleString();
+}
+function parseMetrics(note){
+  const r=[];
+  METRIC_PATTERNS.forEach(p=>{ const m=String(note).match(p.re); if(m){ const v=parseMoney(m[1]); if(!isNaN(v)) r.push({id:p.id,val:v,label:p.label,unit:p.unit}); } });
+  return r;
+}
 
 // ============================================================
 // STATE
 // ============================================================
 const STORAGE_KEY = 'kml_os19';
-const DATA_VERSION = 19;
+const DATA_VERSION = 19;          // unchanged on purpose: bumping it would wipe saved data
+const SCHEMA = 2;                 // shape of the data inside version 19
+const BACKUP_KEY = 'kml_os19_before_upgrade';
+// Where the built-in journal entries belong on the calendar
+const SEED_PERIOD = {cq:'2026-Q3', lq:'2026-Q2', tq:'2026-Q1', ly:'2025', '3y':'2024'};
+const TYPES = ['mem','mov','mag'];
 
-// Build default journal from SEEDS — always fresh
-function buildDefaultJournal(){
-  const j = {};
-  Object.keys(SEEDS).forEach(hid=>{
-    Object.keys(SEEDS[hid]).forEach(tid=>{
-      j[hid+'_'+tid] = [...SEEDS[hid][tid]];
-    });
-  });
-  return j;
+function freshState(){
+  return { _version:DATA_VERSION, schema:SCHEMA,
+    activePeriod:{}, activeMMMType:{}, aboutOpen:false,
+    userGoals:{},   // 'goals_<area>_<period>_<period key>' -> [goal]
+    tpl:{},         // '<area>_<period>' -> goals that come back every period
+    mv:{},          // '<metric id>@<period key>' -> number
+    reviews:{},     // '<period>:<period key>' -> close-out record
+    jr:{},          // '<period key>' -> {mem:[],mov:[],mag:[]}
+    seedDone:{},    // built-in journal entries already placed (so deleting one sticks)
+    weeks:{},       // '<monday>' -> {scores,notes,done,savedAt}
+    lastBackupAt:null, upgradedAt:null };
 }
 
-let S = {
-  activeCat:null, activePeriod:{}, activeMMMType:{},
-  checked:{},metrics:{},scores:{},notes:{},
-  savedWeeks:[],
-  monthReviews:{},
-  journal: buildDefaultJournal(),
-  lastRolloverQuarter:null, lastRolloverYear:null,
-  _version: DATA_VERSION
-};
+let S, storageOK = true, saveWarned = false;
 
-// Nuke all old storage keys from previous versions
-['kml_os','kml_os2','kml_os3','kml_os4','kml_os5','kml_os6','kml_os7','kml_os8','kml_os9','kml_os10','kml_os11','kml_os12','kml_os13','kml_os14','kml_os15','kml_os16','kml_os17','kml_os18'].forEach(k=>{
-  try{localStorage.removeItem(k);}catch(e){}
-});
-
-// Load saved state — seeds always win, user additions merge on top
-try{
-  const d=localStorage.getItem(STORAGE_KEY);
-  if(d){
-    const parsed=JSON.parse(d);
-    if(parsed._version && parsed._version === DATA_VERSION){
-      const {journal: savedJournal, ...rest} = parsed;
-      // Restore non-journal state (scores, checks, notes etc)
-      S = {...S, ...rest};
-      // Journal: start from seeds, then add any user-added entries on top
-      if(savedJournal){
-        Object.keys(savedJournal).forEach(k=>{
-          const seedEntries = S.journal[k] || [];
-          const savedEntries = savedJournal[k] || [];
-          // Find entries the user added (not in seed)
-          const userAdded = savedEntries.filter(e => !seedEntries.includes(e));
-          if(userAdded.length > 0){
-            S.journal[k] = [...userAdded, ...seedEntries];
-          }
-          // If saved has fewer entries than seed, seed wins (don't use saved)
-        });
-      }
-    } else {
-      localStorage.removeItem(STORAGE_KEY);
-    }
-  }
-}catch(e){localStorage.removeItem(STORAGE_KEY);}
-
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S));}catch(e){}}
-
-function getJournal(hid,tid){
-  const k=hid+'_'+tid;
-  if(!S.journal[k]) S.journal[k]=[];
-  return S.journal[k];
+function save(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); }
+  catch(e){ if(!saveWarned){ saveWarned=true; toast('Couldn’t save on this device — storage is full or blocked.'); } }
 }
 
-// ============================================================
-// ROLLOVER — auto-archives when quarter/year turns
-// ============================================================
-function checkRollover(){
-  const now = new Date();
-  const qKey = getQuarterKey(now);
-  const yKey = getYearKey(now);
-  let rolledQ = false, rolledY = false;
+function jrListIn(state, pk, type){
+  if(!state.jr[pk]) state.jr[pk] = {mem:[],mov:[],mag:[]};
+  if(!state.jr[pk][type]) state.jr[pk][type] = [];
+  return state.jr[pk][type];
+}
+function jrList(pk, type){ return jrListIn(S, pk, type); }
 
-  // ── QUARTER ROLLOVER ─────────────────────────────────────────────────────
-  // Tracks which quarter we last rolled into using a persistent key
-  // so it works correctly every quarter forever into the future
-  const QUARTER_ENDS = getQuarterEnds();
-  const passedQEnd = QUARTER_ENDS.find(qe => {
-    const nextDay = new Date(qe.getFullYear(), qe.getMonth(), qe.getDate()+1);
-    const nextQKey = getQuarterKey(nextDay);
-    // qe is the quarter's LAST DAY at 00:00, so `now > qe` was true all through
-    // that day — the rollover fired a day early, cascading the journal while
-    // periodKey() still reported the old quarter. Wait until the day is over.
-    return now >= nextDay && S.lastRolloverQuarter !== nextQKey;
+function cleanMap(o){ const r={}; Object.entries(o||{}).forEach(([k,v])=>{ if(v!==''&&v!=null&&v!==0) r[k]=v; }); return r; }
+function sameMap(a,b){ const ka=Object.keys(a), kb=Object.keys(b); return ka.length===kb.length && ka.every(k=>String(a[k])===String(b[k])); }
+
+// ── UPGRADE from the original data shape ──────────────────────────────────
+// The original app kept the journal in relative slots ("current quarter",
+// "last quarter"…), shuffled entries between them when a quarter turned, and
+// then re-applied the built-in entries over the top on every load. After one
+// quarter that left entries in the wrong quarter and made deletions come back.
+// This moves everything onto absolute period keys, once. The untouched
+// original is kept under BACKUP_KEY.
+function upgradeFromV1(o){
+  const s = freshState();
+  s.upgradedAt = Date.now();
+  s.activePeriod = (o.activePeriod && typeof o.activePeriod==='object') ? o.activePeriod : {};
+  s.userGoals = (o.userGoals && typeof o.userGoals==='object') ? o.userGoals : {};
+  Object.keys(s.userGoals).forEach(k=>{ if(!Array.isArray(s.userGoals[k])) delete s.userGoals[k]; });
+
+  // When was this copy of the data last really used? (A phone that hasn't been
+  // opened since September should have its numbers filed under September.)
+  let last = 0;
+  Object.values(s.userGoals).forEach(l=>l.forEach(g=>{ if(g && g.addedAt>last) last=g.addedAt; }));
+  const ref = last ? new Date(last) : new Date();
+
+  // Metric values: one live number per metric -> a number per period
+  Object.entries(o.metricHistory||{}).forEach(([qk,m])=>Object.entries(m||{}).forEach(([id,v])=>{ if(typeof v==='number'&&!isNaN(v)) s.mv[id+'@'+qk]=v; }));
+  Object.entries(o.metrics||{}).forEach(([id,v])=>{
+    if(typeof v==='number' && !isNaN(v) && v>0) s.mv[id+'@'+(/_mo$/.test(id) ? monthKeyOf(ref) : quarterKeyOf(ref))] = v;
   });
 
-  if(passedQEnd){
-    const newQKey = getQuarterKey(new Date(passedQEnd.getFullYear(), passedQEnd.getMonth(), passedQEnd.getDate()+1));
+  // Month close-outs. Records marked "legacy" were never real reviews.
+  Object.entries(o.monthReviews||{}).forEach(([mk,r])=>{
+    if(!r || r.legacy || !r.closedAt) return;
+    const sc = r.scorecard||{}; let d=0,t=0; Object.values(sc).forEach(x=>{ d+=x.done||0; t+=x.total||0; });
+    s.reviews['monthly:'+mk] = { closedAt:r.closedAt, note:r.note||'', noteType:r.noteType||'mov', scorecard:sc, done:d, total:t,
+      carried:(r.carried||[]).map(l=>({l})), dropped:(r.dropped||[]).map(l=>({l})), missed:[] };
+    Object.entries(r.metrics||{}).forEach(([id,m])=>{ if(m && typeof m.val==='number') s.mv[id+'@'+mk]=m.val; });
+  });
 
-    ['mem','mov','mag'].forEach(t => {
-      // Step 1: tq -> ly (two quarters ago cascades into last year)
-      const tqEntries = [...(S.journal['tq_'+t] || SEEDS.tq[t] || [])];
-      if(tqEntries.length){
-        if(!S.journal['ly_'+t]) S.journal['ly_'+t] = [...(SEEDS.ly[t]||[])];
-        S.journal['ly_'+t] = [...tqEntries, ...S.journal['ly_'+t]];
-      }
+  // Weekly check-ins: a growing list + one shared scratch copy -> one record per week
+  let lastWeek = null;
+  (o.savedWeeks||[]).forEach(w=>{
+    const d = new Date(w && w.date); if(isNaN(d)) return;
+    lastWeek = { scores:cleanMap(w.scores), notes:cleanMap(w.notes), done:true, savedAt:d.getTime() };
+    s.weeks[weekKeyOf(d)] = lastWeek;
+  });
+  const dS = cleanMap(o.scores), dN = cleanMap(o.notes);
+  if(Object.keys(dS).length || Object.keys(dN).length){
+    const stale = lastWeek && sameMap(dS,lastWeek.scores) && sameMap(dN,lastWeek.notes);
+    const wk = weekKeyOf(new Date());
+    if(!stale && !s.weeks[wk]) s.weeks[wk] = { scores:dS, notes:dN, done:false, savedAt:null };
+  }
 
-      // Step 2: lq -> tq (last quarter becomes two quarters ago)
-      const lqEntries = [...(S.journal['lq_'+t] || SEEDS.lq[t] || [])];
-      if(t === 'mov'){
-        // Archive completed quarterly goals into lq before it cascades
-        CATS.forEach(cat => {
-          const qGoals = getUserGoals(cat.id,'quarterly');
-          qGoals.filter(g=>g.done && g.type==='goal').forEach(g=>{
-            lqEntries.unshift('[Q goal] ' + g.label);
-          });
-        });
-      }
-      S.journal['tq_'+t] = lqEntries.length ? lqEntries : [];
-
-      // Step 3: cq -> lq (current quarter becomes last quarter)
-      const cqEntries = [...(S.journal['cq_'+t] || SEEDS.cq[t] || [])];
-      S.journal['lq_'+t] = cqEntries.length ? cqEntries : [];
-
-      // Step 4: cq resets to empty for new quarter
-      S.journal['cq_'+t] = [];
+  // Journal: keep only what Kamil wrote himself; the built-in entries are
+  // re-placed on their correct quarters by applySeeds().
+  const base = /^\d{4}-Q[1-4]$/.test(o.lastRolloverQuarter||'') ? o.lastRolloverQuarter : SEED_PERIOD.cq;
+  const by = Number(base.slice(0,4));
+  const slot = { cq:base, lq:pkPrev('quarterly',base), tq:pkPrev('quarterly',pkPrev('quarterly',base)), ly:String(by-1), '3y':String(by-2) };
+  const builtIn = new Set(); Object.values(SEEDS).forEach(b=>Object.values(b).forEach(l=>l.forEach(t=>builtIn.add(t))));
+  const seen = new Set();
+  ['cq','lq','tq','ly','3y'].forEach(b=>TYPES.forEach(t=>{
+    ((o.journal||{})[b+'_'+t]||[]).forEach(x=>{
+      if(typeof x!=='string' || !x.trim() || builtIn.has(x) || seen.has(t+'|'+x)) return;
+      seen.add(t+'|'+x);
+      // The old quarter-turn filed finished quarter goals one quarter too far back
+      const dest = (b==='tq' && x.indexOf('[Q goal] ')===0) ? slot.lq : slot[b];
+      jrListIn(s, dest, t).push(dest===slot[b] ? x : x.slice(9));
     });
+  }));
 
-    // Snapshot the closing quarter's metric readings before they reset, so the
-    // numbers survive as history instead of being thrown away
-    if(!S.metricHistory) S.metricHistory = {};
-    const closingQ = getQuarterKey(passedQEnd);
-    const qSnap = {};
-    Object.keys(S.metrics).forEach(k=>{ if(!k.endsWith('_mo')) qSnap[k]=S.metrics[k]; });
-    if(Object.keys(qSnap).length) S.metricHistory[closingQ] = qSnap;
-
-    Object.keys(S.checked).forEach(k=>{if(k.includes('_quarterly_'))delete S.checked[k];});
-    Object.keys(S.metrics).forEach(k=>{ if(!k.endsWith('_mo')) delete S.metrics[k]; });
-    // Past quarters' userGoals are deliberately KEPT. They are already scoped by
-    // period key (goals_<cat>_quarterly_<YYYY-QN>), so the new quarter gets a
-    // fresh key of its own — deleting the old ones only destroyed history.
-
-    S.lastRolloverQuarter = newQKey;
-    rolledQ = true;
-    save();
-  }
-
-  // ── YEAR ROLLOVER ────────────────────────────────────────────────────────
-  // Fires once per year, cascades ly -> 3y
-  // Works correctly every year forever into the future
-  if(S.lastRolloverYear !== yKey){
-    const lastYear = parseInt(yKey) - 1;
-    const yearEnd = new Date(lastYear, 11, 31);
-    if(now > yearEnd){
-      ['mem','mov','mag'].forEach(t=>{
-        // ly -> 3y
-        const lyEntries = [...(S.journal['ly_'+t] || SEEDS.ly[t] || [])];
-        if(lyEntries.length){
-          if(!S.journal['3y_'+t]) S.journal['3y_'+t]=[...(SEEDS['3y'][t]||[])];
-          // Keep 3y from growing unbounded — cap at 200 entries per type
-          S.journal['3y_'+t]=[...lyEntries,...S.journal['3y_'+t]].slice(0,200);
-        }
-        S.journal['ly_'+t]=[];
-      });
-      // Reset yearly goals — again, past years' userGoals are kept on purpose
-      Object.keys(S.checked).forEach(k=>{if(k.includes('_yearly_'))delete S.checked[k];});
-      S.lastRolloverYear = yKey;
-      rolledY = true;
-      save();
-    }
-  }
-
-  if(rolledQ||rolledY){
-    const b=document.getElementById('rollover-banner');
-    b.style.display='block';
-    b.innerHTML=`<b>New period, fresh start.</b> Your journal has been archived and ${currentQuarterLabel()} is ready. Completed goals were logged as Moves.`;
-    setTimeout(()=>b.style.display='none',8000);
-  }
-  // Fold any legacy review flags into the monthReviews record
-  migrateLegacyReviewFlags();
+  // Repeating goals: start from what is actually on his lists now, so goals he
+  // renamed stay renamed and goals he deleted stay gone.
+  CATS.forEach(cat=>PERIODS.forEach(period=>{
+    const re = new RegExp('^goals_'+cat.id+'_'+period+'_(.+)$');
+    const keys = Object.keys(s.userGoals).filter(k=>re.test(k)).sort();
+    const latest = keys.length ? s.userGoals[keys[keys.length-1]] : null;
+    if(!latest) return;
+    const seededRe = new RegExp('^g_'+cat.id+'_'+period+'_(\\d+)_');
+    const tpl = [];
+    latest.forEach(g=>{
+      if(!g || !seededRe.test(g.id||'')) return;
+      const tid = 't'+cat.id+'_'+period+'_'+tpl.length;
+      g.tid = tid;
+      tpl.push({ tid, label:g.label, type:g.type==='metric'?'metric':'goal', metricId:g.metricId||null, target:g.target??null, unit:g.unit||null });
+    });
+    s.tpl[cat.id+'_'+period] = tpl;
+  }));
+  return s;
 }
 
-// ============================================================
-// NAVIGATION
-// ============================================================
-let pendingLog = null;
-let pendingLogType = 'mov'; // default type for modal
-
-function showPage(p,btn){
-  document.querySelectorAll('.page').forEach(el=>el.classList.remove('on'));
-  document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('on'));
-  document.getElementById('page-'+p).classList.add('on');
-  if(btn)btn.classList.add('on');
-  if(p==='journal')renderJournal();
-  if(p==='report')renderReport();
-  if(p==='weekly')renderWeekly();
-}
-
-// ============================================================
-// HOME / LIFE PLAN
-// ============================================================
-// ── USER GOAL STORAGE ──────────────────────────────────────────────────────
-// Goals are stored per category per period per period-key (e.g. "2026-04" for monthly, "2026-Q2" for quarterly)
-function periodKey(period){
-  const now = new Date();
-  if(period==='monthly') return now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
-  if(period==='quarterly') return now.getFullYear()+'-Q'+getQuarterNum(now);
-  if(period==='yearly') return String(now.getFullYear());
-  return 'static';
-}
-
-function userGoalKey(catId, period){
-  return 'goals_'+catId+'_'+period+'_'+periodKey(period);
-}
-
-function getUserGoals(catId, period){
-  const key = userGoalKey(catId, period);
-  if(!S.userGoals) S.userGoals = {};
-  if(!S.userGoals[key]){
-    // Seed from CATS template
-    const cat = CATS.find(c=>c.id===catId);
-    const template = cat ? (cat[period]||[]) : [];
-    S.userGoals[key] = template.map((g,i)=>({
-      id: 'g_'+catId+'_'+period+'_'+i+'_'+Date.now(),
+// Goals that come back every period. Seeded from the plan once; after that
+// the lists Kamil edits are the truth.
+function applyTemplates(){
+  CATS.forEach(cat=>PERIODS.forEach(period=>{
+    const k = cat.id+'_'+period;
+    if(S.tpl[k]) return;
+    S.tpl[k] = (cat[period]||[]).map((g,i)=>({
+      tid:'t'+cat.id+'_'+period+'_'+i,
       label: typeof g==='string' ? g : g.label,
       type: (typeof g==='object' && g.type==='metric') ? 'metric' : 'goal',
-      metricId: typeof g==='object' ? g.id : null,
-      target: typeof g==='object' ? g.target : null,
-      unit: typeof g==='object' ? g.unit : null,
-      done: false,
-      addedAt: Date.now()
+      metricId: typeof g==='object' ? (g.id||null) : null,
+      target: typeof g==='object' ? (g.target??null) : null,
+      unit: typeof g==='object' ? (g.unit||null) : null
     }));
-    save();
+  }));
+}
+
+// Built-in journal entries are placed once each, on the quarter they belong
+// to. Because each is remembered in seedDone, deleting one is permanent.
+function applySeeds(){
+  Object.keys(SEED_PERIOD).forEach(b=>TYPES.forEach(t=>{
+    const pk = SEED_PERIOD[b], list = (SEEDS[b]||{})[t]||[], had = new Set();
+    list.forEach(text=>{
+      if(had.has(text)) return; had.add(text);
+      const h = hashKey(pk+'|'+t+'|'+text);
+      if(S.seedDone[h]) return;
+      S.seedDone[h] = 1;
+      const dest = jrList(pk,t);
+      if(!dest.includes(text)) dest.push(text);
+    });
+  }));
+}
+
+function adoptState(parsed, raw){
+  if(parsed.schema===SCHEMA) return Object.assign(freshState(), parsed);
+  try{ if(raw && !localStorage.getItem(BACKUP_KEY)) localStorage.setItem(BACKUP_KEY, raw); }catch(e){}
+  return upgradeFromV1(parsed);
+}
+
+function loadState(){
+  // Old storage keys from versions before 19
+  for(let i=0;i<=18;i++){ try{ localStorage.removeItem(i?'kml_os'+i:'kml_os'); }catch(e){} }
+  let raw=null, parsed=null;
+  try{ raw = localStorage.getItem(STORAGE_KEY); }catch(e){ storageOK=false; }
+  if(raw){ try{ parsed = JSON.parse(raw); }catch(e){ try{ localStorage.setItem(STORAGE_KEY+'_unreadable', raw); }catch(e2){} } }
+  try{
+    S = (parsed && parsed._version===DATA_VERSION) ? adoptState(parsed, raw) : freshState();
+  }catch(e){
+    // Never let a bad upgrade destroy data: keep the original and start clean.
+    try{ if(raw && !localStorage.getItem(BACKUP_KEY)) localStorage.setItem(BACKUP_KEY, raw); }catch(e2){}
+    S = freshState();
   }
-  return S.userGoals[key];
+  ['activePeriod','activeMMMType','userGoals','tpl','mv','reviews','jr','seedDone','weeks'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; });
+  applyTemplates();
+  applySeeds();
 }
 
-function getSimpleGoals(cat,period){
-  const goals = getUserGoals(cat.id, period);
-  return goals.map(g=>g.label);
-}
-function getGoalDefs(cat,period){
-  return getUserGoals(cat.id, period).map((g,i)=>({...g, idx:i}));
-}
+// ============================================================
+// GOALS
+// ============================================================
+function gKey(catId, period, pk){ return 'goals_'+catId+'_'+period+'_'+pk; }
 
-function addUserGoal(catId, period, label){
-  if(!label.trim()) return;
-  const key = userGoalKey(catId, period);
-  if(!S.userGoals) S.userGoals = {};
-  if(!S.userGoals[key]) getUserGoals(catId, period);
-  S.userGoals[key].push({
-    id: 'g_'+catId+'_'+Date.now(),
-    label: label.trim(),
-    type: 'goal',
-    done: false,
-    addedAt: Date.now()
-  });
-  save(); renderCatGrid(); renderCatDetail();
-}
-
-function deleteUserGoal(catId, period, goalId){
-  const key = userGoalKey(catId, period);
-  if(!S.userGoals || !S.userGoals[key]) return;
-  S.userGoals[key] = S.userGoals[key].filter(g=>g.id!==goalId);
-  save(); renderCatGrid(); renderCatDetail();
-}
-
-function editUserGoal(catId, period, goalId, newLabel){
-  const key = userGoalKey(catId, period);
-  if(!S.userGoals || !S.userGoals[key]) return;
-  const g = S.userGoals[key].find(g=>g.id===goalId);
-  if(g) { g.label = newLabel; save(); }
-}
-
-// Monthly contribution to quarterly: count done monthly goals this quarter
-function monthlyContribToQuarter(catId){
-  const now = new Date();
-  const q = getQuarterNum(now);
-  const y = now.getFullYear();
-  const qStartMonth = (q-1)*3+1; // 1,4,7,10
-  let done=0, total=0;
-  for(let m=qStartMonth; m<qStartMonth+3; m++){
-    const mk = 'goals_'+catId+'_monthly_'+y+'-'+String(m).padStart(2,'0');
-    if(S.userGoals && S.userGoals[mk]){
-      S.userGoals[mk].forEach(g=>{ if(g.type!=='metric'){total++;if(g.done)done++;} });
-    }
+// The goal list for an area and period. The CURRENT period's list is created
+// on demand from the repeating goals; past periods are never invented.
+function goalsOf(catId, period, pk){
+  pk = pk || pkNow(period);
+  const k = gKey(catId, period, pk);
+  if(!S.userGoals[k]){
+    if(pk !== pkNow(period)) return [];
+    S.userGoals[k] = (S.tpl[catId+'_'+period]||[]).map(t=>({
+      id:newId('g'), tid:t.tid, label:t.label, type:t.type||'goal',
+      metricId:t.metricId||null, target:t.target??null, unit:t.unit||null,
+      done:false, addedAt:Date.now()
+    }));
   }
-  return {done, total};
+  return S.userGoals[k];
+}
+// Every area gets a list for the current month, quarter and year as soon as
+// the app opens, so every period leaves a record whether or not it's opened.
+function ensureCurrent(){ CATS.forEach(c=>PERIODS.forEach(p=>goalsOf(c.id,p))); }
+
+function mKey(g, pk){ return (g.metricId||g.id)+'@'+pk; }
+function mVal(g, pk){ const v=S.mv[mKey(g,pk)]; return (typeof v==='number' && !isNaN(v)) ? v : null; }
+// A number goal counts as done once the number reaches its target.
+function isDone(g, pk){
+  if(g.type==='metric'){ const v=mVal(g,pk); return v!=null && g.target>0 && v>=g.target; }
+  return !!g.done;
+}
+function catProgress(catId, period, pk){
+  pk = pk || pkNow(period);
+  const g = goalsOf(catId, period, pk);
+  return { done:g.filter(x=>isDone(x,pk)).length, total:g.length };
+}
+function totalProgress(period, pk){
+  let d=0,t=0; CATS.forEach(c=>{ const p=catProgress(c.id,period,pk); d+=p.done; t+=p.total; });
+  return { done:d, total:t };
+}
+// Which journal quarter a finished goal belongs in
+function jrPeriodFor(period, pk){
+  if(period==='yearly') return pk===pkNow('yearly') ? pkNow('quarterly') : pk;
+  return quarterKeyOf(pkStart(period,pk));
 }
 
-function renderCatGrid(){
+// ── REVIEW QUEUE ──────────────────────────────────────────────────────────
+// A finished month, quarter or year stays in this queue until it is closed
+// out — however long that takes.
+function rKey(period, pk){ return period+':'+pk; }
+function periodsWithGoals(period){
+  const out = new Set(), re = new RegExp('^goals_\\d+_'+period+'_(.+)$');
+  Object.keys(S.userGoals).forEach(k=>{ const m=k.match(re); if(m && S.userGoals[k].length) out.add(m[1]); });
+  return [...out].sort();
+}
+function unreviewed(period){
+  const cur = pkNow(period);
+  return periodsWithGoals(period).filter(pk=>pk<cur && !S.reviews[rKey(period,pk)]);
+}
+function allUnreviewed(){ return PERIODS.flatMap(p=>unreviewed(p).map(pk=>({period:p,pk}))); }
+
+// ============================================================
+// HOME — overview, then one area at a time
+// ============================================================
+let activeCat = null;
+let pendOpen = {};   // which waiting periods are unfolded inside an area, this session
+
+function renderHome(){
+  ensureCurrent();
+  const cat = CATS.find(c=>c.id===activeCat);
+  $('home-view').innerHTML = cat ? areaHtml(cat) : overviewHtml();
+  updateDots();
+}
+
+function reviewBannerHtml(){
+  const q = allUnreviewed();
+  if(!q.length) return '';
+  const title = q.length===1
+    ? pkLabel(q[0].period,q[0].pk)+' is waiting for your review'
+    : q.length+' periods are waiting for your review';
+  return '<div class="review-banner"><div class="rvb-title">'+title+'</div>'+
+    '<div class="rvb-sub">Nothing is filed away until you close it out. Takes a minute or two each.</div>'+
+    '<div class="rvb-chips">'+q.map(x=>'<button class="rvb-chip" onclick="openReview(\''+x.period+'\',\''+x.pk+'\')">'+pkLabel(x.period,x.pk,true)+' &rarr;</button>').join('')+'</div></div>';
+}
+
+function overviewHtml(){
   const now = new Date();
-  document.getElementById('home-sub').textContent = currentQuarterLabel(now) + ' · ' + currentMonthLabel(now) + ' · 7 categories';
-  document.getElementById('cat-grid').innerHTML=CATS.map(cat=>{
-    const goals=getUserGoals(cat.id,'quarterly');
-    const done=goals.filter(g=>g.done).length;
-    const dots=goals.filter(g=>g.type!=='metric').map(g=>`<div class="cpd ${g.done?'done':''}"></div>`).join('');
-    return `<div class="cat-card ${S.activeCat===cat.id?'on':''}" onclick="openCat(${cat.id})">
-      <div class="cat-accent" style="background:${cat.color}"></div>
-      <div class="cat-num">0${cat.id}</div>
-      <div class="cat-name">${cat.name}</div>
-      <div class="cat-theme">${cat.theme}</div>
-      <div class="cat-prog">${dots}</div>
-      <div class="cat-frac">${done}/${goals.length} goals</div>
-    </div>`;
+  const rows = PERIODS.map(p=>{
+    const pr = totalProgress(p), pc = pct(pr.done,pr.total);
+    return '<div class="pulse-row"><div class="pulse-name">'+(p==='monthly'?now.toLocaleDateString('en-US',{month:'long'}):pkLabel(p,pkNow(p)))+'</div>'+
+      '<div class="pulse-bar"><div style="width:'+pc+'%"></div></div>'+
+      '<div class="pulse-meta"><b>'+pr.done+'</b> of '+pr.total+' &middot; '+daysLeftText(p)+'</div></div>';
   }).join('');
-  renderReviewBanner();
+  const wk = weekKeyOf(now), W = S.weeks[wk];
+  const foot = (W && W.done)
+    ? '<div class="pulse-foot-t"><b>Checked in this week</b> &middot; '+weekAvg(W)+' average</div><button class="btn btn-ghost btn-sm" onclick="showPage(\'weekly\')">View</button>'
+    : '<div class="pulse-foot-t"><b>This week’s check-in</b> isn’t done yet</div><button class="btn btn-primary btn-sm" onclick="showPage(\'weekly\')">Check in</button>';
+
+  const cards = CATS.map(cat=>{
+    const m = catProgress(cat.id,'monthly'), q = catProgress(cat.id,'quarterly');
+    const line = (tag,p)=>'<div class="cat-line"><span>'+tag+'</span><div class="cl-bar"><div style="width:'+pct(p.done,p.total)+'%;background:'+cat.color+'"></div></div><em>'+(p.total?p.done+'/'+p.total:'—')+'</em></div>';
+    return '<button class="cat-card" onclick="openCat('+cat.id+')">'+
+      '<div class="cat-accent" style="background:'+cat.color+'"></div>'+
+      '<div class="cat-num">0'+cat.id+'</div><div class="cat-name">'+esc(cat.name)+'</div><div class="cat-theme">'+esc(cat.theme)+'</div>'+
+      line('M',m)+line('Q',q)+'</button>';
+  }).join('');
+
+  return '<div class="page-title">Life Plan</div>'+
+    '<div class="page-sub">'+now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+'</div>'+
+    reviewBannerHtml()+
+    '<div class="card"><div class="card-body" style="padding-top:8px">'+rows+'<div class="pulse-foot">'+foot+'</div></div></div>'+
+    '<div class="sl">Your seven areas</div><div class="cat-grid">'+cards+'</div>'+
+    '<div class="ghint" style="margin-top:12px">M = this month’s goals &middot; Q = this quarter’s</div>';
 }
 
-function openCat(catId){
-  S.activeCat=catId;
-  if(!S.activePeriod[catId])S.activePeriod[catId]='quarterly';
-  save();renderCatGrid();renderCatDetail();
-  document.getElementById('cat-detail').scrollIntoView({behavior:'smooth',block:'nearest'});
+function openCat(id){ activeCat=id; renderHome(); window.scrollTo(0,0); }
+function closeCat(){ activeCat=null; renderHome(); window.scrollTo(0,0); }
+function stepCat(dir){ const i=CATS.findIndex(c=>c.id===activeCat); activeCat=CATS[(i+dir+CATS.length)%CATS.length].id; renderHome(); }
+function switchPeriod(catId, period){ S.activePeriod[catId]=period; save(); renderHome(); }
+function toggleAbout(){ S.aboutOpen=!S.aboutOpen; save(); renderHome(); }
+
+function areaHtml(cat){
+  const period = S.activePeriod[cat.id] || 'monthly';
+  const open = !!S.aboutOpen;
+  let about = '<div class="about"><div class="about-vision'+(open?'':' clamp')+'">'+esc(cat.vision)+'</div>';
+  if(open){
+    about += '<div class="info-block"><div class="info-lbl">Purpose</div><div class="info-txt">'+esc(cat.purpose)+'</div></div>'+
+      '<div class="info-block"><div class="info-lbl">Roles</div><div class="tags-wrap">'+cat.roles.map(r=>'<span class="tag" style="background:'+cat.bg+';color:'+cat.color+'">'+esc(r)+'</span>').join('')+'</div></div>'+
+      '<div class="info-block"><div class="info-lbl">3 to thrive</div><div class="tags-wrap">'+cat.thrive.map(t=>'<span class="tag" style="background:var(--surface2);color:var(--text2)">'+esc(t)+'</span>').join('')+'</div></div>'+
+      '<div class="info-block"><div class="info-lbl">Resources</div><div class="info-txt">'+esc(cat.resources)+'</div></div>';
+  }
+  about += '<button class="about-toggle" onclick="toggleAbout()">'+(open?'Show less':'Vision, purpose &amp; roles')+'</button></div>';
+
+  const tabName = {monthly:'Month', quarterly:'Quarter', yearly:'Year', fiveyear:'5 years'};
+  const tabs = '<div class="period-tabs">'+['monthly','quarterly','yearly','fiveyear'].map(p=>
+    '<button class="ptab'+(period===p?' on':'')+'" onclick="switchPeriod('+cat.id+',\''+p+'\')">'+tabName[p]+'</button>').join('')+'</div>';
+
+  return '<button class="back-btn" onclick="closeCat()">&lsaquo; All areas</button>'+
+    '<div class="card"><div class="detail-header">'+
+      '<div class="detail-icon" style="background:'+cat.bg+'">'+cat.icon+'</div>'+
+      '<div><div class="detail-name">'+esc(cat.name)+'</div><div class="detail-theme">'+esc(cat.theme)+'</div></div>'+
+      '<div class="detail-nav"><button onclick="stepCat(-1)" aria-label="Previous area">&lsaquo;</button><button onclick="stepCat(1)" aria-label="Next area">&rsaquo;</button></div>'+
+    '</div>'+about+tabs+
+    (period==='fiveyear'
+      ? '<div class="fiveyear-box">'+esc(cat.fiveYear)+'</div>'
+      : goalSectionHtml(cat, period))+
+    '</div>';
 }
 
-function renderGoalRows(goals, catId, period, storeKey, color, readOnly){
-  // readOnly = true for previous-period grace window (can check off but not add/delete)
-  let html = '';
-  goals.forEach((g,i)=>{
+function goalRowsHtml(cat, period, pk, editable){
+  return goalsOf(cat.id, period, pk).map((g,i)=>{
+    const args = cat.id+',\''+period+'\',\''+pk+'\','+i;
     if(g.type==='metric'){
-      const mid = g.metricId||g.id||'';
-      const cur = S.metrics[mid]||0;
-      const mpct = g.target?Math.min(100,Math.round((cur/g.target)*100)):0;
-      html+=`<div class="metric-goal"><div class="metric-top"><div class="metric-lbl">${g.label}</div>`
-          +(readOnly?`<div style="font-size:13px;font-weight:500;color:var(--text2)">${cur>0?fmtVal(cur,g.unit):'—'}</div>`
-           :`<input class="metric-inp" type="text" value="${cur>0?cur:''}" placeholder="${fmtVal(g.target,g.unit)}" onchange="updateMetric('${mid}',${catId},'${period}',${i},this.value,'${g.label.replace(/'/g,"\'")}','${g.unit}',${g.target})">`)
-          +`</div><div class="metric-prog"><div class="metric-bar" style="width:${mpct}%;background:${color}"></div></div><div class="metric-pct">${mpct}% of target</div></div>`;
-    } else {
-      const glabel = g.label.replace(/"/g,'&quot;').replace(/</g,'&lt;');
-      const sk = storeKey ? `'${storeKey}'` : 'undefined';
-      if(readOnly){
-        // Grace window: can check off but cannot edit text or delete
-        html+=`<div class="goal-edit-row" style="opacity:${g.done?0.6:1}">
-          <div class="gcheck ${g.done?'on':''}" onclick="toggleUserGoalByIndex(${catId},'${period}',${i},${sk})"></div>
-          <div class="gtext ${g.done?'done':''}" style="font-size:13px;flex:1;line-height:1.5">${g.label}</div>
-        </div>`;
-      } else {
-        html+=`<div class="goal-edit-row">
-          <div class="gcheck ${g.done?'on':''}" onclick="toggleUserGoalByIndex(${catId},'${period}',${i},${sk})"></div>
-          <input class="goal-edit-inp" value="${glabel}" style="${g.done?'text-decoration:line-through;color:var(--text3)':''}"
-            onblur="editUserGoalByIndex(${catId},'${period}',${i},this.value,${sk})">
-          <button class="goal-del-btn" onclick="deleteUserGoalByIndex(${catId},'${period}',${i},${sk})">&#215;</button>
-        </div>`;
-      }
+      const v = mVal(g,pk), p = g.target ? Math.min(100, pct(v||0, g.target)) : 0, hit = isDone(g,pk);
+      const label = editable
+        ? '<button class="gtext" onclick="editGoal('+args+')">'+esc(g.label)+'</button>'
+        : '<div class="gtext">'+esc(g.label)+'</div>';
+      return '<div class="mrow"><div class="mtop">'+label+
+        '<input class="metric-inp" type="text" inputmode="decimal" aria-label="'+esc(g.label)+'" value="'+(v!=null?v:'')+'" placeholder="Add number" onchange="setMetric('+args+',this.value)"></div>'+
+        '<div class="mbar"><div style="width:'+p+'%;background:'+cat.color+'"></div></div>'+
+        '<div class="mpct"><span>'+(v!=null?fmtVal(v,g.unit)+' of ':'Target ')+fmtVal(g.target,g.unit)+'</span>'+
+        (hit?'<span class="hit">Target hit &#10003;</span>':'<span>'+(v!=null?p+'%':'')+'</span>')+'</div></div>';
     }
-  });
-  return html;
-}
-
-function renderCatDetail(){
-  const cat=CATS.find(c=>c.id===S.activeCat);
-  if(!cat){document.getElementById('cat-detail').innerHTML='';return;}
-  const period=S.activePeriod[cat.id]||'quarterly';
-  const rolesHtml=cat.roles.map(r=>`<span class="tag" style="background:${cat.bg};color:${cat.color}">${r}</span>`).join('');
-  const thriveHtml=cat.thrive.map(t=>`<span class="tag" style="background:var(--surface2);color:var(--text2);border:0.5px solid var(--border)">${t}</span>`).join('');
-  const periodLabels = {monthly:currentMonthLabel(), quarterly:currentQuarterLabel(), yearly:new Date().getFullYear()+' goals', fiveyear:'5-year vision'};
-
-  let goalsHtml='';
-  if(period==='fiveyear'){
-    goalsHtml=`<div style="padding:8px 16px 4px"><div class="sl" style="margin-bottom:0">5-year vision</div></div><div class="fiveyear-box">${cat.fiveYear}</div>`;
-  } else {
-    // ── CURRENT PERIOD ──────────────────────────────────────────────────────
-    const goals = getUserGoals(cat.id, period);
-    const doneCount = goals.filter(g=>g.done&&g.type!=='metric').length;
-    const totalCount = goals.filter(g=>g.type!=='metric').length;
-    const pct = totalCount ? Math.round((doneCount/totalCount)*100) : 0;
-
-    let contribHtml = '';
-    if(period==='quarterly'){
-      const contrib = monthlyContribToQuarter(cat.id);
-      if(contrib.total>0) contribHtml = `<div class="period-summary"><div class="period-summary-label">Monthly goals this quarter</div><div class="period-summary-pct">${contrib.done}/${contrib.total}</div></div>`;
-    }
-    if(period==='monthly'){
-      const qGoals = getUserGoals(cat.id,'quarterly');
-      const qDone = qGoals.filter(g=>g.done).length;
-      if(qGoals.length>0) contribHtml = `<div class="period-summary"><div class="period-summary-label">Quarterly progress</div><div class="period-summary-pct">${qDone}/${qGoals.length} Q goals done</div></div>`;
-    }
-
-    const summaryBar = totalCount ? `<div style="padding:0 16px 10px">
-      <div style="height:4px;background:var(--surface2);border-radius:2px;overflow:hidden;margin-bottom:5px">
-        <div style="height:100%;width:${pct}%;background:${cat.color};border-radius:2px;transition:width .4s"></div>
-      </div>
-      <div style="font-size:11px;color:var(--text3)">${doneCount} of ${totalCount} &middot; ${pct}% complete</div>
-    </div>` : '';
-
-    const currentGoalRows = renderGoalRows(goals, cat.id, period, null, cat.color, false);
-
-    const addRow = `<div class="add-goal-row">
-      <input class="add-goal-inp" id="aginp${cat.id}${period}" placeholder="Add a goal..."
-        onkeydown="if(event.key==='Enter'){addUserGoal(${cat.id},'${period}',this.value);this.value='';}">
-      <button class="add-goal-btn" onclick="var el=document.getElementById('aginp${cat.id}${period}');addUserGoal(${cat.id},'${period}',el.value);el.value=''">+ Add</button>
-    </div>`;
-
-    // ── UNREVIEWED PERIODS ───────────────────────────────────────────────
-    // For months: EVERY past month still awaiting review stays pinned here,
-    // not just last month, so a month you never got to can't slip out of reach.
-    let graceHtml = '';
-    if(period === 'monthly'){
-      graceHtml = getUnreviewedMonths().map(mk=>{
-        const mGoals = goalsForMonth(cat.id, mk);
-        if(!mGoals.length) return '';
-        const nm = mGoals.filter(g=>g.type!=='metric');
-        const dn = nm.filter(g=>g.done).length, tot = nm.length;
-        const allDone = tot>0 && dn===tot;
-        const rows = renderGoalRows(mGoals, cat.id, period, monthGoalsKey(cat.id,mk), cat.color, true);
-        return `<div style="margin:0 16px 16px;border-top:0.5px dashed var(--border);padding-top:14px">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
-            <div style="font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)">${monthKeyLabel(mk)}</div>
-            <div style="font-size:11px;color:${allDone?'var(--mov)':'var(--text3)'}">${dn}/${tot} done${allDone?' ✓':''}</div>
-          </div>
-          <div class="pending-tag">Awaiting review</div>
-          <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px">${rows}</div>
-          <button class="rv-open-btn" onclick="openMonthReview('${mk}')">Review ${monthKeyLabel(mk)}</button>
-        </div>`;
-      }).join('');
-    } else if(period !== 'fiveyear'){
-      const {goals:prevGoals, storeKey:prevKey} = getPrevGoals(cat.id, period);
-      const prevIncomplete = prevGoals.filter(g=>!g.done && g.type!=='metric');
-      const prevDone = prevGoals.filter(g=>g.done && g.type!=='metric').length;
-      const prevTotal = prevGoals.filter(g=>g.type!=='metric').length;
-      if(prevGoals.length > 0){
-        const prevRows = renderGoalRows(prevGoals, cat.id, period, prevKey, cat.color, true);
-        const prevPct = prevTotal ? Math.round((prevDone/prevTotal)*100) : 0;
-        graceHtml = `<div style="margin:0 16px 16px;border-top:0.5px dashed var(--border);padding-top:14px">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-            <div style="font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)">${prevPeriodLabel(period)} &mdash; previous period</div>
-            <div style="font-size:11px;color:${prevIncomplete.length===0?'var(--mov)':'var(--text3)'};">${prevDone}/${prevTotal} done${prevIncomplete.length===0?' ✓':''}</div>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:6px">${prevRows}</div>
-        </div>`;
-      }
-    }
-
-    goalsHtml = `<div style="padding:8px 16px 4px"><div class="sl" style="margin-bottom:0">${periodLabels[period]}</div></div>
-      ${summaryBar}${contribHtml}
-      <div class="goals-list" style="gap:6px">${currentGoalRows}</div>
-      ${addRow}
-      ${graceHtml}`;
-  }
-
-  document.getElementById('cat-detail').innerHTML=`
-    <div class="card" style="margin-bottom:20px">
-      <div class="detail-header">
-        <div class="detail-icon" style="background:${cat.bg}">${cat.icon}</div>
-        <div><div class="detail-name">${cat.name}</div><div class="detail-theme">${cat.theme}</div></div>
-      </div>
-      <div class="info-block"><div class="info-lbl">Vision</div><div class="info-txt it">${cat.vision}</div></div>
-      <div class="info-block"><div class="info-lbl">Purpose</div><div class="info-txt">${cat.purpose}</div></div>
-      <div class="info-block"><div class="info-lbl">Roles</div><div class="tags-wrap">${rolesHtml}</div></div>
-      <div class="info-block"><div class="info-lbl">3 to thrive</div><div class="tags-wrap">${thriveHtml}</div></div>
-      <div class="info-block" style="border-bottom:none"><div class="info-lbl">Resources</div><div class="info-txt">${cat.resources}</div></div>
-      <div class="period-tabs">
-        ${['monthly','quarterly','yearly','fiveyear'].map(p=>`<button class="ptab ${period===p?'on':''}" onclick="switchPeriod(${cat.id},'${p}')">${p==='fiveyear'?'5-yr':p==='yearly'?'1-yr':p==='monthly'?'month':'quarter'}</button>`).join('')}
-      </div>
-      ${goalsHtml}
-    </div>`;
-}
-
-function switchPeriod(catId,period){S.activePeriod[catId]=period;save();renderCatDetail();}
-
-// ── INDEX-BASED GOAL OPERATIONS (safe, no string-escaping issues) ──────────
-function toggleUserGoalByIndex(catId, period, idx, prevPeriodKey){
-  const key = prevPeriodKey || userGoalKey(catId, period);
-  if(!S.userGoals) S.userGoals={};
-  if(!S.userGoals[key]) return;
-  const g = S.userGoals[key][idx];
-  if(!g) return;
-  const wasDone = g.done;
-  g.done = !wasDone;
-  save(); renderCatGrid(); renderCatDetail();
-  if(!wasDone){
-    pendingLog={label:g.label, horizon:'cq'};
-    pendingLogType = 'mov';
-    document.getElementById('modal-title').textContent = 'Log to journal?';
-    document.getElementById('modal-yes-btn').textContent = 'Yes, add to Moves';
-    document.getElementById('modal-yes-btn').style.display='';
-    document.getElementById('modal-skip').style.display='';
-    document.getElementById('modal-body').textContent='"'+g.label+'" — add this to your Moves journal?';
-    document.getElementById('modal').classList.add('on');
-  }
-}
-
-function editUserGoalByIndex(catId, period, idx, newLabel, prevPeriodKey){
-  const key = prevPeriodKey || userGoalKey(catId, period);
-  if(!S.userGoals || !S.userGoals[key]) return;
-  const g = S.userGoals[key][idx];
-  if(g && newLabel.trim()) { g.label = newLabel.trim(); save(); }
-}
-
-function deleteUserGoalByIndex(catId, period, idx, prevPeriodKey){
-  const key = prevPeriodKey || userGoalKey(catId, period);
-  if(!S.userGoals || !S.userGoals[key]) return;
-  S.userGoals[key].splice(idx,1);
-  save(); renderCatGrid(); renderCatDetail();
-}
-
-function toggleUserGoal(catId, period, goalId, label){
-  // Legacy — kept for any old references
-  if(!S.userGoals) S.userGoals={};
-  const key = userGoalKey(catId, period);
-  if(!S.userGoals[key]) return;
-  const idx = S.userGoals[key].findIndex(g=>g.id===goalId);
-  if(idx>=0) toggleUserGoalByIndex(catId, period, idx);
-}
-
-// Keep for backward compat
-function toggleGoal(key,catId,period,idx,label){ toggleUserGoal(catId,period,key,label); }
-
-// ── PREVIOUS PERIOD KEY — for grace-window goal view ───────────────────────
-function prevPeriodKey(period){
-  const now = new Date();
-  if(period==='monthly'){
-    const d = new Date(now.getFullYear(), now.getMonth()-1, 1);
-    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-  }
-  if(period==='quarterly'){
-    const q = getQuarterNum(now);
-    if(q===1) return (now.getFullYear()-1)+'-Q4';
-    return now.getFullYear()+'-Q'+(q-1);
-  }
-  if(period==='yearly') return String(now.getFullYear()-1);
-  return null;
-}
-
-function prevPeriodLabel(period){
-  const now = new Date();
-  if(period==='monthly'){
-    const d = new Date(now.getFullYear(), now.getMonth()-1, 1);
-    return d.toLocaleDateString('en-US',{month:'long',year:'numeric'});
-  }
-  if(period==='quarterly'){
-    const q = getQuarterNum(now);
-    if(q===1) return 'Q4 '+(now.getFullYear()-1);
-    return 'Q'+(q-1)+' '+now.getFullYear();
-  }
-  if(period==='yearly') return String(now.getFullYear()-1);
-  return '';
-}
-
-function getPrevGoals(catId, period){
-  const pk = prevPeriodKey(period);
-  if(!pk) return {goals:[], storeKey:null};
-  const storeKey = 'goals_'+catId+'_'+period+'_'+pk;
-  if(S.userGoals && S.userGoals[storeKey]) return {goals: S.userGoals[storeKey], storeKey};
-  return {goals:[], storeKey};
-}
-
-function updateMetric(metricId,catId,period,idx,rawVal,label,unit,target){
-  const val=parseMoney(rawVal.replace(/[$#,]/g,''));
-  if(isNaN(val))return;
-  S.metrics[metricId]=val;save();renderCatDetail();
-  const pct=target?Math.round((val/target)*100):0;
-  if(pct>=100){
-    pendingLog={label:label+' — target hit ('+fmtVal(val,unit)+')', horizon:'cq'};
-    pendingLogType = 'mov';
-    document.getElementById('modal-title').textContent = 'Target hit! 🎯';
-    document.getElementById('modal-yes-btn').textContent = 'Yes, add to Moves';
-    document.getElementById('modal-yes-btn').style.display='';
-    document.getElementById('modal-body').textContent=`"${label}" hit its target at ${fmtVal(val,unit)}. Add to your Moves journal?`;
-    document.getElementById('modal').classList.add('on');
-  }
-}
-
-function closeModal(){
-  document.getElementById('modal').classList.remove('on');
-  // Restore the default buttons — dismissing a custom modal used to leave them
-  // hidden, which silently broke every modal after it
-  const y=document.getElementById('modal-yes-btn'), sk=document.getElementById('modal-skip');
-  if(y) y.style.display='';
-  if(sk) sk.style.display='';
-  pendingLog=null;
-}
-
-function confirmLog(){
-  if(!pendingLog)return;
-  const horizon = pendingLog.horizon || 'cq';
-  const k = horizon + '_' + pendingLogType;
-  if(!S.journal[k])S.journal[k]=[...(SEEDS[horizon]?.[pendingLogType]||[])];
-  S.journal[k].unshift(pendingLog.label);
-  save();closeModal();
-}
-
-// ============================================================
-// WEEKLY CHECK-IN
-// ============================================================
-function renderWeekly(){
-  const now = new Date();
-  document.getElementById('weekly-sub').textContent = 'Score each area · ' + currentMonthLabel(now);
-  document.getElementById('weekly-cards').innerHTML=CATS.map(cat=>{
-    const score=S.scores[cat.id]||0;
-    const note=S.notes[cat.id]||'';
-    const parsed=note?parseMetrics(note):[];
-    const parsedHtml=parsed.length?`<div class="parsed-metrics">${parsed.map(p=>`<span class="parsed-pill">${p.label}: ${fmtVal(p.val,'$')}</span>`).join('')}</div>`:'';
-    const btns=[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="sbtn ${score===n?'on':''}" onclick="setScore(${cat.id},${n},this)">${n}</button>`).join('');
-    return `<div class="week-card">
-      <div class="week-head">
-        <div><div class="wcat-name">${cat.name}</div><div class="wcat-theme">${cat.theme}</div></div>
-        <div class="score-row">${btns}</div>
-      </div>
-      <textarea class="week-ta" placeholder="Win or focus this week... (type B&B rev $680K, Nu-Tek rev $1.8M, RPA $7200 to auto-track)" onchange="setNote(${cat.id},this.value)">${note}</textarea>
-      ${parsedHtml}
-    </div>`;
+    const meta = g.carriedFrom ? '<span class="gmeta cf">from '+esc(pkLabel(period,g.carriedFrom,true))+'</span>'
+               : (editable && g.tid ? '<span class="gmeta" title="Repeats">&#8635;</span>' : '');
+    return '<div class="grow'+(g.done?' done':'')+'">'+
+      '<button class="gcheck-btn" role="checkbox" aria-checked="'+(g.done?'true':'false')+'" aria-label="'+esc(g.label)+'" onclick="toggleGoal('+args+')"><span class="gcheck'+(g.done?' on':'')+'"></span></button>'+
+      (editable
+        ? '<button class="gtext" onclick="editGoal('+args+')">'+esc(g.label)+meta+'</button>'
+        : '<div class="gtext">'+esc(g.label)+'</div>')+
+      '</div>';
   }).join('');
 }
 
-function setScore(catId,score,btn){
-  S.scores[catId]=score;save();
-  btn.closest('.score-row').querySelectorAll('.sbtn').forEach((b,i)=>b.classList.toggle('on',i+1===score));
+function goalSectionHtml(cat, period){
+  const pk = pkNow(period), word = PERIOD_WORD[period];
+  const pr = catProgress(cat.id, period, pk), pc = pct(pr.done, pr.total);
+  let feeds = '';
+  if(period==='monthly'){ const q=catProgress(cat.id,'quarterly'); if(q.total) feeds = ' &middot; '+pkLabel('quarterly',pkNow('quarterly'))+': '+q.done+' of '+q.total; }
+  if(period==='quarterly'){ const y=catProgress(cat.id,'yearly'); if(y.total) feeds = ' &middot; '+pkNow('yearly')+': '+y.done+' of '+y.total; }
+
+  const rows = goalRowsHtml(cat, period, pk, true);
+  const waiting = unreviewed(period).filter(ppk=>catProgress(cat.id, period, ppk).total);
+  const pend = waiting.map(ppk=>{
+    const pp = catProgress(cat.id, period, ppk), key = cat.id+period+ppk;
+    const show = waiting.length===1 ? pendOpen[key]!==false : !!pendOpen[key];
+    return '<div class="pend"><div class="pend-head"><div class="pend-title">'+pkLabel(period,ppk)+'<span class="pending-tag">Awaiting review</span></div>'+
+      '<div class="pend-frac">'+pp.done+' of '+pp.total+'</div></div>'+
+      (show ? '<div class="glist" style="margin-bottom:10px">'+goalRowsHtml(cat, period, ppk, false)+'</div>' : '')+
+      '<div style="display:flex;gap:8px"><button class="btn btn-ghost" onclick="openReview(\''+period+'\',\''+ppk+'\')">Review '+pkLabel(period,ppk,true)+'</button>'+
+      '<button class="btn btn-ghost btn-sm" onclick="pendOpen[\''+key+'\']='+(show?'false':'true')+';renderHome()">'+(show?'Hide':'Show goals')+'</button></div></div>';
+  }).join('');
+
+  return '<div class="gsec">'+
+    '<div class="gsec-head"><div class="gsec-title">'+pkLabel(period,pk)+'</div><div class="gsec-left">'+daysLeftText(period)+'</div></div>'+
+    (pr.total ? '<div class="gbar"><div style="width:'+pc+'%;background:'+cat.color+'"></div></div><div class="gsum">'+pr.done+' of '+pr.total+' done'+feeds+'</div>' : '')+
+    (rows ? '<div class="glist">'+rows+'</div>' : '<div class="empty-hint">No goals for this '+word+' yet. Add the first one below.</div>')+
+    '<div class="add-row"><input class="field" id="add-goal" placeholder="Add a goal for this '+word+'…" enterkeyhint="done" onkeydown="if(event.key===\'Enter\')addGoal('+cat.id+',\''+period+'\')">'+
+    '<button class="btn btn-ghost btn-sm" onclick="addGoal('+cat.id+',\''+period+'\')">Add</button></div>'+
+    (rows ? '<div class="ghint">Tap a goal to reword it, make it repeat every '+word+', or delete it.</div>' : '')+
+    pend+'</div>';
 }
-function setNote(catId,note){
-  S.notes[catId]=note;
-  parseMetrics(note).forEach(p=>{S.metrics[p.id]=p.val;});
+
+// ── GOAL ACTIONS ──────────────────────────────────────────────────────────
+function toggleGoal(catId, period, pk, idx){
+  const g = goalsOf(catId, period, pk)[idx];
+  if(!g || g.type==='metric') return;
+  g.done = !g.done;
+  save(); renderHome();
+  if(g.done) askLog(g.label, jrPeriodFor(period,pk), 'Nice. Log it?', 'Add “'+g.label+'” to your journal as a win?');
+}
+
+function setMetric(catId, period, pk, idx, raw){
+  const g = goalsOf(catId, period, pk)[idx];
+  if(!g) return;
+  const was = isDone(g,pk), v = parseMoney(raw);
+  if(String(raw).trim()==='') delete S.mv[mKey(g,pk)];
+  else if(isNaN(v)){ toast('That doesn’t look like a number'); renderHome(); return; }
+  else S.mv[mKey(g,pk)] = v;
+  save(); renderHome();
+  if(!was && isDone(g,pk)) askLog(g.label+' — target hit ('+fmtVal(v,g.unit)+')', jrPeriodFor(period,pk), 'Target hit', '“'+g.label+'” reached '+fmtVal(v,g.unit)+'. Add it to your journal?');
+}
+
+function addGoal(catId, period){
+  const inp = $('add-goal'); if(!inp) return;
+  const label = inp.value.trim(); if(!label) return;
+  goalsOf(catId, period).push({ id:newId('g'), label, type:'goal', done:false, addedAt:Date.now() });
+  save(); renderHome();
+  const again = $('add-goal'); if(again) again.focus();
+}
+
+function tplList(catId, period){ const k=catId+'_'+period; if(!S.tpl[k]) S.tpl[k]=[]; return S.tpl[k]; }
+
+function editGoal(catId, period, pk, idx){
+  const g = goalsOf(catId, period, pk)[idx];
+  if(!g) return;
+  const word = PERIOD_WORD[period], args = catId+',\''+period+'\',\''+pk+'\','+idx;
+  openSheet(
+    '<div class="sheet-title">'+(g.type==='metric'?'Edit number goal':'Edit goal')+'</div>'+
+    '<label class="fl" for="eg-label">Goal</label><textarea class="field" id="eg-label" rows="2">'+esc(g.label)+'</textarea>'+
+    (g.type==='metric' ? '<label class="fl" for="eg-target">Target'+(g.unit==='$'?' ($)':'')+'</label><input class="field" id="eg-target" type="text" inputmode="decimal" value="'+(g.target??'')+'">' : '')+
+    '<label class="switch-row"><input type="checkbox" id="eg-rep"'+(g.tid?' checked':'')+'><span><b>Repeats every '+word+'</b><small>'+
+      'On: it comes back automatically each '+word+'. Off: it’s just for '+esc(pkLabel(period,pk))+'.</small></span></label>'+
+    '<div class="sheet-actions"><button class="btn btn-primary" onclick="saveGoalEdit('+args+')">Save</button>'+
+    '<button class="btn btn-danger" onclick="deleteGoal('+args+')">Delete goal</button>'+
+    '<button class="btn btn-ghost" onclick="closeSheet()">Cancel</button></div>');
+}
+
+function saveGoalEdit(catId, period, pk, idx){
+  const g = goalsOf(catId, period, pk)[idx];
+  if(!g) return closeSheet();
+  const label = $('eg-label').value.trim();
+  if(label) g.label = label;
+  if(g.type==='metric'){
+    const t = parseMoney($('eg-target').value);
+    if(!isNaN(t) && t>0) g.target = t;
+  }
+  const rep = $('eg-rep').checked, tpl = tplList(catId, period);
+  const entry = () => ({ tid:g.tid, label:g.label, type:g.type||'goal', metricId:g.metricId||null, target:g.target??null, unit:g.unit||null });
+  if(rep){
+    if(!g.tid) g.tid = newId('t');
+    const i = tpl.findIndex(t=>t.tid===g.tid);
+    if(i>=0) tpl[i] = entry(); else tpl.push(entry());
+  } else if(g.tid){
+    const i = tpl.findIndex(t=>t.tid===g.tid);
+    if(i>=0) tpl.splice(i,1);
+    delete g.tid;
+  }
+  save(); closeSheet(); renderHome();
+}
+
+function deleteGoal(catId, period, pk, idx){
+  const list = goalsOf(catId, period, pk), g = list[idx];
+  if(!g) return closeSheet();
+  const tpl = tplList(catId, period), ti = g.tid ? tpl.findIndex(t=>t.tid===g.tid) : -1;
+  const tplEntry = ti>=0 ? tpl[ti] : null;
+  list.splice(idx,1);
+  if(ti>=0) tpl.splice(ti,1);
+  save(); closeSheet(); renderHome();
+  toast(tplEntry ? 'Deleted — it won’t come back next '+PERIOD_WORD[period] : 'Goal deleted', ()=>{
+    list.splice(Math.min(idx,list.length),0,g);
+    if(tplEntry) tpl.splice(Math.min(ti,tpl.length),0,tplEntry);
+    save(); renderHome();
+  });
+}
+
+// ============================================================
+// WEEKLY CHECK-IN — one record per week, saved as you go
+// ============================================================
+function thisWeek(create){
+  const wk = weekKeyOf(new Date());
+  if(!S.weeks[wk] && create) S.weeks[wk] = { scores:{}, notes:{}, done:false, savedAt:null };
+  return S.weeks[wk] || { scores:{}, notes:{}, done:false, savedAt:null };
+}
+function weekAvg(W){
+  const v = Object.values(W.scores||{}).filter(x=>x>0);
+  return v.length ? (v.reduce((a,b)=>a+b,0)/v.length).toFixed(1) : '—';
+}
+function scoredWeeks(){ return Object.keys(S.weeks).filter(wk=>Object.values(S.weeks[wk].scores||{}).some(x=>x>0)).sort(); }
+
+function renderWeekly(){
+  const wk = weekKeyOf(new Date()), W = thisWeek(false);
+  const prevKey = scoredWeeks().filter(k=>k<wk).pop(), prev = prevKey ? S.weeks[prevKey] : null;
+  $('weekly-sub').textContent = weekLabel(wk)+' · score each area 1–10';
+  const cards = CATS.map(cat=>{
+    const score = W.scores[cat.id]||0, note = W.notes[cat.id]||'';
+    const btns = [1,2,3,4,5,6,7,8,9,10].map(n=>'<button class="sbtn'+(score===n?' on':'')+'" aria-label="'+n+' out of 10" onclick="setScore('+cat.id+','+n+')">'+n+'</button>').join('');
+    const last = prev && prev.scores[cat.id] ? '<div class="wlast">Last time: '+prev.scores[cat.id]+'</div>' : '';
+    return '<div class="week-card"><div class="week-head"><div><div class="wcat-name">'+esc(cat.name)+'</div><div class="wcat-theme">'+esc(cat.theme)+'</div></div>'+last+'</div>'+
+      '<div class="score-row" id="sr-'+cat.id+'">'+btns+'</div>'+
+      '<textarea class="field week-ta" rows="2" placeholder="'+(cat.id===3?'Win or focus… type “B&amp;B rev $680K” or “Nu-Tek rev $1.8M” and the number is tracked for you':'Win or focus this week…')+'" oninput="setNote('+cat.id+',this.value)">'+esc(note)+'</textarea>'+
+      '<div class="parsed-metrics" id="pm-'+cat.id+'">'+parsedPills(note)+'</div></div>';
+  }).join('');
+  $('weekly-view').innerHTML =
+    (W.done ? '<div class="week-done">&#10003; Checked in for the '+weekLabel(wk).toLowerCase()+'. You can still change anything below.</div>' : '')+
+    cards+
+    '<button class="btn btn-primary" onclick="finishWeek()">'+(W.done?'Update check-in':'Finish check-in')+'</button>'+
+    '<div class="week-note">Scores and notes save as you go. A fresh sheet starts every Monday.</div>';
+  updateDots();
+}
+function parsedPills(note){
+  return parseMetrics(note||'').map(p=>'<span class="parsed-pill">'+esc(p.label)+': '+fmtVal(p.val,p.unit)+'</span>').join('');
+}
+function setScore(catId, n){
+  const W = thisWeek(true);
+  if(W.scores[catId]===n) delete W.scores[catId]; else W.scores[catId]=n;
+  save();
+  const row = $('sr-'+catId);
+  if(row) row.querySelectorAll('.sbtn').forEach((b,i)=>b.classList.toggle('on', W.scores[catId]===i+1));
+}
+function setNote(catId, text){
+  const W = thisWeek(true);
+  if(text.trim()) W.notes[catId]=text; else delete W.notes[catId];
+  const pm = $('pm-'+catId); if(pm) pm.innerHTML = parsedPills(text);
   save();
 }
-
-function saveWeekly(){
-  const now = new Date();
-  const week={
-    date: now.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),
-    quarter: currentQuarterLabel(now),
-    month: currentMonthLabel(now),
-    scores:{...S.scores},
-    notes:{...S.notes}
-  };
-  S.savedWeeks.push(week);
-
-  // Auto-parse metrics from notes
-  const parsed=[];
-  CATS.forEach(cat=>{
-    const note=S.notes[cat.id]||'';
-    if(note)parseMetrics(note).forEach(p=>{S.metrics[p.id]=p.val;parsed.push(p);});
-  });
-
-  // Collect noteworthy items from this week to offer journal logging
-  const highlights = [];
-  CATS.forEach(cat=>{
-    const score = S.scores[cat.id]||0;
-    const note = S.notes[cat.id]||'';
-    if(score>=8 && note) highlights.push({cat:cat.name, score, note});
-    else if(note) highlights.push({cat:cat.name, score, note});
-  });
-
-  save();
-
-  // Show save confirmation
-  const el=document.getElementById('save-confirm');
-  el.style.display='block';
-  let msg = parsed.length ? `Saved. ${parsed.length} metric${parsed.length>1?'s':''} updated.` : 'Saved. Great week, Kamil.';
-  el.textContent = msg;
-  setTimeout(()=>el.style.display='none',2500);
-
-  // Offer journal logging for high-scoring or notable weeks
-  const highScores = CATS.filter(c=>(S.scores[c.id]||0)>=8 && (S.notes[c.id]||'').length>0);
-  if(highScores.length > 0){
-    const cat = highScores[0];
-    const noteSnippet = (S.notes[cat.id]||'').slice(0,80) + ((S.notes[cat.id]||'').length>80?'...':'');
-    pendingLog = {
-      label: `Week of ${week.date} · ${cat.name} (${S.scores[cat.id]}/10): ${noteSnippet}`,
-      horizon: 'cq'
-    };
-    pendingLogType = 'mov';
-    document.getElementById('modal-title').textContent = 'Log this week?';
-    document.getElementById('modal-yes-btn').textContent = 'Yes, add to Moves';
-    document.getElementById('modal-body').textContent = `You scored ${S.scores[cat.id]}/10 in ${cat.name} this week. Add a highlight to your 90-day journal?`;
-    setTimeout(()=>{document.getElementById('modal').classList.add('on');}, 800);
+function finishWeek(){
+  const W = thisWeek(true), wk = weekKeyOf(new Date());
+  if(!Object.keys(W.scores).length && !Object.keys(W.notes).length){ toast('Score at least one area first'); return; }
+  W.done = true; W.savedAt = Date.now();
+  // Numbers typed into notes are filed under this quarter
+  const qk = pkNow('quarterly'); let n = 0;
+  CATS.forEach(cat=>parseMetrics(W.notes[cat.id]||'').forEach(p=>{ S.mv[p.id+'@'+qk]=p.val; n++; }));
+  save(); renderWeekly(); window.scrollTo(0,0);
+  toast('Check-in saved'+(n?' · '+plural(n,'number')+' updated':''));
+  const top = CATS.filter(c=>(W.scores[c.id]||0)>=8 && W.notes[c.id]).sort((a,b)=>W.scores[b.id]-W.scores[a.id])[0];
+  if(top){
+    const note = W.notes[top.id], snip = note.length>90 ? note.slice(0,90)+'…' : note;
+    setTimeout(()=>askLog(top.name+' ('+W.scores[top.id]+'/10): '+snip, qk, 'Log this week’s highlight?',
+      'You gave '+top.name+' a '+W.scores[top.id]+' this week. Add your note to the journal?'), 700);
   }
 }
 
 // ============================================================
-// JOURNAL
+// JOURNAL — Memories, Moves & Magic
 // ============================================================
-const MMM_TYPES=[
-  {id:'mem',label:'Memories',color:'#534AB7'},
-  {id:'mov',label:'Moves',color:'#0F6E56'},
-  {id:'mag',label:'Magic',color:'#854F0B'}
+const MMM_TYPES = [
+  {id:'mem', label:'Memories', one:'memory', color:'#534AB7'},
+  {id:'mov', label:'Moves', one:'move', color:'#0F6E56'},
+  {id:'mag', label:'Magic', one:'magic moment', color:'#854F0B'}
 ];
+const JR_FOLD = 8;           // entries shown before "show all"
+let jrOpen = {};             // which lists are expanded this session
+
+function pkYear(pk){ return Number(String(pk).slice(0,4)); }
+function pkOrder(pk){ const m=String(pk).match(/^(\d{4})-Q(\d)$/); return m ? Number(m[1])*4+Number(m[2])-1 : pkYear(pk)*4-0.5; }
+function jrPkLabel(pk){ return /-Q\d$/.test(pk) ? pkLabel('quarterly',pk) : pk; }
+
+// Five views over the same journal: three quarters, the stretch before them
+// back to January of last year, and everything older.
+function jrHorizons(){
+  const now = new Date(), y = now.getFullYear();
+  const q0 = pkNow('quarterly'), q1 = pkPrev('quarterly',q0), q2 = pkPrev('quarterly',q1);
+  const top = [q0,q1,q2];
+  const rest = Object.keys(S.jr).filter(pk=>!top.includes(pk)).sort((a,b)=>pkOrder(b)-pkOrder(a));
+  const range = pk => { const s=pkStart('quarterly',pk), e=new Date(pkEnd('quarterly',pk)-1); return monthShort(s)+' – '+monthShort(e); };
+  const beforeQ2 = new Date(pkStart('quarterly',q2)-1);
+  return [
+    {id:'h0', title:pkLabel('quarterly',q0), sub:'This quarter', range:range(q0), pks:[q0], addPk:q0},
+    {id:'h1', title:pkLabel('quarterly',q1), sub:'Last quarter', range:range(q1), pks:[q1], addPk:q1},
+    {id:'h2', title:pkLabel('quarterly',q2), sub:'Two quarters ago', range:range(q2), pks:[q2], addPk:q2},
+    {id:'h3', title:'Earlier', sub:'The year before that', range:'Jan '+(y-1)+' – '+monthShort(beforeQ2), pks:rest.filter(pk=>pkYear(pk)>=y-1), addPk:String(y-1), mixed:true},
+    {id:'h4', title:(y-2)+' & before', sub:'The long view', range:'', pks:rest.filter(pk=>pkYear(pk)<=y-2), addPk:String(y-2), mixed:true}
+  ];
+}
+function jrItems(h, type){
+  const out = [];
+  h.pks.forEach(pk=>((S.jr[pk]||{})[type]||[]).forEach((text,idx)=>out.push({pk,idx,text})));
+  return out;
+}
 
 function renderJournal(){
-  const horizons = getHorizons();
-  document.getElementById('journal-sub').textContent = 'Four time horizons · ' + currentQuarterLabel();
-  document.getElementById('journal-view').innerHTML=horizons.map(h=>{
-    const atype=S.activeMMMType[h.id]||'mem';
-    const tabs=MMM_TYPES.map(t=>`<button class="mct ${atype===t.id?'on':''}" style="${atype===t.id?'border-bottom-color:'+t.color+';color:'+t.color:''}" onclick="switchMMMType('${h.id}','${t.id}')">${t.label}</button>`).join('');
-    const entries=getJournal(h.id,atype);
-    const color=MMM_TYPES.find(t=>t.id===atype).color;
-    const entriesHtml=entries.length
-      ?entries.map((e,i)=>`<div class="entry-pill"><div class="entry-dot" style="background:${color}"></div><div class="entry-t">${e}</div><button class="entry-del" onclick="delJournal('${h.id}','${atype}',${i})">×</button></div>`).join('')
-      :`<div class="empty-hint">No entries yet.</div>`;
-    const typeLabel=atype==='mem'?'memory':atype==='mov'?'move':'magic moment';
-    return `<div class="mmm-horizon">
-      <div class="mmm-hhead"><div class="mmm-htitle">${h.label}</div><div class="mmm-hrange">${h.range}</div></div>
-      <div class="mmm-tabs">${tabs}</div>
-      <div class="mmm-entries">${entriesHtml}</div>
-      <div class="add-bar">
-        <input class="add-inp" id="jinp-${h.id}" placeholder="Add a ${typeLabel}..." onkeydown="if(event.key==='Enter')addJournal('${h.id}')">
-        <button class="add-btn-sm" onclick="addJournal('${h.id}')">+ Add</button>
-      </div>
-    </div>`;
+  $('journal-sub').textContent = 'Five time horizons · tap any entry to edit it';
+  $('journal-view').innerHTML = jrHorizons().map(h=>{
+    const at = jrActiveType(h), T = MMM_TYPES.find(t=>t.id===at);
+    const tabs = MMM_TYPES.map(t=>{
+      const n = jrItems(h,t.id).length, on = at===t.id;
+      return '<button class="mct" style="'+(on?'border-bottom-color:'+t.color+';color:'+t.color:'')+'" onclick="switchMMM(\''+h.id+'\',\''+t.id+'\')">'+t.label+(n?'<i>'+n+'</i>':'')+'</button>';
+    }).join('');
+    const items = jrItems(h,at), key = h.id+'_'+at, folded = items.length>JR_FOLD+2 && !jrOpen[key];
+    const shown = folded ? items.slice(0,JR_FOLD) : items;
+    const list = shown.length ? shown.map(e=>
+      '<button class="entry-pill" onclick="editEntry(\''+e.pk+'\',\''+at+'\','+e.idx+')"><span class="entry-dot" style="background:'+T.color+'"></span>'+
+      '<span class="entry-t">'+esc(e.text)+'</span>'+(h.mixed?'<span class="entry-p">'+jrPkLabel(e.pk)+'</span>':'')+'</button>').join('')
+      : '<div class="empty-hint">Nothing here yet.</div>';
+    return '<div class="card"><div class="mmm-hhead"><div><div class="mmm-htitle">'+h.title+'</div><div class="mmm-hsub">'+h.sub+'</div></div><div class="mmm-hrange">'+h.range+'</div></div>'+
+      '<div class="mmm-tabs">'+tabs+'</div>'+
+      '<div class="mmm-entries">'+list+(folded?'<button class="mmm-more" onclick="jrOpen[\''+key+'\']=1;renderJournal()">Show all '+items.length+'</button>':'')+'</div>'+
+      '<div class="add-bar"><input class="field" id="jinp-'+h.id+'" placeholder="Add a '+T.one+'…" enterkeyhint="done" onkeydown="if(event.key===\'Enter\')addEntry(\''+h.id+'\')">'+
+      '<button class="btn btn-ghost btn-sm" onclick="addEntry(\''+h.id+'\')">Add</button></div></div>';
   }).join('');
 }
-
-function switchMMMType(hid,tid){S.activeMMMType[hid]=tid;save();renderJournal();}
-function addJournal(hid){
-  const inp=document.getElementById(`jinp-${hid}`);
-  const val=inp.value.trim();if(!val)return;
-  const tid=S.activeMMMType[hid]||'mem';
-  const k=hid+'_'+tid;
-  if(!S.journal[k])S.journal[k]=[...(SEEDS[hid]?.[tid]||[])];
-  S.journal[k].unshift(val);inp.value='';save();renderJournal();
+// The tab he last chose; otherwise the first one that has anything in it
+function jrActiveType(h){ return S.activeMMMType[h.id] || (TYPES.find(t=>jrItems(h,t).length) || 'mem'); }
+function switchMMM(hid, tid){ S.activeMMMType[hid]=tid; save(); renderJournal(); }
+function addEntry(hid){
+  const h = jrHorizons().find(x=>x.id===hid), inp = $('jinp-'+hid);
+  const text = inp.value.trim(); if(!h || !text) return;
+  jrList(h.addPk, jrActiveType(h)).unshift(text);
+  save(); renderJournal();
+  const again = $('jinp-'+hid); if(again) again.focus();
 }
-function delJournal(hid,tid,idx){
-  const k=hid+'_'+tid;S.journal[k].splice(idx,1);save();renderJournal();
+function typeChips(sel, fn){
+  return '<div class="chips">'+MMM_TYPES.map(t=>'<button class="chip'+(sel===t.id?' on':'')+'" data-type="'+t.id+'"'+(sel===t.id?' style="background:'+t.color+';border-color:'+t.color+'"':'')+' onclick="'+fn+'(\''+t.id+'\')">'+t.label.replace(/ies$/,'y').replace(/s$/,'')+'</button>').join('')+'</div>';
+}
+let sheetType = 'mov';
+function pickType(t){
+  sheetType = t;
+  document.querySelectorAll('#sheet-in .chip').forEach(c=>{
+    const T = MMM_TYPES.find(x=>x.id===c.dataset.type), on = c.dataset.type===t;
+    c.classList.toggle('on',on); c.style.background = on?T.color:''; c.style.borderColor = on?T.color:'';
+  });
+}
+function editEntry(pk, type, idx){
+  const text = ((S.jr[pk]||{})[type]||[])[idx]; if(text==null) return;
+  sheetType = type;
+  const args = '\''+pk+'\',\''+type+'\','+idx;
+  openSheet('<div class="sheet-title">Edit entry</div><div class="sheet-body">'+jrPkLabel(pk)+'</div>'+
+    '<textarea class="field" id="je-text" rows="3">'+esc(text)+'</textarea>'+
+    '<label class="fl">Kind</label>'+typeChips(type,'pickType')+
+    '<div class="sheet-actions"><button class="btn btn-primary" onclick="saveEntry('+args+')">Save</button>'+
+    '<button class="btn btn-danger" onclick="deleteEntry('+args+')">Delete entry</button>'+
+    '<button class="btn btn-ghost" onclick="closeSheet()">Cancel</button></div>');
+}
+function saveEntry(pk, type, idx){
+  const list = jrList(pk,type), text = $('je-text').value.trim();
+  if(text){
+    if(sheetType===type) list[idx] = text;
+    else { list.splice(idx,1); jrList(pk,sheetType).unshift(text); }
+  }
+  save(); closeSheet(); renderJournal();
+}
+function deleteEntry(pk, type, idx){
+  const list = jrList(pk,type), text = list[idx];
+  list.splice(idx,1);
+  save(); closeSheet(); renderJournal();
+  toast('Entry deleted', ()=>{ list.splice(Math.min(idx,list.length),0,text); save(); renderJournal(); });
+}
+
+// Offer to put a win into the journal
+let pendingLog = null;
+function askLog(text, pk, title, body){
+  pendingLog = {text, pk}; sheetType = 'mov';
+  openSheet('<div class="sheet-title">'+esc(title)+'</div><div class="sheet-body">'+esc(body)+'</div>'+
+    '<label class="fl">File it under</label>'+typeChips('mov','pickType')+
+    '<div class="sheet-actions"><button class="btn btn-primary" onclick="confirmLog()">Add to journal</button>'+
+    '<button class="btn btn-ghost" onclick="closeSheet()">Not this one</button></div>');
+}
+function confirmLog(){
+  if(!pendingLog) return closeSheet();
+  jrList(pendingLog.pk, sheetType).unshift(pendingLog.text);
+  const T = MMM_TYPES.find(t=>t.id===sheetType);
+  save(); closeSheet();
+  toast('Added to '+T.label+' · '+jrPkLabel(pendingLog.pk));
+  pendingLog = null;
+  if($('page-journal').classList.contains('on')) renderJournal();
 }
 
 // ============================================================
 // REPORT
 // ============================================================
 function renderReport(){
+  ensureCurrent();
   const now = new Date();
-  document.getElementById('report-sub').textContent = 'Live snapshot · ' + currentQuarterLabel(now);
+  $('report-sub').textContent = 'Where things stand · '+now.toLocaleDateString('en-US',{month:'long',day:'numeric'});
+  const weeks = scoredWeeks(), latestKey = weeks[weeks.length-1], latest = latestKey ? S.weeks[latestKey] : null;
+  const m = totalProgress('monthly'), q = totalProgress('quarterly');
 
-  const scores=CATS.map(c=>S.scores[c.id]||0);
-  const filled=scores.filter(s=>s>0);
-  const avg=filled.length?(filled.reduce((a,b)=>a+b,0)/filled.length).toFixed(1):'—';
-  const totalGoals=CATS.reduce((a,cat)=>a+getUserGoals(cat.id,'quarterly').length,0);
-  const doneGoals=CATS.reduce((a,cat)=>a+getUserGoals(cat.id,'quarterly').filter(g=>g.done).length,0);
-  const pct=totalGoals?Math.round((doneGoals/totalGoals)*100):0;
-
-  const catRows=CATS.map(cat=>{
-    const s=S.scores[cat.id]||0;
-    return `<div class="bar-row">
-      <div class="bar-name"><div class="bar-dot-sm" style="background:${cat.color}"></div>${cat.name}</div>
-      <div class="bar-wrap"><div class="bar-fill" style="width:${s*10}%;background:${cat.color}"></div></div>
-      <div class="bar-score">${s>0?s+'/10':'—'}</div>
-    </div>`;
+  const catRows = CATS.map(cat=>{
+    const s = latest ? (latest.scores[cat.id]||0) : 0;
+    return '<div class="bar-row"><div class="bar-name"><span class="bar-dot-sm" style="background:'+cat.color+'"></span>'+esc(cat.name)+'</div>'+
+      '<div class="bar-wrap"><div class="bar-fill" style="width:'+(s*10)+'%;background:'+cat.color+'"></div></div>'+
+      '<div class="bar-score">'+(s?s+'/10':'—')+'</div></div>';
   }).join('');
 
-  // Group saved weeks by quarter for history display
-  const byQuarter = {};
-  S.savedWeeks.forEach(w=>{
-    const qk = w.quarter || 'Unknown';
-    if(!byQuarter[qk]) byQuarter[qk] = [];
-    byQuarter[qk].push(w);
-  });
-  const histHtml = Object.keys(byQuarter).reverse().slice(0,4).map(qk=>{
-    const weeks = byQuarter[qk];
-    const allScores = weeks.flatMap(w=>Object.values(w.scores).filter(v=>v>0));
-    const qa = allScores.length?(allScores.reduce((a,b)=>a+b,0)/allScores.length).toFixed(1):'—';
-    return `<div style="padding:10px 0;border-bottom:0.5px solid var(--border)">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
-        <span style="font-size:13px;font-weight:500;color:var(--text)">${qk}</span>
-        <span style="font-size:14px;font-weight:500;color:var(--text)">${qa} avg</span>
-      </div>
-      <div style="font-size:11px;color:var(--text3)">${weeks.length} week${weeks.length!==1?'s':''} logged</div>
-    </div>`;
-  }).join('') || '<div style="font-size:13px;color:var(--text3);font-style:italic;padding:8px 0">No weeks saved yet.</div>';
+  // Last 8 weeks, oldest to newest, gaps shown as gaps
+  const cols = [];
+  for(let i=7;i>=0;i--){
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate()-7*i), wk = weekKeyOf(d), W = S.weeks[wk];
+    const a = W ? parseFloat(weekAvg(W)) : NaN;
+    cols.push({wk, a:isNaN(a)?null:a});
+  }
+  const trend = '<div class="trend">'+cols.map(c=>'<div class="trend-col'+(c.a==null?' empty':'')+'"><div class="trend-v">'+(c.a==null?'':c.a.toFixed(1))+'</div><div class="trend-bar" style="height:'+(c.a==null?3:Math.round(c.a*5.2))+'px"></div></div>').join('')+'</div>'+
+    '<div class="trend-labels">'+cols.map(c=>'<span>'+weekDate(c.wk).toLocaleDateString('en-US',{month:'numeric',day:'numeric'})+'</span>').join('')+'</div>';
 
-  const myself=[
+  // Number goals for this month and quarter
+  const numBlock = p => {
+    const rows = [];
+    CATS.forEach(cat=>goalsOf(cat.id,p).forEach(g=>{
+      if(g.type!=='metric') return;
+      const pk = pkNow(p), v = mVal(g,pk), pc = g.target ? Math.min(100,pct(v||0,g.target)) : 0;
+      rows.push('<div class="num-row"><div class="num-top"><span>'+esc(g.label)+'</span><span><b>'+(v!=null?fmtVal(v,g.unit):'\u2014')+'</b> / '+fmtVal(g.target,g.unit)+'</span></div>'+
+        '<div class="bar-wrap"><div class="bar-fill" style="width:'+pc+'%;background:'+cat.color+'"></div></div></div>');
+    }));
+    return rows.length ? '<div class="sl">The numbers \u00b7 '+pkLabel(p,pkNow(p))+'</div><div class="card"><div class="card-body" style="padding-top:6px;padding-bottom:6px">'+rows.join('')+'</div></div>' : '';
+  };
+  const numRows = numBlock('monthly')+numBlock('quarterly');
+
+  const recs = Object.keys(S.reviews).map(k=>{ const [period,pk]=k.split(':'); return {period,pk,r:S.reviews[k]}; })
+    .sort((a,b)=>(b.r.closedAt||0)-(a.r.closedAt||0));
+  const recRows = recs.map(x=>
+    '<button class="rec-row" onclick="openRecord(\''+x.period+'\',\''+x.pk+'\')"><div class="rec-pct">'+pct(x.r.done||0,x.r.total||0)+'%</div>'+
+    '<div class="rec-main"><div class="rec-title">'+pkLabel(x.period,x.pk)+'</div><div class="rec-note">'+(x.r.note?esc(x.r.note):(x.r.done||0)+' of '+(x.r.total||0)+' goals')+'</div></div><div class="rec-arrow">&rsaquo;</div></button>').join('');
+
+  const byQ = {};
+  weeks.forEach(wk=>{ const k=quarterKeyOf(weekDate(wk)); (byQ[k]=byQ[k]||[]).push(S.weeks[wk]); });
+  const hist = Object.keys(byQ).sort().reverse().slice(0,4).map(k=>{
+    const all = byQ[k].flatMap(W=>Object.values(W.scores).filter(v=>v>0));
+    return '<div class="hist-row"><div><div style="font-size:14.5px;font-weight:500">'+pkLabel('quarterly',k)+'</div><div style="font-size:12.5px;color:var(--text2)">'+plural(byQ[k].length,'week')+' logged</div></div>'+
+      '<div style="font-size:15px;font-weight:500">'+(all.reduce((a,b)=>a+b,0)/all.length).toFixed(1)+' avg</div></div>';
+  }).join('');
+
+  const myself = [
     {h:'Last 90 days', t:'You stayed on track. Executing the difficult changes, still living life to the fullest and creating unforgettable memories.'},
     {h:'Last 12 months', t:'How proud he is about staying on track. Executing the difficult changes, still living life to the fullest and creating unforgettable memories.'},
     {h:'Last 3 years', t:'The level of perseverance and courage was extraordinary. A discovery of a resilient self.'},
-    {h:'5-year vision', t:'You\'re putting in the work and making Big Happen. Stay obsessed with execution and keep creating magic along the way.'}
+    {h:'5-year vision', t:'You’re putting in the work and making Big Happen. Stay obsessed with execution and keep creating magic along the way.'}
   ];
 
-  document.getElementById('report-view').innerHTML=`
-    <div class="stat-grid">
-      <div class="stat-card"><div class="stat-num">${avg}</div><div class="stat-label">Weekly avg</div></div>
-      <div class="stat-card"><div class="stat-num">${pct}%</div><div class="stat-label">Q goals done</div></div>
-      <div class="stat-card"><div class="stat-num">${S.savedWeeks.length}</div><div class="stat-label">Weeks logged</div></div>
-    </div>
-    <div class="sl">Category scores · ${currentQuarterLabel(now)}</div>
-    <div class="card"><div class="card-body">${catRows}</div></div>
-    <div class="sl" style="margin-top:16px">Check-in history by quarter</div>
-    <div class="card"><div class="card-body">${histHtml}</div></div>
-    <div class="sl" style="margin-top:16px">Future self says...</div>
-    ${myself.map(m=>`<div class="myself-card"><div class="myself-horizon">${m.h}</div><div class="myself-text">"${m.t}"</div></div>`).join('')}
-  `;
-}
-
-// Give every category a record for the CURRENT month on load, whether or not
-// its month tab is ever opened. Monthly records used to be created lazily —
-// only when you tapped into "month" for that category — so a month you never
-// tapped into left no trace at all, and there was nothing to review once it
-// ended. Quarterly records were always created eagerly by renderCatGrid();
-// monthly ones now match.
-function ensureCurrentMonthRecords(){
-  CATS.forEach(cat=>getUserGoals(cat.id,'monthly'));
+  $('report-view').innerHTML =
+    '<div class="stat-grid">'+
+      '<div class="stat-card"><div class="stat-num">'+(latest?weekAvg(latest):'—')+'</div><div class="stat-label">Last check-in</div></div>'+
+      '<div class="stat-card"><div class="stat-num">'+pct(m.done,m.total)+'%</div><div class="stat-label">'+now.toLocaleDateString('en-US',{month:'short'})+' goals</div></div>'+
+      '<div class="stat-card"><div class="stat-num">'+pct(q.done,q.total)+'%</div><div class="stat-label">'+pkLabel('quarterly',pkNow('quarterly'))+' goals</div></div>'+
+    '</div>'+
+    '<div class="sl">How each area scored'+(latestKey?' · '+weekLabel(latestKey).toLowerCase():'')+'</div>'+
+    '<div class="card"><div class="card-body">'+(latest?catRows:'<div class="empty-hint">No check-ins yet. Your scores will show here after the first one.</div>')+'</div></div>'+
+    (cols.some(c=>c.a!=null) ? '<div class="sl">Check-in average, last 8 weeks</div><div class="card"><div class="card-body">'+trend+'</div></div>' : '')+
+    numRows+
+    '<div class="sl">Closed-out periods</div><div class="card"><div class="card-body" style="padding-top:4px;padding-bottom:4px">'+
+      (recRows || '<div class="empty-hint" style="padding:10px 0">When you close out a month, quarter or year it’s kept here — score, numbers and what you wrote.</div>')+'</div></div>'+
+    (hist ? '<div class="sl">Check-ins by quarter</div><div class="card"><div class="card-body" style="padding-top:4px;padding-bottom:4px">'+hist+'</div></div>' : '')+
+    '<div class="sl">Future self says…</div>'+
+    myself.map(x=>'<div class="myself-card"><div class="myself-horizon">'+x.h+'</div><div class="myself-text">“'+x.t+'”</div></div>').join('');
 }
 
 // ============================================================
-// MONTH REVIEW
-// A finished month never disappears on its own. Every past month that has
-// goals stays in the "awaiting review" queue until it is explicitly closed
-// out — however many months roll by in the meantime.
+// PERIOD REVIEW — closing out a month, quarter or year
 // ============================================================
-function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function monthKeyOf(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
-function currentMonthKey(){ return monthKeyOf(new Date()); }
-function monthKeyLabel(mk){
-  const [y,m]=mk.split('-').map(Number);
-  return new Date(y,m-1,1).toLocaleDateString('en-US',{month:'long',year:'numeric'});
-}
-function monthKeyShort(mk){
-  const [y,m]=mk.split('-').map(Number);
-  return new Date(y,m-1,1).toLocaleDateString('en-US',{month:'short',year:'numeric'});
-}
-function monthGoalsKey(catId,mk){ return 'goals_'+catId+'_monthly_'+mk; }
-function goalsForMonth(catId,mk){ return (S.userGoals && S.userGoals[monthGoalsKey(catId,mk)]) || []; }
+let rv = null;   // {period, pk, decisions:{goalId:'carry'|'drop'}, note, noteType}
+const RV_EYEBROW = {monthly:'Month in review', quarterly:'Quarter in review', yearly:'Year in review'};
 
-// Clear the legacy reviewed_month_* flags WITHOUT treating them as reviews.
-// The old review flow crashed before it ever ran, and the only path that set a
-// flag was its "found nothing to review" branch — which fired both when a month
-// was genuinely complete AND when the month had left no record at all. Honouring
-// them would silently bury months that do hold data. Let getUnreviewedMonths()
-// decide from the records themselves.
-function migrateLegacyReviewFlags(){
-  if(!S.monthReviews) S.monthReviews={};
-  let touched=false;
-  Object.keys(S).forEach(k=>{
-    if(/^reviewed_month_\d{4}-\d{2}$/.test(k)){ delete S[k]; touched=true; }
-  });
-  if(touched) save();
+function scorecard(period, pk){
+  return CATS.map(cat=>Object.assign({cat}, catProgress(cat.id,period,pk))).filter(r=>r.total>0);
 }
-
-// Every month with goals that is older than this one and not yet closed out.
-// Oldest first — the queue you work through.
-function getUnreviewedMonths(){
-  if(!S.monthReviews) S.monthReviews={};
-  if(!S.userGoals) return [];
-  const cur=currentMonthKey(), out=new Set();
-  Object.keys(S.userGoals).forEach(k=>{
-    const m=k.match(/^goals_\d+_monthly_(\d{4}-\d{2})$/);
-    if(m && m[1]<cur && !S.monthReviews[m[1]]) out.add(m[1]);
-  });
-  return [...out].sort();
-}
-
-function monthScorecard(mk){
-  return CATS.map(cat=>{
-    const g=goalsForMonth(cat.id,mk).filter(x=>x.type!=='metric');
-    return {cat, done:g.filter(x=>x.done).length, total:g.length};
-  }).filter(r=>r.total>0);
-}
-
-function monthOpenGoals(mk){
-  const out=[];
+// Sort a finished period's goals into: numbers, one-offs that need a
+// decision, and repeating goals that are already back on the current list.
+function reviewItems(period, pk){
+  const cur = pkNow(period), open=[], missed=[], nums=[];
   CATS.forEach(cat=>{
-    goalsForMonth(cat.id,mk).forEach((g,idx)=>{
-      if(g.type!=='metric' && !g.done) out.push({cat,goal:g,idx,mk});
+    const now = goalsOf(cat.id, period, cur);
+    goalsOf(cat.id, period, pk).forEach((g,idx)=>{
+      if(g.type==='metric'){ nums.push({cat,g,idx}); return; }
+      if(g.done) return;
+      const back = now.some(c=>c.type!=='metric' && ((g.tid && c.tid===g.tid) || c.label===g.label));
+      (back ? missed : open).push({cat,g,idx});
     });
   });
-  return out;
+  return {open, missed, nums};
 }
 
-function monthMetrics(mk){
-  const out=[];
-  CATS.forEach(cat=>{
-    goalsForMonth(cat.id,mk).forEach(g=>{
-      if(g.type==='metric'){
-        const mid=g.metricId||g.id, v=S.metrics[mid];
-        if(v!==undefined && v!==null && v!=='' && !isNaN(v)) out.push({cat,g,mid,val:v});
-      }
-    });
-  });
-  return out;
+function showOverlay(html){
+  const el = $('review-overlay');
+  el.innerHTML = html; el.classList.add('on'); document.body.style.overflow='hidden';
+}
+function closeReview(){
+  $('review-overlay').classList.remove('on'); document.body.style.overflow='';
+  rv = null; refresh();
+}
+function rvHead(eyebrow, title){
+  return '<div class="rv-head"><div class="rv-head-in"><div><div class="rv-eyebrow">'+eyebrow+'</div><div class="rv-month">'+title+'</div></div>'+
+    '<button class="rv-x" onclick="closeReview()" aria-label="Close">&#215;</button></div></div>';
+}
+function scorecardHtml(rows){
+  return rows.length ? rows.map(r=>'<div class="rv-row"><span class="rv-row-dot" style="background:'+r.cat.color+'"></span><div class="rv-row-name">'+esc(r.cat.name)+'</div>'+
+    '<div class="rv-row-bar"><div style="height:100%;width:'+pct(r.done,r.total)+'%;background:'+r.cat.color+';border-radius:2px"></div></div>'+
+    '<div class="rv-row-frac">'+r.done+'/'+r.total+'</div></div>').join('') : '<div class="rv-empty">No goals were set.</div>';
 }
 
-// ── BANNER ────────────────────────────────────────────────────────────────
-function renderReviewBanner(){
-  const el=document.getElementById('review-banner');
-  if(!el) return;
-  const pending=getUnreviewedMonths();
-  if(!pending.length){ el.style.display='none'; el.innerHTML=''; return; }
-  const openCount=pending.reduce((n,mk)=>n+monthOpenGoals(mk).length,0);
-  el.style.display='block';
-  el.innerHTML=
-    '<div class="rvb-title">'+(pending.length===1
-      ? monthKeyLabel(pending[0])+' is waiting on your review'
-      : pending.length+' months are waiting on your review')+'</div>'+
-    '<div class="rvb-sub">'+openCount+' goal'+(openCount===1?'':'s')+' still open. Nothing gets archived until you close it out.</div>'+
-    '<div class="rvb-chips">'+pending.map(mk=>
-      '<button class="rvb-chip" onclick="openMonthReview(\''+mk+'\')">'+monthKeyShort(mk)+' &rarr;</button>').join('')+'</div>';
+function openReview(period, pk){
+  rv = {period, pk, decisions:{}, note:'', noteType:'mov'};
+  renderReview(); $('review-overlay').scrollTop = 0;
 }
+function keepNote(){ const ta=$('rv-note'); if(ta && rv) rv.note = ta.value; }
 
-// ── CLOSE-OUT ─────────────────────────────────────────────────────────────
-let rvMonth=null, rvDecisions={}, rvNote='', rvNoteType='mov';
+function renderReview(){
+  if(!rv) return;
+  keepNote();
+  const {period, pk} = rv, word = PERIOD_WORD[period], curLabel = pkLabel(period,pkNow(period));
+  const card = scorecard(period,pk), it = reviewItems(period,pk);
+  const done = card.reduce((n,r)=>n+r.done,0), total = card.reduce((n,r)=>n+r.total,0);
 
-function openMonthReview(mk){
-  rvMonth=mk; rvDecisions={}; rvNote=''; rvNoteType='mov';
-  renderMonthReview();
-  document.getElementById('review-overlay').classList.add('on');
-  document.body.style.overflow='hidden';
-  window.scrollTo(0,0);
-}
+  const numsHtml = it.nums.length ? '<div class="sl">The numbers — fill in or correct</div><div class="rv-card">'+it.nums.map(n=>{
+    const v = mVal(n.g,pk);
+    return '<div class="rv-met"><div class="rv-met-l">'+esc(n.g.label)+'<small>Target '+fmtVal(n.g.target,n.g.unit)+(v!=null?' · '+pct(v,n.g.target)+'%':'')+'</small></div>'+
+      '<input class="metric-inp" type="text" inputmode="decimal" aria-label="'+esc(n.g.label)+'" value="'+(v!=null?v:'')+'" placeholder="—" onchange="rvSetMetric('+n.cat.id+','+n.idx+',this.value)"></div>';
+  }).join('')+'</div>' : '';
 
-function closeMonthReview(){
-  document.getElementById('review-overlay').classList.remove('on');
-  document.body.style.overflow='';
-  rvMonth=null; rvDecisions={}; rvNote='';
-  renderCatGrid(); renderCatDetail();
-}
+  const openHtml = it.open.length ? '<div class="sl">Unfinished — decide on each</div>'+
+    (it.open.length>1 ? '<div class="rv-quick"><button onclick="rvDecideAll(\'carry\')">Carry all forward</button><button onclick="rvDecideAll(\'drop\')">Drop all</button></div>' : '')+
+    it.open.map(o=>{
+      const d = rv.decisions[o.g.id];
+      return '<div class="rv-open"><div class="rv-open-head"><div class="rv-open-cat" style="color:'+o.cat.color+'">'+esc(o.cat.name)+'</div>'+
+        '<button class="rv-done-btn" onclick="rvMarkDone('+o.cat.id+','+o.idx+')">I did this &#10003;</button></div>'+
+        '<div class="rv-open-label">'+esc(o.g.label)+'</div><div class="rv-open-acts">'+
+        '<button class="rv-act'+(d==='carry'?' on':'')+'" onclick="rvDecide(\''+o.g.id+'\',\'carry\')">Carry to '+esc(pkLabel(period,pkNow(period),true))+'</button>'+
+        '<button class="rv-act'+(d==='drop'?' on drop':'')+'" onclick="rvDecide(\''+o.g.id+'\',\'drop\')">Drop it</button></div></div>';
+    }).join('') : '';
 
-function rvToggleDone(catId,mk,idx){
-  const g=(S.userGoals[monthGoalsKey(catId,mk)]||[])[idx];
-  if(!g) return;
-  g.done=!g.done;
-  if(g.done) delete rvDecisions[g.id];
-  save(); renderMonthReview();
-}
+  const missedHtml = !it.missed.length ? '' : !rv.showMissed
+    ? '<div class="sl">Repeating goals that weren’t hit</div><div class="rv-card" style="padding:14px 16px"><div class="rv-missed-t" style="margin-bottom:11px">'+plural(it.missed.length,'repeating goal')+
+      (it.missed.length===1?' wasn’t':' weren’t')+' ticked off. No decision needed — '+(it.missed.length===1?'it’s':'they’re')+' already back on '+esc(curLabel)+'’s list.</div>'+
+      '<button class="btn btn-ghost btn-sm" onclick="keepNote();rv.showMissed=true;renderReview()">Show them — I did some of these</button></div>'
+    : '<div class="sl">Missed — already back on '+esc(curLabel)+'’s list</div><div class="rv-card">'+it.missed.map(o=>
+    '<div class="rv-missed"><div class="rv-missed-t"><small style="color:'+o.cat.color+'">'+esc(o.cat.name)+'</small>'+esc(o.g.label)+'</div>'+
+    '<button class="rv-done-btn" onclick="rvMarkDone('+o.cat.id+','+o.idx+')">I did this &#10003;</button></div>').join('')+'</div>';
 
-function rvDecide(goalId,choice){
-  if(rvDecisions[goalId]===choice) delete rvDecisions[goalId];
-  else rvDecisions[goalId]=choice;
-  renderMonthReview();
-}
-
-function rvDecideAll(choice){
-  monthOpenGoals(rvMonth).forEach(o=>{ rvDecisions[o.goal.id]=choice; });
-  renderMonthReview();
-}
-
-function rvSetNoteType(t){ rvNoteType=t; renderMonthReview(); }
-
-function renderMonthReview(){
-  const mk=rvMonth;
-  if(!mk) return;
-  const ta=document.getElementById('rv-note'); if(ta) rvNote=ta.value;
-
-  const card=monthScorecard(mk);
-  const open=monthOpenGoals(mk);
-  const mets=monthMetrics(mk);
-  const totDone=card.reduce((n,r)=>n+r.done,0);
-  const totAll=card.reduce((n,r)=>n+r.total,0);
-  const pct=totAll?Math.round(totDone/totAll*100):0;
-
-  const rows=card.length ? card.map(r=>{
-    const p=r.total?Math.round(r.done/r.total*100):0;
-    return '<div class="rv-row"><div class="rv-row-dot" style="background:'+r.cat.color+'"></div>'+
-      '<div class="rv-row-name">'+r.cat.name+'</div>'+
-      '<div class="rv-row-bar"><div style="height:100%;width:'+p+'%;background:'+r.cat.color+';border-radius:2px"></div></div>'+
-      '<div class="rv-row-frac">'+r.done+'/'+r.total+'</div></div>';
-  }).join('') : '<div class="rv-empty">No monthly goals were set for this month.</div>';
-
-  const metHtml = mets.length
-    ? '<div class="sl" style="margin-top:24px">Numbers on record</div><div class="rv-card">'+
-      mets.map(m=>{
-        const p=m.g.target?Math.min(100,Math.round(m.val/m.g.target*100)):0;
-        return '<div class="rv-met"><div class="rv-met-l">'+esc(m.g.label)+'</div>'+
-          '<div class="rv-met-v">'+fmtVal(m.val,m.g.unit)+
-          (m.g.target?'<span class="rv-met-p"> &middot; '+p+'% of target</span>':'')+'</div></div>';
-      }).join('')+'</div>'
-    : '';
-
-  const quick = open.length>1
-    ? '<div class="rv-quick"><button onclick="rvDecideAll(\'carry\')">Carry all forward</button>'+
-      '<button onclick="rvDecideAll(\'drop\')">Drop all</button></div>'
-    : '';
-
-  const openHtml = open.length ? open.map(o=>{
-    const d=rvDecisions[o.goal.id];
-    return '<div class="rv-open'+(d?' decided':'')+'">'+
-      '<div class="rv-open-head"><div class="rv-open-cat" style="color:'+o.cat.color+'">'+o.cat.name+'</div>'+
-      '<button class="rv-done-btn" onclick="rvToggleDone('+o.cat.id+',\''+mk+'\','+o.idx+')">Actually done &#10003;</button></div>'+
-      '<div class="rv-open-label">'+esc(o.goal.label)+'</div>'+
-      '<div class="rv-open-acts">'+
-        '<button class="rv-act'+(d==='carry'?' on':'')+'" onclick="rvDecide(\''+o.goal.id+'\',\'carry\')">Carry forward</button>'+
-        '<button class="rv-act'+(d==='drop'?' on drop':'')+'" onclick="rvDecide(\''+o.goal.id+'\',\'drop\')">Drop it</button>'+
-      '</div></div>';
-  }).join('') : '<div class="rv-empty">Nothing left open &mdash; every goal this month is accounted for.</div>';
-
-  const undecided=open.filter(o=>!rvDecisions[o.goal.id]).length;
-  const TYPES=[{id:'mem',l:'Memory',c:'#534AB7'},{id:'mov',l:'Move',c:'#0F6E56'},{id:'mag',l:'Magic',c:'#854F0B'}];
-  const typeBtns=TYPES.map(t=>'<button class="rv-type'+(rvNoteType===t.id?' on':'')+'"'+
-    (rvNoteType===t.id?' style="background:'+t.c+';border-color:'+t.c+'"':'')+
-    ' onclick="rvSetNoteType(\''+t.id+'\')">'+t.l+'</button>').join('');
-
-  document.getElementById('review-overlay').innerHTML=
-    '<div class="rv-head"><div><div class="rv-eyebrow">Month in review</div>'+
-      '<div class="rv-month">'+monthKeyLabel(mk)+'</div></div>'+
-      '<button class="rv-x" onclick="closeMonthReview()">&#215;</button></div>'+
+  const undecided = it.open.filter(o=>!rv.decisions[o.g.id]).length;
+  showOverlay(rvHead(RV_EYEBROW[period], pkLabel(period,pk))+
     '<div class="rv-body">'+
-      '<div class="rv-headline"><div class="rv-headline-num">'+pct+'%</div>'+
-        '<div class="rv-headline-txt">'+totDone+' of '+totAll+' goals closed<br>across '+card.length+' area'+(card.length===1?'':'s')+'</div></div>'+
-      '<div class="sl">Where the month landed</div><div class="rv-card">'+rows+'</div>'+
-      metHtml+
-      '<div class="sl" style="margin-top:24px">Still open &mdash; decide on each</div>'+
-      quick+openHtml+
-      '<div class="sl" style="margin-top:24px">What this month taught you</div>'+
-      '<textarea class="rv-note" id="rv-note" placeholder="What worked, what didn\'t, what you\'re carrying into next month...">'+esc(rvNote)+'</textarea>'+
-      '<div class="rv-types">'+typeBtns+'</div>'+
-      '<div class="rv-foot" style="text-align:left;margin-top:7px">Saved with the month. If you write something, it also lands in your journal for the current quarter.</div>'+
+      '<div class="rv-headline"><div class="rv-headline-num">'+pct(done,total)+'%</div><div class="rv-headline-txt">'+done+' of '+total+' goals hit<br>across '+plural(card.length,'area')+'</div></div>'+
+      '<div class="sl">Where the '+word+' landed</div><div class="rv-card">'+scorecardHtml(card)+'</div>'+
+      numsHtml+openHtml+missedHtml+
+      (!it.open.length && !it.missed.length ? '<div class="sl">Unfinished</div><div class="rv-empty">Nothing left open — every goal is accounted for.</div>' : '')+
+      '<div class="sl">What this '+word+' taught you</div>'+
+      '<textarea class="field" id="rv-note" rows="4" placeholder="What worked, what didn’t, what you’re taking into the next one…">'+esc(rv.note)+'</textarea>'+
+      '<div style="margin-top:9px">'+rvTypeChips()+'</div>'+
+      '<div class="rv-foot" style="text-align:left">Optional. It’s kept with the '+word+', and also lands in your journal.</div>'+
       '<div class="rv-warn" id="rv-warn"></div>'+
-      '<button class="rv-close-btn" onclick="closeOutMonth()">Close out '+monthKeyLabel(mk)+'</button>'+
-      '<div class="rv-foot">'+(undecided
-        ? undecided+' goal'+(undecided===1?'':'s')+' still needs a decision'
-        : 'Everything is accounted for')+'</div>'+
-    '</div>';
+      '<button class="btn btn-primary" style="margin-top:20px" onclick="closeOut()">Close out '+pkLabel(period,pk)+'</button>'+
+      '<div class="rv-foot">'+(undecided ? plural(undecided,'goal')+' still '+(undecided===1?'needs':'need')+' a decision' : 'Everything is accounted for')+'</div>'+
+    '</div>');
+}
+function rvTypeChips(){
+  return '<div class="chips">'+MMM_TYPES.map(t=>'<button class="chip'+(rv.noteType===t.id?' on':'')+'"'+(rv.noteType===t.id?' style="background:'+t.color+';border-color:'+t.color+'"':'')+' onclick="rvType(\''+t.id+'\')">'+t.label.replace(/ies$/,'y').replace(/s$/,'')+'</button>').join('')+'</div>';
+}
+function rvType(t){ keepNote(); rv.noteType=t; renderReview(); }
+function rvDecide(id, choice){ if(rv.decisions[id]===choice) delete rv.decisions[id]; else rv.decisions[id]=choice; renderReview(); }
+function rvDecideAll(choice){ reviewItems(rv.period,rv.pk).open.forEach(o=>{ rv.decisions[o.g.id]=choice; }); renderReview(); }
+function rvMarkDone(catId, idx){
+  const g = goalsOf(catId, rv.period, rv.pk)[idx]; if(!g) return;
+  g.done = true; delete rv.decisions[g.id]; save(); renderReview();
+}
+function rvSetMetric(catId, idx, raw){
+  const g = goalsOf(catId, rv.period, rv.pk)[idx]; if(!g) return;
+  const v = parseMoney(raw);
+  if(String(raw).trim()==='') delete S.mv[mKey(g,rv.pk)];
+  else if(!isNaN(v)) S.mv[mKey(g,rv.pk)] = v;
+  save(); renderReview();
 }
 
-function closeOutMonth(){
-  const mk=rvMonth;
-  if(!mk) return;
-  const open=monthOpenGoals(mk);
-  const undecided=open.filter(o=>!rvDecisions[o.goal.id]);
+function closeOut(){
+  if(!rv) return;
+  keepNote();
+  const {period, pk} = rv, it = reviewItems(period,pk);
+  const undecided = it.open.filter(o=>!rv.decisions[o.g.id]);
   if(undecided.length){
-    const w=document.getElementById('rv-warn');
-    if(w){
-      w.textContent=undecided.length+' goal'+(undecided.length===1?'':'s')+
-        ' still need'+(undecided.length===1?'s':'')+' a decision — carry forward, drop, or mark done.';
-      w.style.display='block';
-      w.scrollIntoView({behavior:'smooth',block:'center'});
-    }
+    const w = $('rv-warn');
+    w.textContent = plural(undecided.length,'goal')+' still '+(undecided.length===1?'needs':'need')+' a decision — carry it forward, drop it, or mark it done.';
+    w.style.display = 'block'; w.scrollIntoView({behavior:'smooth',block:'center'});
     return;
   }
-  const ta=document.getElementById('rv-note'); if(ta) rvNote=ta.value;
-
   const carried=[], dropped=[];
-  const curKey=cid=>userGoalKey(cid,'monthly');
-  open.forEach(o=>{
-    if(rvDecisions[o.goal.id]==='carry'){
-      carried.push(o.goal.label);
-      const k=curKey(o.cat.id);
-      if(!S.userGoals[k]) getUserGoals(o.cat.id,'monthly');
-      if(!S.userGoals[k].find(g=>g.label===o.goal.label)){
-        S.userGoals[k].push({
-          id:'g_cf_'+o.cat.id+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),
-          label:o.goal.label, type:'goal', done:false,
-          addedAt:Date.now(), carriedForward:true, carriedFrom:mk
-        });
-      }
-    } else dropped.push(o.goal.label);
+  it.open.forEach(o=>{
+    const item = {c:o.cat.id, l:o.g.label};
+    if(rv.decisions[o.g.id]==='carry'){
+      carried.push(item);
+      goalsOf(o.cat.id, period).push({ id:newId('g'), label:o.g.label, type:'goal', done:false, addedAt:Date.now(), carriedFrom:pk });
+    } else dropped.push(item);
   });
-
-  // Freeze the month's numbers and scores into the record
-  const metricSnap={};
-  monthMetrics(mk).forEach(m=>{ metricSnap[m.mid]={val:m.val,label:m.g.label,unit:m.g.unit,target:m.g.target}; });
-  const cardSnap={};
-  monthScorecard(mk).forEach(r=>{ cardSnap[r.cat.id]={done:r.done,total:r.total}; });
-
-  if(!S.monthReviews) S.monthReviews={};
-  S.monthReviews[mk]={
-    closedAt:Date.now(), note:rvNote.trim(), noteType:rvNoteType,
-    scorecard:cardSnap, metrics:metricSnap, carried, dropped
+  const card = scorecard(period,pk), sc = {};
+  card.forEach(r=>{ sc[r.cat.id] = {done:r.done,total:r.total}; });
+  const note = rv.note.trim();
+  S.reviews[rKey(period,pk)] = {
+    closedAt:Date.now(), note, noteType:rv.noteType, scorecard:sc,
+    done:card.reduce((n,r)=>n+r.done,0), total:card.reduce((n,r)=>n+r.total,0),
+    carried, dropped, missed:it.missed.map(o=>({c:o.cat.id,l:o.g.label}))
   };
-
-  if(rvNote.trim()){
-    const jk='cq_'+rvNoteType;
-    if(!S.journal[jk]) S.journal[jk]=[...(SEEDS.cq?.[rvNoteType]||[])];
-    S.journal[jk].unshift(monthKeyShort(mk)+' review — '+rvNote.trim());
-  }
-
+  if(note) jrList(jrPeriodFor(period,pk), rv.noteType).unshift(pkLabel(period,pk,true)+' review — '+note);
   save();
-  closeMonthReview();
+  const label = pkLabel(period,pk);
+  closeReview();
+  toast(label+' closed out'+(carried.length?' · '+carried.length+' carried forward':''));
+}
+
+// A closed period, read back
+function openRecord(period, pk){
+  const r = S.reviews[rKey(period,pk)]; if(!r) return;
+  const word = PERIOD_WORD[period];
+  const card = CATS.filter(c=>r.scorecard && r.scorecard[c.id]).map(c=>Object.assign({cat:c}, r.scorecard[c.id]));
+  const nums = [];
+  CATS.forEach(cat=>goalsOf(cat.id,period,pk).forEach(g=>{ if(g.type==='metric' && mVal(g,pk)!=null) nums.push({g,v:mVal(g,pk)}); }));
+  const names = l => (l||[]).map(x=>{ const c=CATS.find(k=>k.id===x.c); return '<li>'+esc(x.l)+(c?' <span style="color:var(--text3)">· '+esc(c.name)+'</span>':'')+'</li>'; }).join('');
+  const T = MMM_TYPES.find(t=>t.id===r.noteType);
+  showOverlay(rvHead('Closed '+new Date(r.closedAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}), pkLabel(period,pk))+
+    '<div class="rv-body">'+
+      '<div class="rv-headline"><div class="rv-headline-num">'+pct(r.done||0,r.total||0)+'%</div><div class="rv-headline-txt">'+(r.done||0)+' of '+(r.total||0)+' goals hit</div></div>'+
+      '<div class="sl">Where the '+word+' landed</div><div class="rv-card">'+scorecardHtml(card)+'</div>'+
+      (nums.length ? '<div class="sl">The numbers</div><div class="rv-card">'+nums.map(n=>'<div class="rv-met"><div class="rv-met-l">'+esc(n.g.label)+'<small>Target '+fmtVal(n.g.target,n.g.unit)+' · '+pct(n.v,n.g.target)+'%</small></div><div class="metric-val">'+fmtVal(n.v,n.g.unit)+'</div></div>').join('')+'</div>' : '')+
+      (r.note ? '<div class="sl">What you wrote'+(T?' · '+T.one:'')+'</div><div class="rv-quote">'+esc(r.note)+'</div>' : '')+
+      (r.carried&&r.carried.length ? '<div class="sl">Carried forward</div><ul class="rv-list">'+names(r.carried)+'</ul>' : '')+
+      (r.dropped&&r.dropped.length ? '<div class="sl">Dropped</div><ul class="rv-list">'+names(r.dropped)+'</ul>' : '')+
+      (r.missed&&r.missed.length ? '<div class="sl">Missed (repeating goals)</div><ul class="rv-list">'+names(r.missed)+'</ul>' : '')+
+      '<button class="btn btn-ghost" style="margin-top:26px" onclick="reopenReview(\''+period+'\',\''+pk+'\')">Reopen this review</button>'+
+      '<div class="rv-foot">Reopening puts it back in your review queue so you can redo it.</div>'+
+    '</div>');
+  $('review-overlay').scrollTop = 0;
+}
+function reopenReview(period, pk){
+  const k = rKey(period,pk), old = S.reviews[k];
+  delete S.reviews[k]; save(); closeReview();
+  toast(pkLabel(period,pk)+' is back in your queue', ()=>{ S.reviews[k]=old; save(); refresh(); });
 }
 
 // ============================================================
-// INIT
+// BACKUP, RESTORE & SHARING
+// Everything lives in this one browser on this one device. A backup file is
+// the only copy anywhere else, and the way to move data between devices.
 // ============================================================
-const now = new Date();
-document.getElementById('topbar-date').textContent = now.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-checkRollover();
-ensureCurrentMonthRecords();
-renderCatGrid();
-renderWeekly();
+function backupAgeDays(){ return S.lastBackupAt ? Math.floor((Date.now()-S.lastBackupAt)/86400000) : null; }
+function backupDue(){ const a=backupAgeDays(); return a==null ? Object.keys(S.weeks).length>0 || Object.keys(S.reviews).length>0 : a>=30; }
 
+const IC = {
+  down:'<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+  up:'<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+  share:'<svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>'
+};
+function openSettings(){
+  const a = backupAgeDays();
+  const when = a==null ? 'Never backed up from this device' : a===0 ? 'Last backup: today' : 'Last backup: '+plural(a,'day')+' ago';
+  openSheet('<div class="sheet-title">Backup &amp; sharing</div>'+
+    '<button class="set-row" onclick="exportBackup()"><span class="set-ic">'+IC.down+'</span><span><div class="set-t">Save a backup file</div><div class="set-d">'+when+'</div></span></button>'+
+    '<button class="set-row" onclick="$(\'import-file\').click()"><span class="set-ic">'+IC.up+'</span><span><div class="set-t">Restore from a backup file</div><div class="set-d">Replaces what’s on this device with the file’s contents</div></span></button>'+
+    '<button class="set-row" onclick="shareSummary()"><span class="set-ic">'+IC.share+'</span><span><div class="set-t">Share a progress summary</div><div class="set-d">Goals, what’s done, numbers and this quarter’s journal, as plain text</div></span></button>'+
+    '<div class="set-note">Your Life OS is stored only in this browser, on this device. Your phone and your computer each keep their own copy — to move it across, save a backup on one and restore it on the other.</div>'+
+    '<div class="sheet-actions"><button class="btn btn-ghost" onclick="closeSheet()">Done</button></div>');
+}
+
+function deliver(filename, text, mime, okMsg){
+  const done = () => { toast(okMsg); };
+  try{
+    const file = new File([text], filename, {type:mime});
+    if(navigator.canShare && navigator.canShare({files:[file]}) && /iPhone|iPad|Android/i.test(navigator.userAgent)){
+      navigator.share({files:[file], title:filename}).then(done).catch(()=>{});
+      return;
+    }
+  }catch(e){}
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type:mime}));
+  a.download = filename; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  done();
+}
+function exportBackup(){
+  S.lastBackupAt = Date.now(); save();
+  const stamp = new Date().toISOString().slice(0,10);
+  deliver('life-os-backup-'+stamp+'.json', JSON.stringify({app:'kamil-life-os', exportedAt:new Date().toISOString(), data:S}), 'application/json', 'Backup saved');
+  closeSheet(); updateDots();
+}
+function importFile(input){
+  const f = input.files && input.files[0]; input.value='';
+  if(!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    let d = null;
+    try{ const j = JSON.parse(rd.result); d = (j && j.data && j.data._version) ? j.data : j; }catch(e){}
+    if(!d || d._version!==DATA_VERSION || typeof d!=='object'){ closeSheet(); toast('That file isn’t a Life OS backup'); return; }
+    pendingImport = d;
+    openSheet('<div class="sheet-title">Replace what’s on this device?</div>'+
+      '<div class="sheet-body">Everything here now — goals, check-ins, journal — will be replaced by the backup'+(f.name?' “'+esc(f.name)+'”':'')+'. This can’t be undone.</div>'+
+      '<div class="sheet-actions"><button class="btn btn-primary" onclick="confirmImport()">Replace with backup</button><button class="btn btn-ghost" onclick="closeSheet()">Cancel</button></div>');
+  };
+  rd.readAsText(f);
+}
+let pendingImport = null;
+function confirmImport(){
+  if(!pendingImport) return closeSheet();
+  try{
+    S = pendingImport.schema===SCHEMA ? Object.assign(freshState(), pendingImport) : upgradeFromV1(pendingImport);
+    ['activePeriod','activeMMMType','userGoals','tpl','mv','reviews','jr','seedDone','weeks'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; });
+    applyTemplates(); applySeeds(); save();
+  }catch(e){ closeSheet(); toast('Couldn’t read that backup'); return; }
+  pendingImport = null; activeCat = null; closeSheet(); refresh();
+  toast('Backup restored');
+}
+
+function summaryText(){
+  ensureCurrent();
+  const now = new Date(), L = [];
+  const p = PERIODS.map(x=>({x, pr:totalProgress(x)}));
+  L.push('KAMIL — LIFE OS SNAPSHOT · '+now.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}));
+  L.push(p.map(o=>pkLabel(o.x,pkNow(o.x))+': '+o.pr.done+'/'+o.pr.total+' goals').join('  ·  '));
+  const weeks = scoredWeeks(), lk = weeks[weeks.length-1];
+  if(lk) L.push('Latest check-in ('+weekLabel(lk).toLowerCase()+'): '+weekAvg(S.weeks[lk])+' average — '+CATS.filter(c=>S.weeks[lk].scores[c.id]).map(c=>c.name+' '+S.weeks[lk].scores[c.id]).join(', '));
+  CATS.forEach(cat=>{
+    L.push('', '0'+cat.id+' · '+cat.name.toUpperCase()+' — '+cat.theme, 'Vision: '+cat.vision);
+    PERIODS.forEach(per=>{
+      const pk = pkNow(per), g = goalsOf(cat.id,per,pk); if(!g.length) return;
+      const pr = catProgress(cat.id,per,pk);
+      L.push(pkLabel(per,pk)+' ('+pr.done+'/'+pr.total+')');
+      g.forEach(x=>{
+        if(x.type==='metric'){ const v=mVal(x,pk); L.push('  '+(isDone(x,pk)?'✓':'○')+' '+x.label+': '+(v!=null?fmtVal(v,x.unit):'no number yet')+' / target '+fmtVal(x.target,x.unit)); }
+        else L.push('  '+(x.done?'✓':'○')+' '+x.label);
+      });
+    });
+    L.push('5-year picture: '+cat.fiveYear);
+  });
+  const qk = pkNow('quarterly'), J = S.jr[qk]||{};
+  if(TYPES.some(t=>(J[t]||[]).length)){
+    L.push('', 'JOURNAL — '+pkLabel('quarterly',qk));
+    MMM_TYPES.forEach(T=>{ if((J[T.id]||[]).length){ L.push(T.label+':'); J[T.id].forEach(e=>L.push('  • '+e)); } });
+  }
+  return L.join('\n');
+}
+function shareSummary(){
+  const text = summaryText();
+  closeSheet();
+  if(navigator.share && /iPhone|iPad|Android/i.test(navigator.userAgent)){ navigator.share({title:'Kamil — Life OS snapshot', text}).catch(()=>{}); return; }
+  const fallback = () => openSheet('<div class="sheet-title">Progress summary</div><div class="sheet-body">Select all and copy.</div><textarea class="field" rows="12" readonly onclick="this.select()">'+esc(text)+'</textarea><div class="sheet-actions"><button class="btn btn-ghost" onclick="closeSheet()">Done</button></div>');
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(()=>toast('Summary copied — paste it anywhere'), fallback);
+  else fallback();
+}
+
+// ============================================================
+// SHEET, TOAST, NAVIGATION
+// ============================================================
+function openSheet(html){
+  $('sheet-in').innerHTML = html; $('sheet').classList.add('on');
+  const f = $('sheet-in').querySelector('textarea:not([readonly])');
+  if(f && window.matchMedia('(min-width:640px)').matches){ f.focus(); f.setSelectionRange(f.value.length,f.value.length); }
+}
+function closeSheet(){ $('sheet').classList.remove('on'); }
+
+let toastTimer = null, toastUndo = null;
+function toast(msg, undo){
+  const el = $('toast'); if(!el) return;
+  toastUndo = undo || null;
+  el.innerHTML = '<span>'+esc(msg)+'</span>'+(undo?'<button onclick="runUndo()">Undo</button>':'');
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ el.classList.remove('on'); toastUndo=null; }, undo?6000:2800);
+}
+function runUndo(){ const f=toastUndo; toastUndo=null; $('toast').classList.remove('on'); if(f) f(); }
+
+let currentPage = 'home';
+function showPage(p){
+  if(p==='home' && currentPage==='home' && activeCat!=null) activeCat = null;   // tapping Life Plan again goes back to the overview
+  currentPage = p;
+  ['home','weekly','journal','report'].forEach(x=>{
+    $('page-'+x).classList.toggle('on', x===p);
+    $('nav-'+x).classList.toggle('on', x===p);
+  });
+  refresh(); window.scrollTo(0,0);
+}
+function refresh(){
+  if(currentPage==='home') renderHome();
+  else if(currentPage==='weekly') renderWeekly();
+  else if(currentPage==='journal') renderJournal();
+  else renderReport();
+  updateDots();
+}
+function updateDots(){
+  const W = S.weeks[weekKeyOf(new Date())];
+  $('dot-weekly').classList.toggle('on', !(W && W.done));
+  $('dot-home').classList.toggle('on', allUnreviewed().length>0);
+  $('backup-dot').style.display = backupDue() ? 'block' : 'none';
+}
+
+document.addEventListener('keydown', e=>{
+  if(e.key!=='Escape') return;
+  if($('sheet').classList.contains('on')) closeSheet();
+  else if($('review-overlay').classList.contains('on')) closeReview();
+});
+// If the app is left open across midnight, pick up the new day when it's looked at again
+let openedOn = new Date().toDateString();
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden || openedOn===new Date().toDateString()) return;
+  openedOn = new Date().toDateString();
+  $('topbar-date').textContent = new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  if(!$('sheet').classList.contains('on') && !$('review-overlay').classList.contains('on')) refresh();
+});
+
+// ============================================================
+// START
+// ============================================================
+loadState();
+ensureCurrent();
+save();
+$('topbar-date').textContent = new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});
+refresh();
 </script>
 </body>
 </html>
