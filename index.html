@@ -805,6 +805,7 @@ function freshState(){
     userGoals:{},   // 'goals_<area>_<period>_<period key>' -> [goal]
     tpl:{},         // '<area>_<period>' -> goals that come back every period
     mv:{},          // '<metric id>@<period key>' -> number
+    mvSrc:{},       // same keys -> where a number came from, when it was pulled in
     reviews:{},     // '<period>:<period key>' -> close-out record
     jr:{},          // '<period key>' -> {mem:[],mov:[],mag:[]}
     seedDone:{},    // built-in journal entries already placed (so deleting one sticks)
@@ -967,7 +968,7 @@ function loadState(){
     try{ if(raw && !localStorage.getItem(BACKUP_KEY)) localStorage.setItem(BACKUP_KEY, raw); }catch(e2){}
     S = freshState();
   }
-  ['activePeriod','activeMMMType','userGoals','tpl','mv','reviews','jr','seedDone','weeks'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; });
+  ['activePeriod','activeMMMType','userGoals','tpl','mv','mvSrc','reviews','jr','seedDone','weeks'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; });
   applyTemplates();
   applySeeds();
 }
@@ -1132,7 +1133,7 @@ function goalRowsHtml(cat, period, pk, editable){
       return '<div class="mrow"><div class="mtop">'+label+
         '<input class="metric-inp" type="text" inputmode="decimal" aria-label="'+esc(g.label)+'" value="'+(v!=null?v:'')+'" placeholder="Add number" onchange="setMetric('+args+',this.value)"></div>'+
         '<div class="mbar"><div style="width:'+p+'%;background:'+cat.color+'"></div></div>'+
-        '<div class="mpct"><span>'+(v!=null?fmtVal(v,g.unit)+' of ':'Target ')+fmtVal(g.target,g.unit)+'</span>'+
+        '<div class="mpct"><span>'+(v!=null?fmtVal(v,g.unit)+' of ':'Target ')+fmtVal(g.target,g.unit)+srcNote(mKey(g,pk))+'</span>'+
         (hit?'<span class="hit">Target hit &#10003;</span>':'<span>'+(v!=null?p+'%':'')+'</span>')+'</div></div>';
     }
     const meta = g.carriedFrom ? '<span class="gmeta cf">from '+esc(pkLabel(period,g.carriedFrom,true))+'</span>'
@@ -1188,6 +1189,7 @@ function setMetric(catId, period, pk, idx, raw){
   const g = goalsOf(catId, period, pk)[idx];
   if(!g) return;
   const was = isDone(g,pk), v = parseMoney(raw);
+  delete S.mvSrc[mKey(g,pk)];
   if(String(raw).trim()==='') delete S.mv[mKey(g,pk)];
   else if(isNaN(v)){ toast('That doesn’t look like a number'); renderHome(); return; }
   else S.mv[mKey(g,pk)] = v;
@@ -1638,6 +1640,7 @@ function rvMarkDone(catId, idx){
 function rvSetMetric(catId, idx, raw){
   const g = goalsOf(catId, rv.period, rv.pk)[idx]; if(!g) return;
   const v = parseMoney(raw);
+  delete S.mvSrc[mKey(g,rv.pk)];
   if(String(raw).trim()==='') delete S.mv[mKey(g,rv.pk)];
   else if(!isNaN(v)) S.mv[mKey(g,rv.pk)] = v;
   save(); renderReview();
@@ -1717,6 +1720,7 @@ function backupDue(){ const a=backupAgeDays(); return a==null ? Object.keys(S.we
 const IC = {
   down:'<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
   up:'<svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+  num:'<svg viewBox="0 0 24 24"><line x1="5" y1="20" x2="5" y2="12"/><line x1="12" y1="20" x2="12" y2="5"/><line x1="19" y1="20" x2="19" y2="9"/></svg>',
   share:'<svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>'
 };
 function openSettings(){
@@ -1725,6 +1729,7 @@ function openSettings(){
   openSheet('<div class="sheet-title">Backup &amp; sharing</div>'+
     '<button class="set-row" onclick="exportBackup()"><span class="set-ic">'+IC.down+'</span><span><div class="set-t">Save a backup file</div><div class="set-d">'+when+'</div></span></button>'+
     '<button class="set-row" onclick="$(\'import-file\').click()"><span class="set-ic">'+IC.up+'</span><span><div class="set-t">Restore from a backup file</div><div class="set-d">Replaces what’s on this device with the file’s contents</div></span></button>'+
+    '<button class="set-row" onclick="pasteNumbers()"><span class="set-ic">'+IC.num+'</span><span><div class="set-t">Add numbers from Claude</div><div class="set-d">Paste a code to fill in sales and financial figures from HubSpot and QuickBooks</div></span></button>'+
     '<button class="set-row" onclick="shareSummary()"><span class="set-ic">'+IC.share+'</span><span><div class="set-t">Share a progress summary</div><div class="set-d">Goals, what’s done, numbers and this quarter’s journal, as plain text</div></span></button>'+
     '<div class="set-note">Your Life OS is stored only in this browser, on this device. Your phone and your computer each keep their own copy — to move it across, save a backup on one and restore it on the other.</div>'+
     '<div class="sheet-actions"><button class="btn btn-ghost" onclick="closeSheet()">Done</button></div>');
@@ -1771,7 +1776,7 @@ function confirmImport(){
   if(!pendingImport) return closeSheet();
   try{
     S = pendingImport.schema===SCHEMA ? Object.assign(freshState(), pendingImport) : upgradeFromV1(pendingImport);
-    ['activePeriod','activeMMMType','userGoals','tpl','mv','reviews','jr','seedDone','weeks'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; });
+    ['activePeriod','activeMMMType','userGoals','tpl','mv','mvSrc','reviews','jr','seedDone','weeks'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; });
     applyTemplates(); applySeeds(); save();
   }catch(e){ closeSheet(); toast('Couldn’t read that backup'); return; }
   pendingImport = null; activeCat = null; closeSheet(); refresh();
@@ -1813,6 +1818,84 @@ function shareSummary(){
   const fallback = () => openSheet('<div class="sheet-title">Progress summary</div><div class="sheet-body">Select all and copy.</div><textarea class="field" rows="12" readonly onclick="this.select()">'+esc(text)+'</textarea><div class="sheet-actions"><button class="btn btn-ghost" onclick="closeSheet()">Done</button></div>');
   if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(()=>toast('Summary copied — paste it anywhere'), fallback);
   else fallback();
+}
+
+// ============================================================
+// NUMBERS FROM THE BOOKS
+// The app cannot reach HubSpot or QuickBooks itself — it is a page with no
+// server behind it. Claude pulls the figures and hands them over as a short
+// code (or a link ending in #numbers=<code>). Nothing is taken on trust:
+// every figure is shown first and only known number goals can be filled.
+// ============================================================
+const SRC_NAME = {h:'HubSpot', q:'QuickBooks'};
+function metricInfo(id){
+  let hit = null;
+  Object.values(S.tpl).forEach(l=>l.forEach(t=>{ if(!hit && t.type==='metric' && t.metricId===id) hit=t; }));
+  if(!hit) CATS.forEach(c=>PERIODS.forEach(p=>(c[p]||[]).forEach(g=>{ if(!hit && typeof g==='object' && g.id===id) hit={label:g.label,unit:g.unit,target:g.target}; })));
+  return hit;
+}
+function readNumbersCode(text){
+  const m = String(text||'').match(/LOS1\.([A-Za-z0-9_-]+)/);
+  if(!m) return null;
+  let data;
+  try{
+    let b = m[1].replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='=';
+    data = JSON.parse(decodeURIComponent(escape(atob(b))));
+  }catch(e){ return null; }
+  if(!data || typeof data.n!=='object') return null;
+  const items = [];
+  Object.entries(data.n).forEach(([key,v])=>{
+    const k = key.match(/^([a-z0-9_]+)@(\d{4}-\d{2}|\d{4}-Q[1-4])$/);
+    const val = Array.isArray(v) ? Number(v[0]) : Number(v), src = Array.isArray(v) ? v[1] : null;
+    if(!k || !isFinite(val)) return;
+    const info = metricInfo(k[1]); if(!info) return;
+    const period = /Q/.test(k[2]) ? 'quarterly' : 'monthly';
+    items.push({key, pk:k[2], period, val, src:SRC_NAME[src]?src:null, label:info.label, unit:info.unit, cur:S.mv[key]});
+  });
+  items.sort((a,b)=>a.pk<b.pk?1:a.pk>b.pk?-1:0);
+  return items.length ? {items, at:typeof data.at==='string'?data.at:''} : null;
+}
+let pendingNumbers = null;
+function offerNumbers(text){
+  const got = readNumbersCode(text);
+  if(!got){ toast('That code didn’t contain any numbers I recognise'); return false; }
+  pendingNumbers = got;
+  const rows = got.items.map(i=>{
+    const same = i.cur===i.val;
+    return '<div class="num-row"><div class="num-top"><span>'+esc(i.label)+'<br><small style="color:var(--text3)">'+pkLabel(i.period,i.pk)+(i.src?' · '+SRC_NAME[i.src]:'')+'</small></span>'+
+      '<span><b>'+fmtVal(i.val,i.unit)+'</b>'+(i.cur!=null && !same?'<br><small>replaces '+fmtVal(i.cur,i.unit)+'</small>':same?'<br><small>already there</small>':'')+'</span></div></div>';
+  }).join('');
+  openSheet('<div class="sheet-title">Add these numbers?</div>'+
+    '<div class="sheet-body">Pulled from your books'+(got.at?' on '+esc(got.at):'')+'. Check they look right before adding them.</div>'+
+    '<div style="margin:4px 0 2px">'+rows+'</div>'+
+    '<div class="sheet-actions"><button class="btn btn-primary" onclick="applyNumbers()">Add '+plural(got.items.length,'number')+'</button>'+
+    '<button class="btn btn-ghost" onclick="closeSheet()">Not now</button></div>');
+  return true;
+}
+function applyNumbers(){
+  if(!pendingNumbers) return closeSheet();
+  pendingNumbers.items.forEach(i=>{ S.mv[i.key]=i.val; if(i.src) S.mvSrc[i.key]={s:i.src,at:Date.now()}; else delete S.mvSrc[i.key]; });
+  const n = pendingNumbers.items.length; pendingNumbers = null;
+  save(); closeSheet(); refresh();
+  toast(plural(n,'number')+' added');
+}
+function pasteNumbers(){
+  openSheet('<div class="sheet-title">Add numbers from Claude</div>'+
+    '<div class="sheet-body">Paste the code Claude gave you. You’ll see every figure before anything is saved.</div>'+
+    '<textarea class="field" id="num-code" rows="4" placeholder="LOS1.…" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>'+
+    '<div class="sheet-actions"><button class="btn btn-primary" onclick="offerNumbers($(\'num-code\').value)">Continue</button>'+
+    '<button class="btn btn-ghost" onclick="closeSheet()">Cancel</button></div>');
+}
+function srcNote(key){
+  const s = S.mvSrc[key];
+  return s && SRC_NAME[s.s] ? ' · from '+SRC_NAME[s.s]+', '+new Date(s.at).toLocaleDateString('en-US',{month:'short',day:'numeric'}) : '';
+}
+// A link ending in #numbers=<code> opens straight into the confirmation
+function checkNumbersLink(){
+  const m = String(location.hash||'').match(/numbers=(LOS1\.[A-Za-z0-9_-]+)/);
+  if(!m) return;
+  try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+  offerNumbers(m[1]);
 }
 
 // ============================================================
@@ -1882,6 +1965,8 @@ ensureCurrent();
 save();
 $('topbar-date').textContent = new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});
 refresh();
+checkNumbersLink();
+window.addEventListener('hashchange', checkNumbersLink);
 </script>
 </body>
 </html>
