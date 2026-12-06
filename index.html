@@ -250,6 +250,11 @@ div.gtext{cursor:default}
 .switch-row input{width:20px;height:20px;margin-top:1px;accent-color:var(--mov);flex-shrink:0}
 .switch-row b{display:block;font-size:14.5px;font-weight:500;color:var(--text)}
 .switch-row small{display:block;font-size:12.5px;color:var(--text2);margin-top:2px;line-height:1.45}
+.pick-row{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-bottom:0.5px solid var(--border);cursor:pointer}
+.pick-row:last-of-type{border-bottom:none}
+.pick-row input{width:20px;height:20px;margin-top:1px;accent-color:var(--mov);flex-shrink:0}
+.pick-row span{font-size:14.5px;color:var(--text);line-height:1.4}
+.pick-row small{display:block;font-size:12px;color:var(--text3);margin-top:2px}
 .set-row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;border:none;border-bottom:0.5px solid var(--border);background:none;text-align:left}
 .set-row:last-of-type{border-bottom:none}
 .set-ic{width:36px;height:36px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -1730,7 +1735,7 @@ function openSettings(){
   openSheet('<div class="sheet-title">Backup &amp; sharing</div>'+
     '<button class="set-row" onclick="exportBackup()"><span class="set-ic">'+IC.down+'</span><span><div class="set-t">Save a backup file</div><div class="set-d">'+when+'</div></span></button>'+
     '<button class="set-row" onclick="$(\'import-file\').click()"><span class="set-ic">'+IC.up+'</span><span><div class="set-t">Restore from a backup file</div><div class="set-d">Replaces what’s on this device with the file’s contents</div></span></button>'+
-    '<button class="set-row" onclick="pasteNumbers()"><span class="set-ic">'+IC.num+'</span><span><div class="set-t">Add numbers from Claude</div><div class="set-d">Paste a code to fill in sales and financial figures from HubSpot and QuickBooks</div></span></button>'+
+    '<button class="set-row" onclick="pasteNumbers()"><span class="set-ic">'+IC.num+'</span><span><div class="set-t">Add an update from Claude</div><div class="set-d">Paste a code to fill in sales figures, financials and calendar highlights</div></span></button>'+
     '<button class="set-row" onclick="shareSummary()"><span class="set-ic">'+IC.share+'</span><span><div class="set-t">Share a progress summary</div><div class="set-d">Goals, what’s done, numbers and this quarter’s journal, as plain text</div></span></button>'+
     '<div class="set-note">Your Life OS is stored only in this browser, on this device. Your phone and your computer each keep their own copy — to move it across, save a backup on one and restore it on the other.</div>'+
     '<div class="sheet-actions"><button class="btn btn-ghost" onclick="closeSheet()">Done</button></div>');
@@ -1835,6 +1840,9 @@ function metricInfo(id){
   if(!hit) CATS.forEach(c=>PERIODS.forEach(p=>(c[p]||[]).forEach(g=>{ if(!hit && typeof g==='object' && g.id===id) hit={label:g.label,unit:g.unit,target:g.target}; })));
   return hit;
 }
+function normLabel(x){ return String(x||'').toLowerCase().replace(/\s+/g,' ').trim(); }
+// A code can carry three things: numbers (n), journal entries from the
+// calendar (j) and goals the calendar shows were done (g).
 function readNumbersCode(text){
   const m = String(text||'').match(/LOS1\.([A-Za-z0-9_-]+)/);
   if(!m) return null;
@@ -1843,9 +1851,9 @@ function readNumbersCode(text){
     let b = m[1].replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='=';
     data = JSON.parse(decodeURIComponent(escape(atob(b))));
   }catch(e){ return null; }
-  if(!data || typeof data.n!=='object') return null;
-  const items = [];
-  Object.entries(data.n).forEach(([key,v])=>{
+  if(!data || typeof data!=='object') return null;
+  const items = [], mems = [], ticks = [];
+  Object.entries((data.n && typeof data.n==='object') ? data.n : {}).forEach(([key,v])=>{
     const k = key.match(/^([a-z0-9_]+)@(\d{4}-\d{2}|\d{4}-Q[1-4])$/);
     const val = Array.isArray(v) ? Number(v[0]) : Number(v), src = Array.isArray(v) ? v[1] : null;
     if(!k || !isFinite(val)) return;
@@ -1854,34 +1862,64 @@ function readNumbersCode(text){
     items.push({key, pk:k[2], period, val, src:SRC_NAME[src]?src:null, label:info.label, unit:info.unit, cur:S.mv[key]});
   });
   items.sort((a,b)=>a.pk<b.pk?1:a.pk>b.pk?-1:0);
-  return items.length ? {items, at:typeof data.at==='string'?data.at:''} : null;
+  (Array.isArray(data.j) ? data.j : []).forEach(e=>{
+    if(!Array.isArray(e)) return;
+    const pk = String(e[0]), type = e[1], text = typeof e[2]==='string' ? e[2].trim().slice(0,240) : '';
+    if(!/^(\d{4}-Q[1-4]|\d{4})$/.test(pk) || !TYPES.includes(type) || !text) return;
+    if(((S.jr[pk]||{})[type]||[]).includes(text) || mems.some(x=>x.pk===pk && x.type===type && x.text===text)) return;
+    mems.push({pk, type, text});
+  });
+  (Array.isArray(data.g) ? data.g : []).forEach(e=>{
+    if(!Array.isArray(e)) return;
+    const cat = CATS.find(c=>c.id===Number(e[0])), period = e[1], pk = String(e[2]), want = normLabel(e[3]);
+    if(!cat || !PERIODS.includes(period) || !/^(\d{4}-\d{2}|\d{4}-Q[1-4]|\d{4})$/.test(pk) || !want) return;
+    if(S.reviews[rKey(period,pk)]) return;                       // a closed-out period keeps its record
+    const list = S.userGoals[gKey(cat.id,period,pk)]; if(!Array.isArray(list)) return;
+    const idx = list.findIndex((g,i)=>g.type!=='metric' && !g.done && !ticks.some(t=>t.list===list && t.idx===i) &&
+      (normLabel(g.label)===want || normLabel(g.label).indexOf(want)===0 || want.indexOf(normLabel(g.label))===0));
+    if(idx>=0) ticks.push({cat, period, pk, idx, list, label:list[idx].label});
+  });
+  return (items.length || mems.length || ticks.length) ? {items, mems, ticks, at:typeof data.at==='string'?data.at:''} : null;
 }
 let pendingNumbers = null;
 function offerNumbers(text){
   const got = readNumbersCode(text);
-  if(!got){ toast('That code didn’t contain any numbers I recognise'); return false; }
+  if(!got){ toast('Nothing new in that code — it may already be added'); return false; }
   pendingNumbers = got;
   const rows = got.items.map(i=>{
     const same = i.cur===i.val;
     return '<div class="num-row"><div class="num-top"><span>'+esc(i.label)+'<br><small style="color:var(--text3)">'+pkLabel(i.period,i.pk)+(i.src?' · '+SRC_NAME[i.src]:'')+'</small></span>'+
       '<span><b>'+fmtVal(i.val,i.unit)+'</b>'+(i.cur!=null && !same?'<br><small>replaces '+fmtVal(i.cur,i.unit)+'</small>':same?'<br><small>already there</small>':'')+'</span></div></div>';
   }).join('');
-  openSheet('<div class="sheet-title">Add these numbers?</div>'+
-    '<div class="sheet-body">Pulled from your books'+(got.at?' on '+esc(got.at):'')+'. Check they look right before adding them.</div>'+
-    '<div style="margin:4px 0 2px">'+rows+'</div>'+
-    '<div class="sheet-actions"><button class="btn btn-primary" onclick="applyNumbers()">Add '+plural(got.items.length,'number')+'</button>'+
+  const pick = (id,main,sub)=>'<label class="pick-row"><input type="checkbox" id="'+id+'" checked><span>'+esc(main)+'<small>'+esc(sub)+'</small></span></label>';
+  const memRows = got.mems.map((x,i)=>pick('im-'+i, x.text, jrPkLabel(x.pk)+' · '+MMM_TYPES.find(t=>t.id===x.type).label)).join('');
+  const tickRows = got.ticks.map((x,i)=>pick('it-'+i, x.label, x.cat.name+' · '+pkLabel(x.period,x.pk))).join('');
+  openSheet('<div class="sheet-title">Add this update?</div>'+
+    '<div class="sheet-body">Pulled together by Claude'+(got.at?' on '+esc(got.at):'')+'. Untick anything that isn’t right.</div>'+
+    (rows ? '<div class="fl">Numbers from your books</div><div>'+rows+'</div>' : '')+
+    (memRows ? '<div class="fl">From your calendar — add to the journal</div>'+memRows : '')+
+    (tickRows ? '<div class="fl">Your calendar shows these happened — tick the goals</div>'+tickRows : '')+
+    '<div class="sheet-actions"><button class="btn btn-primary" onclick="applyNumbers()">Add to my Life OS</button>'+
     '<button class="btn btn-ghost" onclick="closeSheet()">Not now</button></div>');
   return true;
 }
 function applyNumbers(){
   if(!pendingNumbers) return closeSheet();
-  pendingNumbers.items.forEach(i=>{ S.mv[i.key]=i.val; if(i.src) S.mvSrc[i.key]={s:i.src,at:Date.now()}; else delete S.mvSrc[i.key]; });
-  const n = pendingNumbers.items.length; pendingNumbers = null;
+  const got = pendingNumbers, on = id => { const el=$(id); return !!(el && el.checked); };
+  got.items.forEach(i=>{ S.mv[i.key]=i.val; if(i.src) S.mvSrc[i.key]={s:i.src,at:Date.now()}; else delete S.mvSrc[i.key]; });
+  let nm = 0, nt = 0;
+  got.mems.forEach((x,i)=>{ if(on('im-'+i)){ jrList(x.pk,x.type).unshift(x.text); nm++; } });
+  got.ticks.forEach((x,i)=>{ if(on('it-'+i) && x.list[x.idx]){ x.list[x.idx].done=true; nt++; } });
+  pendingNumbers = null;
   save(); closeSheet(); refresh();
-  toast(plural(n,'number')+' added');
+  const parts = [];
+  if(got.items.length) parts.push(plural(got.items.length,'number'));
+  if(nm) parts.push(plural(nm,'journal entry').replace('entrys','entries'));
+  if(nt) parts.push(plural(nt,'goal')+' ticked');
+  toast(parts.length ? 'Added: '+parts.join(', ') : 'Nothing added');
 }
 function pasteNumbers(){
-  openSheet('<div class="sheet-title">Add numbers from Claude</div>'+
+  openSheet('<div class="sheet-title">Add an update from Claude</div>'+
     '<div class="sheet-body">Paste the code Claude gave you. You’ll see every figure before anything is saved.</div>'+
     '<textarea class="field" id="num-code" rows="4" placeholder="LOS1.…" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>'+
     '<div class="sheet-actions"><button class="btn btn-primary" onclick="offerNumbers($(\'num-code\').value)">Continue</button>'+
