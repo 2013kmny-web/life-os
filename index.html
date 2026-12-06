@@ -776,9 +776,10 @@ function parseMoney(s){
 function fmtVal(v,u){
   if(v==null || isNaN(v)) return '—';
   if(u==='$'){
-    if(v>=1000000) return '$'+(v/1000000).toFixed(2).replace(/\.?0+$/,'')+'M';
-    if(v>=10000) return '$'+Math.round(v/1000)+'K';
-    return '$'+Math.round(v).toLocaleString();
+    const a = Math.abs(v), sign = v<0 ? '\u2212' : '';   // a loss reads as −$448K, not $-448,002
+    if(a>=1000000) return sign+'$'+(a/1000000).toFixed(2).replace(/\.?0+$/,'')+'M';
+    if(a>=10000) return sign+'$'+Math.round(a/1000)+'K';
+    return sign+'$'+Math.round(a).toLocaleString();
   }
   return Number(v).toLocaleString();
 }
@@ -1126,7 +1127,7 @@ function goalRowsHtml(cat, period, pk, editable){
   return goalsOf(cat.id, period, pk).map((g,i)=>{
     const args = cat.id+',\''+period+'\',\''+pk+'\','+i;
     if(g.type==='metric'){
-      const v = mVal(g,pk), p = g.target ? Math.min(100, pct(v||0, g.target)) : 0, hit = isDone(g,pk);
+      const v = mVal(g,pk), p = g.target ? Math.max(0, Math.min(100, pct(v||0, g.target))) : 0, hit = isDone(g,pk);
       const label = editable
         ? '<button class="gtext" onclick="editGoal('+args+')">'+esc(g.label)+'</button>'
         : '<div class="gtext">'+esc(g.label)+'</div>';
@@ -1484,7 +1485,7 @@ function renderReport(){
     const rows = [];
     CATS.forEach(cat=>goalsOf(cat.id,p).forEach(g=>{
       if(g.type!=='metric') return;
-      const pk = pkNow(p), v = mVal(g,pk), pc = g.target ? Math.min(100,pct(v||0,g.target)) : 0;
+      const pk = pkNow(p), v = mVal(g,pk), pc = g.target ? Math.max(0,Math.min(100,pct(v||0,g.target))) : 0;
       rows.push('<div class="num-row"><div class="num-top"><span>'+esc(g.label)+'</span><span><b>'+(v!=null?fmtVal(v,g.unit):'\u2014')+'</b> / '+fmtVal(g.target,g.unit)+'</span></div>'+
         '<div class="bar-wrap"><div class="bar-fill" style="width:'+pc+'%;background:'+cat.color+'"></div></div></div>');
     }));
