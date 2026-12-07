@@ -87,6 +87,8 @@ textarea.field{resize:vertical;min-height:76px}
 .pulse-foot-t b{font-weight:500;color:var(--text)}
 
 .review-banner{background:var(--surface);border:0.5px solid var(--border-med);border-left:3px solid #BA7517;border-radius:var(--radius-sm);padding:13px 14px;margin-bottom:12px}
+.review-banner.upd{border-left-color:var(--mov)}
+.review-banner.upd .rvb-chip{background:var(--mov-bg);color:var(--mov);border-color:rgba(15,110,86,0.3)}
 .rvb-title{font-size:15px;font-weight:500;color:var(--text);line-height:1.4}
 .rvb-sub{font-size:12.5px;color:var(--text2);margin-top:3px;line-height:1.5}
 .rvb-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
@@ -812,6 +814,7 @@ function freshState(){
     tpl:{},         // '<area>_<period>' -> goals that come back every period
     mv:{},          // '<metric id>@<period key>' -> number
     mvSrc:{},       // same keys -> where a number came from, when it was pulled in
+    updSeen:{},     // ids of automatic updates this device has already taken
     reviews:{},     // '<period>:<period key>' -> close-out record
     jr:{},          // '<period key>' -> {mem:[],mov:[],mag:[]}
     seedDone:{},    // built-in journal entries already placed (so deleting one sticks)
@@ -974,7 +977,7 @@ function loadState(){
     try{ if(raw && !localStorage.getItem(BACKUP_KEY)) localStorage.setItem(BACKUP_KEY, raw); }catch(e2){}
     S = freshState();
   }
-  ['activePeriod','activeMMMType','userGoals','tpl','mv','mvSrc','reviews','jr','seedDone','weeks'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; });
+  ['activePeriod','activeMMMType','userGoals','tpl','mv','mvSrc','updSeen','reviews','jr','seedDone','weeks'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; });
   applyTemplates();
   applySeeds();
 }
@@ -1088,7 +1091,7 @@ function overviewHtml(){
 
   return '<div class="page-title">Life Plan</div>'+
     '<div class="page-sub">'+now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+'</div>'+
-    reviewBannerHtml()+
+    updBannerHtml()+reviewBannerHtml()+
     '<div class="card"><div class="card-body" style="padding-top:8px">'+rows+'<div class="pulse-foot">'+foot+'</div></div></div>'+
     '<div class="sl">Your seven areas</div><div class="cat-grid">'+cards+'</div>'+
     '<div class="ghint" style="margin-top:12px">M = this month’s goals &middot; Q = this quarter’s</div>';
@@ -1735,7 +1738,8 @@ function openSettings(){
   openSheet('<div class="sheet-title">Backup &amp; sharing</div>'+
     '<button class="set-row" onclick="exportBackup()"><span class="set-ic">'+IC.down+'</span><span><div class="set-t">Save a backup file</div><div class="set-d">'+when+'</div></span></button>'+
     '<button class="set-row" onclick="$(\'import-file\').click()"><span class="set-ic">'+IC.up+'</span><span><div class="set-t">Restore from a backup file</div><div class="set-d">Replaces what’s on this device with the file’s contents</div></span></button>'+
-    '<button class="set-row" onclick="pasteNumbers()"><span class="set-ic">'+IC.num+'</span><span><div class="set-t">Add an update from Claude</div><div class="set-d">Paste a code to fill in sales figures, financials and calendar highlights</div></span></button>'+
+    '<button class="set-row" onclick="openPassSheet()"><span class="set-ic">'+IC.num+'</span><span><div class="set-t">Automatic updates</div><div class="set-d">'+(getPass()?'On for this device \u2014 numbers fill in by themselves each month':'Off on this device \u2014 enter your passphrase to turn on')+'</div></span></button>'+
+    '<button class="set-row" onclick="pasteNumbers()"><span class="set-ic">'+IC.num+'</span><span><div class="set-t">Paste an update code</div><div class="set-d">The manual way, if an automatic update hasn’t arrived</div></span></button>'+
     '<button class="set-row" onclick="shareSummary()"><span class="set-ic">'+IC.share+'</span><span><div class="set-t">Share a progress summary</div><div class="set-d">Goals, what’s done, numbers and this quarter’s journal, as plain text</div></span></button>'+
     '<div class="set-note">Your Life OS is stored only in this browser, on this device. Your phone and your computer each keep their own copy — to move it across, save a backup on one and restore it on the other.</div>'+
     '<div class="sheet-actions"><button class="btn btn-ghost" onclick="closeSheet()">Done</button></div>');
@@ -1782,7 +1786,7 @@ function confirmImport(){
   if(!pendingImport) return closeSheet();
   try{
     S = pendingImport.schema===SCHEMA ? Object.assign(freshState(), pendingImport) : upgradeFromV1(pendingImport);
-    ['activePeriod','activeMMMType','userGoals','tpl','mv','mvSrc','reviews','jr','seedDone','weeks'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; });
+    ['activePeriod','activeMMMType','userGoals','tpl','mv','mvSrc','updSeen','reviews','jr','seedDone','weeks'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; });
     applyTemplates(); applySeeds(); save();
   }catch(e){ closeSheet(); toast('Couldn’t read that backup'); return; }
   pendingImport = null; activeCat = null; closeSheet(); refresh();
@@ -1851,6 +1855,9 @@ function readNumbersCode(text){
     let b = m[1].replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='=';
     data = JSON.parse(decodeURIComponent(escape(atob(b))));
   }catch(e){ return null; }
+  return readUpdateData(data);
+}
+function readUpdateData(data){
   if(!data || typeof data!=='object') return null;
   const items = [], mems = [], ticks = [];
   Object.entries((data.n && typeof data.n==='object') ? data.n : {}).forEach(([key,v])=>{
@@ -1885,6 +1892,9 @@ let pendingNumbers = null;
 function offerNumbers(text){
   const got = readNumbersCode(text);
   if(!got){ toast('Nothing new in that code — it may already be added'); return false; }
+  return showUpdate(got);
+}
+function showUpdate(got){
   pendingNumbers = got;
   const rows = got.items.map(i=>{
     const same = i.cur===i.val;
@@ -1900,7 +1910,8 @@ function offerNumbers(text){
     (memRows ? '<div class="fl">From your calendar — add to the journal</div>'+memRows : '')+
     (tickRows ? '<div class="fl">Your calendar shows these happened — tick the goals</div>'+tickRows : '')+
     '<div class="sheet-actions"><button class="btn btn-primary" onclick="applyNumbers()">Add to my Life OS</button>'+
-    '<button class="btn btn-ghost" onclick="closeSheet()">Not now</button></div>');
+    '<button class="btn btn-ghost" onclick="closeSheet()">Not now</button>'+
+    (got.updId ? '<button class="btn btn-danger" onclick="dismissUpdate()">Skip this update</button>' : '')+'</div>');
   return true;
 }
 function applyNumbers(){
@@ -1910,6 +1921,7 @@ function applyNumbers(){
   let nm = 0, nt = 0;
   got.mems.forEach((x,i)=>{ if(on('im-'+i)){ jrList(x.pk,x.type).unshift(x.text); nm++; } });
   got.ticks.forEach((x,i)=>{ if(on('it-'+i) && x.list[x.idx]){ x.list[x.idx].done=true; nt++; } });
+  if(got.updId){ S.updSeen[got.updId] = 1; updQueue = updQueue.filter(x=>x.id!==got.updId); }
   pendingNumbers = null;
   save(); closeSheet(); refresh();
   const parts = [];
@@ -1919,7 +1931,7 @@ function applyNumbers(){
   toast(parts.length ? 'Added: '+parts.join(', ') : 'Nothing added');
 }
 function pasteNumbers(){
-  openSheet('<div class="sheet-title">Add an update from Claude</div>'+
+  openSheet('<div class="sheet-title">Paste an update code</div>'+
     '<div class="sheet-body">Paste the code Claude gave you. You’ll see every figure before anything is saved.</div>'+
     '<textarea class="field" id="num-code" rows="4" placeholder="LOS1.…" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>'+
     '<div class="sheet-actions"><button class="btn btn-primary" onclick="offerNumbers($(\'num-code\').value)">Continue</button>'+
@@ -1935,6 +1947,137 @@ function checkNumbersLink(){
   if(!m) return;
   try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
   offerNumbers(m[1]);
+}
+
+// ============================================================
+// AUTOMATIC UPDATES
+// Each month Claude publishes a small file, updates.json, next to this page.
+// Every update inside it is encrypted (AES-256-GCM, key stretched from a
+// passphrase with PBKDF2), because the site is public and the figures are
+// not. The passphrase is typed once per device and kept only on the device.
+// Numbers are filled in straight away; anything that needs a human eye —
+// calendar highlights, goal ticks, or a number that would replace one typed
+// by hand — waits behind a banner until it is confirmed.
+// ============================================================
+const PASS_KEY = 'kml_os19_updates_pass';
+let updAvail = [], updQueue = [], updBadPass = false, updCheckedAt = 0;
+function normPass(p){ return String(p||'').toLowerCase().replace(/[^a-z0-9]/g,''); }
+function getPass(){ try{ return localStorage.getItem(PASS_KEY)||''; }catch(e){ return ''; } }
+function updSupported(){ return !!(window.crypto && crypto.subtle && window.fetch) && /^https?:$/.test(location.protocol); }
+function b64bytes(x){ return Uint8Array.from(atob(x), c=>c.charCodeAt(0)); }
+async function decryptUpdate(u, pass){
+  const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(normPass(pass)), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64bytes(u.salt), iterations:Number(u.iter)||250000, hash:'SHA-256'}, km, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM', iv:b64bytes(u.iv)}, key, b64bytes(u.data))));
+}
+// A number typed in by hand is never replaced without asking
+function manualConflict(i){ return i.cur!=null && i.cur!==i.val && !S.mvSrc[i.key]; }
+
+async function checkUpdates(){
+  if(!updSupported()) return;
+  updCheckedAt = Date.now();
+  let file;
+  try{ const r = await fetch('updates.json?t='+Date.now(), {cache:'no-store'}); if(!r.ok) return; file = await r.json(); }catch(e){ return; }
+  updAvail = (file && Array.isArray(file.updates) ? file.updates : []).filter(u=>
+    u && typeof u.id==='string' && u.salt && u.iv && u.data && !S.updSeen[u.id] && !updQueue.some(q=>q.id===u.id));
+  if(updAvail.length && getPass()) await processUpdates(getPass());
+  else if(currentPage==='home' && !$('sheet').classList.contains('on')) renderHome();
+}
+// Opens every waiting update the passphrase fits. False means it fitted none.
+async function processUpdates(pass){
+  let opened = 0, filled = 0;
+  for(const u of updAvail){
+    let data;
+    try{ data = await decryptUpdate(u, pass); }catch(e){ continue; }
+    opened++;
+    const got = readUpdateData(data);
+    if(got){
+      const held = got.items.filter(manualConflict);
+      got.items.forEach(i=>{
+        if(held.includes(i)) return;
+        if(i.cur!==i.val) filled++;
+        S.mv[i.key] = i.val;
+        if(i.src) S.mvSrc[i.key] = {s:i.src, at:Date.now()};
+      });
+      if(held.length + got.mems.length + got.ticks.length){ updQueue.push({id:u.id, at:String(data.at||u.at||''), data}); continue; }
+    }
+    S.updSeen[u.id] = 1;
+  }
+  updBadPass = updAvail.length>0 && opened===0;
+  updAvail = updAvail.filter(u=>!S.updSeen[u.id] && !updQueue.some(q=>q.id===u.id));
+  save();
+  if(!$('sheet').classList.contains('on') && !$('review-overlay').classList.contains('on')) refresh();
+  if(filled) toast(plural(filled,'number')+' filled in from your books');
+  return !updBadPass;
+}
+function updLeft(q){
+  const got = readUpdateData(q.data);
+  if(!got) return null;
+  got.items = got.items.filter(manualConflict);
+  return (got.items.length + got.mems.length + got.ticks.length) ? got : null;
+}
+function updBannerHtml(){
+  let h = '';
+  updQueue.forEach(q=>{
+    const got = updLeft(q); if(!got) return;
+    const bits = [];
+    if(got.mems.length) bits.push(plural(got.mems.length,'calendar highlight'));
+    if(got.ticks.length) bits.push(plural(got.ticks.length,'goal')+' to tick');
+    if(got.items.length) bits.push(plural(got.items.length,'number')+' that would replace yours');
+    h += '<div class="review-banner upd"><div class="rvb-title">New from Claude'+(q.at?' · '+esc(q.at):'')+'</div>'+
+      '<div class="rvb-sub">'+bits.join(', ')+'. Have a look before they go in.</div>'+
+      '<div class="rvb-chips"><button class="rvb-chip" onclick="openUpdate(\''+esc(q.id)+'\')">Review &rarr;</button></div></div>';
+  });
+  if(updAvail.length && (!getPass() || updBadPass)){
+    h += '<div class="review-banner upd"><div class="rvb-title">'+(updBadPass?'That passphrase didn’t open your update':'Your numbers are ready to fill themselves in')+'</div>'+
+      '<div class="rvb-sub">'+(updBadPass?'Check it and enter it again.':'Enter your passphrase once on this device. After that, updates arrive on their own.')+'</div>'+
+      '<div class="rvb-chips"><button class="rvb-chip" onclick="openPassSheet()">Enter passphrase &rarr;</button></div></div>';
+  }
+  return h;
+}
+function openUpdate(id){
+  const q = updQueue.find(x=>x.id===id); if(!q) return;
+  const got = updLeft(q);
+  if(!got){ S.updSeen[id]=1; updQueue = updQueue.filter(x=>x.id!==id); save(); refresh(); return; }
+  got.updId = id; got.at = q.at;
+  showUpdate(got);
+}
+function dismissUpdate(){
+  const id = pendingNumbers && pendingNumbers.updId; if(!id) return closeSheet();
+  S.updSeen[id] = 1; updQueue = updQueue.filter(x=>x.id!==id); pendingNumbers = null;
+  save(); closeSheet(); refresh();
+}
+function openPassSheet(){
+  const on = !!getPass() && !updBadPass;
+  openSheet('<div class="sheet-title">Automatic updates</div>'+
+    '<div class="sheet-body">'+(on
+      ? 'On for this device. Each month your sales and financial numbers fill themselves in, and calendar highlights wait for your OK.'
+      : 'Enter the passphrase Claude gave you. You only do this once on each device. Dashes and capitals don’t matter.')+'</div>'+
+    '<label class="fl" for="upd-pass">'+(on?'Change passphrase':'Passphrase')+'</label>'+
+    '<input class="field" id="upd-pass" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="xxxx-xxxx-xxxx-xxxx" onkeydown="if(event.key===\'Enter\')savePass()">'+
+    '<div class="rv-warn" id="upd-err"></div>'+
+    '<div class="sheet-actions"><button class="btn btn-primary" id="upd-go" onclick="savePass()">'+(on?'Save':'Turn on')+'</button>'+
+    (getPass()?'<button class="btn btn-danger" onclick="forgetPass()">Turn off on this device</button>':'')+
+    '<button class="btn btn-ghost" onclick="closeSheet()">Cancel</button></div>');
+}
+async function savePass(){
+  const p = normPass($('upd-pass').value);
+  if(!p) return;
+  const btn = $('upd-go'); if(btn){ btn.disabled = true; btn.textContent = 'Checking…'; }
+  if(updSupported() && !updAvail.length && !updQueue.length) await checkUpdates();
+  if(updAvail.length && !(await processUpdates(p))){
+    const e = $('upd-err'); if(e){ e.textContent = 'That passphrase doesn’t open the update. Check it and try again.'; e.style.display = 'block'; }
+    if(btn){ btn.disabled = false; btn.textContent = 'Try again'; }
+    return;
+  }
+  try{ localStorage.setItem(PASS_KEY, p); }catch(e){}
+  updBadPass = false;
+  closeSheet(); refresh();
+  if(!$('toast').classList.contains('on')) toast('Automatic updates are on');
+}
+function forgetPass(){
+  try{ localStorage.removeItem(PASS_KEY); }catch(e){}
+  updBadPass = false; closeSheet(); refresh(); toast('Automatic updates turned off on this device');
 }
 
 // ============================================================
@@ -1990,6 +2133,7 @@ document.addEventListener('keydown', e=>{
 // If the app is left open across midnight, pick up the new day when it's looked at again
 let openedOn = new Date().toDateString();
 document.addEventListener('visibilitychange', ()=>{
+  if(!document.hidden && Date.now()-updCheckedAt > 30*60000) checkUpdates();
   if(document.hidden || openedOn===new Date().toDateString()) return;
   openedOn = new Date().toDateString();
   $('topbar-date').textContent = new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'});
@@ -2006,6 +2150,7 @@ $('topbar-date').textContent = new Date().toLocaleDateString('en-US',{month:'sho
 refresh();
 checkNumbersLink();
 window.addEventListener('hashchange', checkNumbersLink);
+checkUpdates();
 </script>
 </body>
 </html>
