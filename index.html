@@ -1845,8 +1845,9 @@ function metricInfo(id){
   return hit;
 }
 function normLabel(x){ return String(x||'').toLowerCase().replace(/\s+/g,' ').trim(); }
-// A code can carry three things: numbers (n), journal entries from the
-// calendar (j) and goals the calendar shows were done (g).
+// A code can carry four things: numbers (n), journal entries from the
+// calendar (j), goals the calendar shows were done (g), and goals planned for
+// a coming period (p), such as a year planned at the year-end sabbatical.
 function readNumbersCode(text){
   const m = String(text||'').match(/LOS1\.([A-Za-z0-9_-]+)/);
   if(!m) return null;
@@ -1859,7 +1860,7 @@ function readNumbersCode(text){
 }
 function readUpdateData(data){
   if(!data || typeof data!=='object') return null;
-  const items = [], mems = [], ticks = [];
+  const items = [], mems = [], ticks = [], plans = [];
   Object.entries((data.n && typeof data.n==='object') ? data.n : {}).forEach(([key,v])=>{
     const k = key.match(/^([a-z0-9_]+)@(\d{4}-\d{2}|\d{4}-Q[1-4])$/);
     const val = Array.isArray(v) ? Number(v[0]) : Number(v), src = Array.isArray(v) ? v[1] : null;
@@ -1886,7 +1887,20 @@ function readUpdateData(data){
       (normLabel(g.label)===want || normLabel(g.label).indexOf(want)===0 || want.indexOf(normLabel(g.label))===0));
     if(idx>=0) ticks.push({cat, period, pk, idx, list, label:list[idx].label});
   });
-  return (items.length || mems.length || ticks.length) ? {items, mems, ticks, at:typeof data.at==='string'?data.at:''} : null;
+  // p: [area, period, period key, label, 'metric'|'goal', target, unit]. Only for the current or a
+  // coming period that has not been closed out; a goal already on that list is skipped.
+  (Array.isArray(data.p) ? data.p : []).forEach(e=>{
+    if(!Array.isArray(e)) return;
+    const cat = CATS.find(c=>c.id===Number(e[0])), period = e[1], pk = String(e[2]);
+    const label = typeof e[3]==='string' ? e[3].replace(/\s+/g,' ').trim().slice(0,200) : '';
+    if(!cat || !PERIODS.includes(period) || !/^(\d{4}-\d{2}|\d{4}-Q[1-4]|\d{4})$/.test(pk) || !label) return;
+    if(pk < pkNow(period) || S.reviews[rKey(period,pk)]) return;
+    const have = (S.userGoals[gKey(cat.id,period,pk)]||[]).concat(plans.filter(x=>x.cat===cat && x.period===period && x.pk===pk));
+    if(have.some(g=>normLabel(g.label)===normLabel(label))) return;
+    const target = Number(e[5]), metric = e[4]==='metric' && isFinite(target) && target>0;
+    plans.push({cat, period, pk, label, metric, target:metric?target:null, unit:metric?(e[6]==='$'?'$':'#'):null});
+  });
+  return (items.length || mems.length || ticks.length || plans.length) ? {items, mems, ticks, plans, at:typeof data.at==='string'?data.at:''} : null;
 }
 let pendingNumbers = null;
 function offerNumbers(text){
@@ -1904,11 +1918,13 @@ function showUpdate(got){
   const pick = (id,main,sub)=>'<label class="pick-row"><input type="checkbox" id="'+id+'" checked><span>'+esc(main)+'<small>'+esc(sub)+'</small></span></label>';
   const memRows = got.mems.map((x,i)=>pick('im-'+i, x.text, jrPkLabel(x.pk)+' · '+MMM_TYPES.find(t=>t.id===x.type).label)).join('');
   const tickRows = got.ticks.map((x,i)=>pick('it-'+i, x.label, x.cat.name+' · '+pkLabel(x.period,x.pk))).join('');
+  const planRows = (got.plans||[]).map((x,i)=>pick('ip-'+i, x.label, x.cat.name+' · '+pkLabel(x.period,x.pk)+(x.metric?' · target '+fmtVal(x.target,x.unit):''))).join('');
   openSheet('<div class="sheet-title">Add this update?</div>'+
     '<div class="sheet-body">Pulled together by Claude'+(got.at?' on '+esc(got.at):'')+'. Untick anything that isn’t right.</div>'+
     (rows ? '<div class="fl">Numbers from your books</div><div>'+rows+'</div>' : '')+
     (memRows ? '<div class="fl">From your calendar — add to the journal</div>'+memRows : '')+
     (tickRows ? '<div class="fl">Your calendar shows these happened — tick the goals</div>'+tickRows : '')+
+    (planRows ? '<div class="fl">Your plan — goals for the periods ahead</div><div class="sheet-body" style="margin-top:0">They wait in their period and appear when it starts. A year or quarter planned here holds only these goals, instead of the ones that would repeat from this year; months keep their repeating goals.</div>'+planRows : '')+
     '<div class="sheet-actions"><button class="btn btn-primary" onclick="applyNumbers()">Add to my Life OS</button>'+
     '<button class="btn btn-ghost" onclick="closeSheet()">Not now</button>'+
     (got.updId ? '<button class="btn btn-danger" onclick="dismissUpdate()">Skip this update</button>' : '')+'</div>');
@@ -1921,6 +1937,17 @@ function applyNumbers(){
   let nm = 0, nt = 0;
   got.mems.forEach((x,i)=>{ if(on('im-'+i)){ jrList(x.pk,x.type).unshift(x.text); nm++; } });
   got.ticks.forEach((x,i)=>{ if(on('it-'+i) && x.list[x.idx]){ x.list[x.idx].done=true; nt++; } });
+  let np = 0;
+  (got.plans||[]).forEach((x,i)=>{
+    if(!on('ip-'+i)) return;
+    const k = gKey(x.cat.id, x.period, x.pk);
+    // A planned year or quarter starts from the plan alone; a month starts, as always, from the goals that repeat.
+    if(!S.userGoals[k]) S.userGoals[k] = x.period!=='monthly' ? [] : (S.tpl[x.cat.id+'_'+x.period]||[]).map(t=>({
+      id:newId('g'), tid:t.tid, label:t.label, type:t.type||'goal', metricId:t.metricId||null, target:t.target??null, unit:t.unit||null, done:false, addedAt:Date.now() }));
+    S.userGoals[k].push(x.metric ? {id:newId('g'), label:x.label, type:'metric', metricId:null, target:x.target, unit:x.unit, done:false, addedAt:Date.now(), planned:true}
+                                 : {id:newId('g'), label:x.label, type:'goal', done:false, addedAt:Date.now(), planned:true});
+    np++;
+  });
   if(got.updId){ S.updSeen[got.updId] = 1; updQueue = updQueue.filter(x=>x.id!==got.updId); }
   pendingNumbers = null;
   save(); closeSheet(); refresh();
@@ -1928,6 +1955,7 @@ function applyNumbers(){
   if(got.items.length) parts.push(plural(got.items.length,'number'));
   if(nm) parts.push(plural(nm,'journal entry').replace('entrys','entries'));
   if(nt) parts.push(plural(nt,'goal')+' ticked');
+  if(np) parts.push(plural(np,'planned goal'));
   toast(parts.length ? 'Added: '+parts.join(', ') : 'Nothing added');
 }
 function pasteNumbers(){
@@ -1999,7 +2027,7 @@ async function processUpdates(pass){
         S.mv[i.key] = i.val;
         if(i.src) S.mvSrc[i.key] = {s:i.src, at:Date.now()};
       });
-      if(held.length + got.mems.length + got.ticks.length){ updQueue.push({id:u.id, at:String(data.at||u.at||''), data}); continue; }
+      if(held.length + got.mems.length + got.ticks.length + got.plans.length){ updQueue.push({id:u.id, at:String(data.at||u.at||''), data}); continue; }
     }
     S.updSeen[u.id] = 1;
   }
@@ -2014,7 +2042,7 @@ function updLeft(q){
   const got = readUpdateData(q.data);
   if(!got) return null;
   got.items = got.items.filter(manualConflict);
-  return (got.items.length + got.mems.length + got.ticks.length) ? got : null;
+  return (got.items.length + got.mems.length + got.ticks.length + got.plans.length) ? got : null;
 }
 function updBannerHtml(){
   let h = '';
@@ -2023,6 +2051,7 @@ function updBannerHtml(){
     const bits = [];
     if(got.mems.length) bits.push(plural(got.mems.length,'calendar highlight'));
     if(got.ticks.length) bits.push(plural(got.ticks.length,'goal')+' to tick');
+    if(got.plans.length) bits.push(plural(got.plans.length,'planned goal'));
     if(got.items.length) bits.push(plural(got.items.length,'number')+' that would replace yours');
     h += '<div class="review-banner upd"><div class="rvb-title">New from Claude'+(q.at?' · '+esc(q.at):'')+'</div>'+
       '<div class="rvb-sub">'+bits.join(', ')+'. Have a look before they go in.</div>'+
