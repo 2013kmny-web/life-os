@@ -162,6 +162,17 @@ div.gtext{cursor:default}
 .add-row .field{padding:10px 12px;background:var(--surface2);border-color:var(--border)}
 .ghint{font-size:12px;color:var(--text3);margin-top:9px;line-height:1.5}
 .fiveyear-box{margin:0 16px 16px;background:var(--surface2);border-radius:var(--radius-sm);padding:14px 16px;font-size:14.5px;color:var(--text2);line-height:1.7;border-left:2px solid var(--border-med)}
+.vis-lbl{font-size:11px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+.vis-note{font-size:12.5px;color:var(--text3);margin-top:14px;line-height:1.5}
+.co-tag{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.02em;padding:1px 7px;border-radius:99px;background:var(--surface2);color:var(--text2);margin-right:7px;vertical-align:1px}
+.bucket{margin:0 16px 16px;padding-top:4px;border-top:0.5px solid var(--border)}
+.bucket .fl{margin:12px 0 2px}
+.sc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:0.5px solid var(--border)}
+.sc-row:first-of-type{border-top:none}
+.sc-t{font-size:14px;color:var(--text);line-height:1.35;min-width:0}
+.sc-t small{display:block;font-size:12px;color:var(--text3);margin-top:2px}
+.sc-in{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
+.sc-in .metric-inp{width:110px}
 .pend{border-top:0.5px dashed var(--border-med);margin-top:18px;padding-top:14px}
 .pend-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .pend-title{font-size:14px;font-weight:500;color:var(--text)}
@@ -818,7 +829,8 @@ function freshState(){
     reviews:{},     // '<period>:<period key>' -> close-out record
     jr:{},          // '<period key>' -> {mem:[],mov:[],mag:[]}
     seedDone:{},    // built-in journal entries already placed (so deleting one sticks)
-    weeks:{},       // '<monday>' -> {scores,notes,done,savedAt}
+    weeks:{},       // '<monday>' -> {scores,notes,sc,done,savedAt}
+    plan:{},        // from the Sabbatical Summit: v (visions), bucket, sc (weekly scorecard), at
     lastBackupAt:null, upgradedAt:null };
 }
 
@@ -977,7 +989,7 @@ function loadState(){
     try{ if(raw && !localStorage.getItem(BACKUP_KEY)) localStorage.setItem(BACKUP_KEY, raw); }catch(e2){}
     S = freshState();
   }
-  ['activePeriod','activeMMMType','userGoals','tpl','mv','mvSrc','updSeen','reviews','jr','seedDone','weeks'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; });
+  ['activePeriod','activeMMMType','userGoals','tpl','mv','mvSrc','updSeen','reviews','jr','seedDone','weeks','plan'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; });
   applyTemplates();
   applySeeds();
 }
@@ -1106,7 +1118,8 @@ function toggleAbout(){ S.aboutOpen=!S.aboutOpen; save(); renderHome(); }
 function areaHtml(cat){
   const period = S.activePeriod[cat.id] || 'monthly';
   const open = !!S.aboutOpen;
-  let about = '<div class="about"><div class="about-vision'+(open?'':' clamp')+'">'+esc(cat.vision)+'</div>';
+  const pv = (S.plan.v||{})[cat.id];
+  let about = '<div class="about">'+(pv&&pv.y2036?'<div class="vis-lbl">2036</div>':'')+'<div class="about-vision'+(open?'':' clamp')+'">'+esc(pv&&pv.y2036?pv.y2036:cat.vision)+'</div>';
   if(open){
     about += '<div class="info-block"><div class="info-lbl">Purpose</div><div class="info-txt">'+esc(cat.purpose)+'</div></div>'+
       '<div class="info-block"><div class="info-lbl">Roles</div><div class="tags-wrap">'+cat.roles.map(r=>'<span class="tag" style="background:'+cat.bg+';color:'+cat.color+'">'+esc(r)+'</span>').join('')+'</div></div>'+
@@ -1115,7 +1128,7 @@ function areaHtml(cat){
   }
   about += '<button class="about-toggle" onclick="toggleAbout()">'+(open?'Show less':'Vision, purpose &amp; roles')+'</button></div>';
 
-  const tabName = {monthly:'Month', quarterly:'Quarter', yearly:'Year', fiveyear:'5 years'};
+  const tabName = {monthly:'Month', quarterly:'Quarter', yearly:'Year', fiveyear:pv?'Vision':'5 years'};
   const tabs = '<div class="period-tabs">'+['monthly','quarterly','yearly','fiveyear'].map(p=>
     '<button class="ptab'+(period===p?' on':'')+'" onclick="switchPeriod('+cat.id+',\''+p+'\')">'+tabName[p]+'</button>').join('')+'</div>';
 
@@ -1126,19 +1139,44 @@ function areaHtml(cat){
       '<div class="detail-nav"><button onclick="stepCat(-1)" aria-label="Previous area">&lsaquo;</button><button onclick="stepCat(1)" aria-label="Next area">&rsaquo;</button></div>'+
     '</div>'+about+tabs+
     (period==='fiveyear'
-      ? '<div class="fiveyear-box">'+esc(cat.fiveYear)+'</div>'
+      ? (pv ? '<div class="fiveyear-box"><div class="vis-lbl">By 2029</div>'+esc(pv.y2029||'Not written yet')+'<div class="vis-lbl" style="margin-top:12px">2036</div>'+esc(pv.y2036||'')+(pv.m?'<div class="vis-lbl" style="margin-top:12px">How you will know</div>'+esc(pv.m):'')+'<div class="vis-note">From your Sabbatical Summit'+(S.plan.at?', '+esc(S.plan.at):'')+'. Your earlier five-year vision: '+esc(cat.fiveYear)+'</div></div>'
+            : '<div class="fiveyear-box">'+esc(cat.fiveYear)+'</div>')
       : goalSectionHtml(cat, period))+
+    (cat.id===2 ? bucketHtml() : '')+
     '</div>';
 }
-
+// ── BUCKET LIST (Alive) ──────────────────────────────────────────────────
+let bucketAll = false;
+function bucketHtml(){
+  const B = S.plan.bucket||[]; if(!B.length) return '';
+  const yr = String(new Date().getFullYear()), shown = bucketAll ? B : B.filter(b=>b.h===yr || b.h===String(Number(yr)+1) && !B.some(x=>x.h===yr));
+  const order = h => h==='someday' ? 9999 : Number(h)||9998;
+  const groups = {}; B.forEach((b,i)=>{ if(shown.includes(b)) (groups[b.h]=groups[b.h]||[]).push({b,i}); });
+  const label = h => h==='someday' ? 'Someday' : (Number(h)<=new Date().getFullYear()+1 ? h : 'By '+h);
+  return '<div class="bucket"><div class="gsec-head"><div class="gsec-title">Bucket List</div><div class="gsec-left">'+B.filter(b=>b.done).length+' of '+B.length+' lived</div></div>'+
+    Object.keys(groups).sort((a,b)=>order(a)-order(b)).map(h=>'<div class="fl">'+esc(label(h))+'</div>'+groups[h].map(({b,i})=>
+      '<div class="grow'+(b.done?' done':'')+'"><button class="gcheck-btn" role="checkbox" aria-checked="'+(b.done?'true':'false')+'" aria-label="'+esc(b.t)+'" onclick="toggleBucket('+i+')"><span class="gcheck'+(b.done?' on':'')+'"></span></button>'+
+      '<div class="gtext">'+esc(b.t)+((b.q||b.who)?'<span class="gmeta">'+(b.q?'Q'+b.q:'')+(b.q&&b.who?' · ':'')+(b.who?'with '+esc(b.who):'')+'</span>':'')+'</div></div>').join('')).join('')+
+    (shown.length<B.length || bucketAll ? '<button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="bucketAll=!bucketAll;renderHome()">'+(bucketAll?'Show only '+yr:'Show the whole list ('+B.length+')')+'</button>' : '')+
+    '<div class="ghint">From your Sabbatical Summit. Change the list there and sync again.</div></div>';
+}
+function toggleBucket(i){
+  const b = (S.plan.bucket||[])[i]; if(!b) return;
+  b.done = !b.done; save(); renderHome();
+  if(b.done) askLog('Bucket List: '+b.t, pkNow('quarterly'), 'Lived it. Log it?', 'Add “'+b.t+'” to your journal as Magic?');
+}
+// Business goals planned at the Summit start with their company's name; show it as a tag.
+const COS = [['B&B Siding & Roofing','B&B'],['Nu-Tek Roof Systems','Nu-Tek'],['Exclusive Designs','Exclusive']];
+function coSplit(label){ for(const c of COS){ if(String(label).indexOf(c[0]+': ')===0) return {tag:c[1], text:String(label).slice(c[0].length+2)}; } return null; }
+function goalLabelHtml(label){ const c=coSplit(label); return c ? '<span class="co-tag">'+esc(c.tag)+'</span>'+esc(c.text) : esc(label); }
 function goalRowsHtml(cat, period, pk, editable){
   return goalsOf(cat.id, period, pk).map((g,i)=>{
     const args = cat.id+',\''+period+'\',\''+pk+'\','+i;
     if(g.type==='metric'){
       const v = mVal(g,pk), p = g.target ? Math.max(0, Math.min(100, pct(v||0, g.target))) : 0, hit = isDone(g,pk);
       const label = editable
-        ? '<button class="gtext" onclick="editGoal('+args+')">'+esc(g.label)+'</button>'
-        : '<div class="gtext">'+esc(g.label)+'</div>';
+        ? '<button class="gtext" onclick="editGoal('+args+')">'+goalLabelHtml(g.label)+'</button>'
+        : '<div class="gtext">'+goalLabelHtml(g.label)+'</div>';
       return '<div class="mrow"><div class="mtop">'+label+
         '<input class="metric-inp" type="text" inputmode="decimal" aria-label="'+esc(g.label)+'" value="'+(v!=null?v:'')+'" placeholder="Add number" onchange="setMetric('+args+',this.value)"></div>'+
         '<div class="mbar"><div style="width:'+p+'%;background:'+cat.color+'"></div></div>'+
@@ -1150,8 +1188,8 @@ function goalRowsHtml(cat, period, pk, editable){
     return '<div class="grow'+(g.done?' done':'')+'">'+
       '<button class="gcheck-btn" role="checkbox" aria-checked="'+(g.done?'true':'false')+'" aria-label="'+esc(g.label)+'" onclick="toggleGoal('+args+')"><span class="gcheck'+(g.done?' on':'')+'"></span></button>'+
       (editable
-        ? '<button class="gtext" onclick="editGoal('+args+')">'+esc(g.label)+meta+'</button>'
-        : '<div class="gtext">'+esc(g.label)+'</div>')+
+        ? '<button class="gtext" onclick="editGoal('+args+')">'+goalLabelHtml(g.label)+meta+'</button>'
+        : '<div class="gtext">'+goalLabelHtml(g.label)+'</div>')+
       '</div>';
   }).join('');
 }
@@ -1296,7 +1334,13 @@ function renderWeekly(){
       '<textarea class="field week-ta" rows="2" placeholder="'+(cat.id===3?'Win or focus… type “B&amp;B rev $680K” or “Nu-Tek rev $1.8M” and the number is tracked for you':'Win or focus this week…')+'" oninput="setNote('+cat.id+',this.value)">'+esc(note)+'</textarea>'+
       '<div class="parsed-metrics" id="pm-'+cat.id+'">'+parsedPills(note)+'</div></div>';
   }).join('');
+  const SC = S.plan.sc||[], psc = prev && prev.sc ? prev.sc : {};
+  const scHtml = SC.length ? '<div class="week-card sc-card"><div class="week-head"><div><div class="wcat-name">Weekly scorecard</div><div class="wcat-theme">Your sprint measures. Enter this week’s number for each.</div></div></div>'+
+    SC.map(m=>'<div class="sc-row"><div class="sc-t">'+esc(m.t)+(m.goal?'<small>'+goalLabelHtml(m.goal)+'</small>':'')+'</div>'+
+      '<div class="sc-in"><input class="metric-inp" type="text" inputmode="decimal" aria-label="'+esc(m.t)+'" value="'+esc((W.sc||{})[m.id]??'')+'" placeholder="'+esc(m.target?'Target '+m.target:'This week')+'" oninput="setSc(\''+m.id+'\',this.value)">'+
+      (psc[m.id]!=null && psc[m.id]!=='' ? '<span class="wlast">Last: '+esc(psc[m.id])+'</span>' : '')+'</div></div>').join('')+'</div>' : '';
   $('weekly-view').innerHTML =
+    scHtml+
     (W.done ? '<div class="week-done">&#10003; Checked in for the '+weekLabel(wk).toLowerCase()+'. You can still change anything below.</div>' : '')+
     cards+
     '<button class="btn btn-primary" onclick="finishWeek()">'+(W.done?'Update check-in':'Finish check-in')+'</button>'+
@@ -1313,6 +1357,7 @@ function setScore(catId, n){
   const row = $('sr-'+catId);
   if(row) row.querySelectorAll('.sbtn').forEach((b,i)=>b.classList.toggle('on', W.scores[catId]===i+1));
 }
+function setSc(id, v){ const W = thisWeek(true); W.sc = W.sc||{}; if(String(v).trim()) W.sc[id]=String(v).trim(); else delete W.sc[id]; save(); }
 function setNote(catId, text){
   const W = thisWeek(true);
   if(text.trim()) W.notes[catId]=text; else delete W.notes[catId];
@@ -1321,7 +1366,7 @@ function setNote(catId, text){
 }
 function finishWeek(){
   const W = thisWeek(true), wk = weekKeyOf(new Date());
-  if(!Object.keys(W.scores).length && !Object.keys(W.notes).length){ toast('Score at least one area first'); return; }
+  if(!Object.keys(W.scores).length && !Object.keys(W.notes).length && !Object.keys(W.sc||{}).length){ toast('Score at least one area first'); return; }
   W.done = true; W.savedAt = Date.now();
   // Numbers typed into notes are filed under this quarter
   const qk = pkNow('quarterly'); let n = 0;
@@ -1786,7 +1831,7 @@ function confirmImport(){
   if(!pendingImport) return closeSheet();
   try{
     S = pendingImport.schema===SCHEMA ? Object.assign(freshState(), pendingImport) : upgradeFromV1(pendingImport);
-    ['activePeriod','activeMMMType','userGoals','tpl','mv','mvSrc','updSeen','reviews','jr','seedDone','weeks'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; });
+    ['activePeriod','activeMMMType','userGoals','tpl','mv','mvSrc','updSeen','reviews','jr','seedDone','weeks','plan'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; });
     applyTemplates(); applySeeds(); save();
   }catch(e){ closeSheet(); toast('Couldn’t read that backup'); return; }
   pendingImport = null; activeCat = null; closeSheet(); refresh();
@@ -1900,7 +1945,30 @@ function readUpdateData(data){
     const target = Number(e[5]), metric = e[4]==='metric' && isFinite(target) && target>0;
     plans.push({cat, period, pk, label, metric, target:metric?target:null, unit:metric?(e[6]==='$'?'$':'#'):null});
   });
-  return (items.length || mems.length || ticks.length || plans.length) ? {items, mems, ticks, plans, at:typeof data.at==='string'?data.at:''} : null;
+  // v: visions per area {id:{y2036, y2029, m}}; b: Bucket List [[text, horizon, quarter, with]];
+  // w: weekly scorecard [[measure, weekly target, goal]]. Each replaces what the Summit sent before.
+  const clip = (x,n) => typeof x==='string' ? x.replace(/\s+$/,'').slice(0,n) : '';
+  let vision = null, bucket = null, score = null;
+  if(data.v && typeof data.v==='object'){
+    const v = {}; CATS.forEach(c=>{ const e=data.v[c.id]; if(e && typeof e==='object' && (e.y2036||e.y2029)) v[c.id]={y2036:clip(e.y2036,2000), y2029:clip(e.y2029,1000), m:clip(e.m,200)}; });
+    if(Object.keys(v).length && JSON.stringify(v)!==JSON.stringify(S.plan.v||{})) vision = v;
+  }
+  if(Array.isArray(data.b)){
+    const b = data.b.filter(e=>Array.isArray(e) && typeof e[0]==='string' && e[0].trim()).map(e=>({t:clip(e[0].trim(),200), h:/^(\d{4}|someday)$/.test(String(e[1]))?String(e[1]):'someday', q:[1,2,3,4].includes(Number(e[2]))?Number(e[2]):0, who:clip(e[3]||'',80)}));
+    const same = JSON.stringify(b.map(x=>[x.t,x.h,x.q,x.who]))===JSON.stringify((S.plan.bucket||[]).map(x=>[x.t,x.h,x.q,x.who]));
+    if(b.length && !same) bucket = b;
+  }
+  if(Array.isArray(data.w)){
+    const w = data.w.filter(e=>Array.isArray(e) && typeof e[0]==='string' && e[0].trim()).map(e=>({t:clip(e[0].trim(),160), target:clip(String(e[1]==null?'':e[1]),40), goal:clip(e[2]||'',200)}));
+    const same = JSON.stringify(w.map(x=>[x.t,x.target,x.goal]))===JSON.stringify((S.plan.sc||[]).map(x=>[x.t,x.target,x.goal]));
+    if(w.length && !same) score = w;
+  }
+  // When the plan creates a month that does not exist yet, ask which monthly goals keep repeating.
+  const repeats = [];
+  // (or a coming month whose list was made by an earlier code)
+  if(plans.some(x=>x.period==='monthly' && (!S.userGoals[gKey(x.cat.id,'monthly',x.pk)] || x.pk>pkNow('monthly'))) || (data.p||[]).some(e=>Array.isArray(e) && e[1]==='monthly' && String(e[2])>pkNow('monthly')))
+    CATS.forEach(c=>(S.tpl[c.id+'_monthly']||[]).forEach(t=>repeats.push({cat:c, tid:t.tid, label:t.label})));
+  return (items.length || mems.length || ticks.length || plans.length || vision || bucket || score) ? {items, mems, ticks, plans, vision, bucket, score, repeats, at:typeof data.at==='string'?data.at:''} : null;
 }
 let pendingNumbers = null;
 function offerNumbers(text){
@@ -1919,12 +1987,18 @@ function showUpdate(got){
   const memRows = got.mems.map((x,i)=>pick('im-'+i, x.text, jrPkLabel(x.pk)+' · '+MMM_TYPES.find(t=>t.id===x.type).label)).join('');
   const tickRows = got.ticks.map((x,i)=>pick('it-'+i, x.label, x.cat.name+' · '+pkLabel(x.period,x.pk))).join('');
   const planRows = (got.plans||[]).map((x,i)=>pick('ip-'+i, x.label, x.cat.name+' · '+pkLabel(x.period,x.pk)+(x.metric?' · target '+fmtVal(x.target,x.unit):''))).join('');
+  const extraRows = (got.vision ? pick('iv', 'Your visions for 2036 and 2029', Object.keys(got.vision).length+' areas · shown at the top of each area and under Vision') : '')+
+    (got.bucket ? pick('ib', 'Your Bucket List', plural(got.bucket.length,'item')+' · '+got.bucket.filter(b=>b.h==='2027').length+' for 2027 · shown in Alive') : '')+
+    (got.score ? pick('iw', 'Your weekly scorecard', plural(got.score.length,'measure')+' · filled in each week with your check-in') : '');
+  const repRows = (got.repeats||[]).map((x,i)=>'<label class="pick-row"><input type="checkbox" id="ir-'+i+'"><span>'+esc(x.label)+'<small>'+esc(x.cat.name)+' · repeats every month</small></span></label>').join('');
   openSheet('<div class="sheet-title">Add this update?</div>'+
     '<div class="sheet-body">Pulled together by Claude'+(got.at?' on '+esc(got.at):'')+'. Untick anything that isn’t right.</div>'+
     (rows ? '<div class="fl">Numbers from your books</div><div>'+rows+'</div>' : '')+
     (memRows ? '<div class="fl">From your calendar — add to the journal</div>'+memRows : '')+
     (tickRows ? '<div class="fl">Your calendar shows these happened — tick the goals</div>'+tickRows : '')+
-    (planRows ? '<div class="fl">Your plan — goals for the periods ahead</div><div class="sheet-body" style="margin-top:0">They wait in their period and appear when it starts. A year or quarter planned here holds only these goals, instead of the ones that would repeat from this year; months keep their repeating goals.</div>'+planRows : '')+
+    (extraRows ? '<div class="fl">From your Sabbatical Summit</div>'+extraRows : '')+
+    (planRows ? '<div class="fl">Your plan — goals for the periods ahead</div><div class="sheet-body" style="margin-top:0">They wait in their period and appear when it starts. A year or quarter planned here holds only these goals, instead of the ones that would repeat from this year.</div>'+planRows : '')+
+    (repRows ? '<div class="fl">Keep any of these repeating every month?</div><div class="sheet-body" style="margin-top:0">Your plan now sets your monthly goals. Tick the habits you want to keep coming back each month; the rest stop repeating. This month’s list is not touched.</div>'+repRows : '')+
     '<div class="sheet-actions"><button class="btn btn-primary" onclick="applyNumbers()">Add to my Life OS</button>'+
     '<button class="btn btn-ghost" onclick="closeSheet()">Not now</button>'+
     (got.updId ? '<button class="btn btn-danger" onclick="dismissUpdate()">Skip this update</button>' : '')+'</div>');
@@ -1937,7 +2011,11 @@ function applyNumbers(){
   let nm = 0, nt = 0;
   got.mems.forEach((x,i)=>{ if(on('im-'+i)){ jrList(x.pk,x.type).unshift(x.text); nm++; } });
   got.ticks.forEach((x,i)=>{ if(on('it-'+i) && x.list[x.idx]){ x.list[x.idx].done=true; nt++; } });
-  let np = 0;
+  let np = 0, nr = 0; const more = [];
+  // Monthly repeats are settled first, so a planned month starts only from the ones kept.
+  (got.repeats||[]).forEach((x,i)=>{ if(on('ir-'+i)) return; const k=x.cat.id+'_monthly', n=(S.tpl[k]||[]).length; S.tpl[k]=(S.tpl[k]||[]).filter(t=>t.tid!==x.tid); if(S.tpl[k].length<n) nr++;
+    // and out of coming months already made, where it has not been ticked
+    Object.keys(S.userGoals).forEach(gk=>{ const m=gk.match(new RegExp('^goals_'+x.cat.id+'_monthly_(\\d{4}-\\d{2})$')); if(m && m[1]>pkNow('monthly')) S.userGoals[gk]=S.userGoals[gk].filter(g=>g.tid!==x.tid || g.done); }); });
   (got.plans||[]).forEach((x,i)=>{
     if(!on('ip-'+i)) return;
     const k = gKey(x.cat.id, x.period, x.pk);
@@ -1948,6 +2026,19 @@ function applyNumbers(){
                                  : {id:newId('g'), label:x.label, type:'goal', done:false, addedAt:Date.now(), planned:true});
     np++;
   });
+  if(got.vision && on('iv')){ S.plan.v = got.vision; more.push('your visions'); }
+  if(got.bucket && on('ib')){
+    const old = S.plan.bucket||[];
+    S.plan.bucket = got.bucket.map(b=>{ const o=old.find(x=>normLabel(x.t)===normLabel(b.t)); return Object.assign({id:o?o.id:newId('b'), done:o?!!o.done:false}, b); });
+    more.push('your Bucket List');
+  }
+  if(got.score && on('iw')){
+    const old = S.plan.sc||[];
+    S.plan.sc = got.score.map(m=>{ const o=old.find(x=>normLabel(x.t)===normLabel(m.t)); return Object.assign({id:o?o.id:newId('m')}, m); });
+    more.push('your weekly scorecard');
+  }
+  if(more.length) S.plan.at = got.at||'';
+  if(nr) more.push(plural(nr,'monthly repeat')+' retired');
   if(got.updId){ S.updSeen[got.updId] = 1; updQueue = updQueue.filter(x=>x.id!==got.updId); }
   pendingNumbers = null;
   save(); closeSheet(); refresh();
@@ -1956,6 +2047,7 @@ function applyNumbers(){
   if(nm) parts.push(plural(nm,'journal entry').replace('entrys','entries'));
   if(nt) parts.push(plural(nt,'goal')+' ticked');
   if(np) parts.push(plural(np,'planned goal'));
+  parts.push(...more);
   toast(parts.length ? 'Added: '+parts.join(', ') : 'Nothing added');
 }
 function pasteNumbers(){
@@ -2027,7 +2119,7 @@ async function processUpdates(pass){
         S.mv[i.key] = i.val;
         if(i.src) S.mvSrc[i.key] = {s:i.src, at:Date.now()};
       });
-      if(held.length + got.mems.length + got.ticks.length + got.plans.length){ updQueue.push({id:u.id, at:String(data.at||u.at||''), data}); continue; }
+      if(held.length + got.mems.length + got.ticks.length + got.plans.length || got.vision || got.bucket || got.score){ updQueue.push({id:u.id, at:String(data.at||u.at||''), data}); continue; }
     }
     S.updSeen[u.id] = 1;
   }
@@ -2042,7 +2134,7 @@ function updLeft(q){
   const got = readUpdateData(q.data);
   if(!got) return null;
   got.items = got.items.filter(manualConflict);
-  return (got.items.length + got.mems.length + got.ticks.length + got.plans.length) ? got : null;
+  return (got.items.length + got.mems.length + got.ticks.length + got.plans.length || got.vision || got.bucket || got.score) ? got : null;
 }
 function updBannerHtml(){
   let h = '';
@@ -2052,6 +2144,7 @@ function updBannerHtml(){
     if(got.mems.length) bits.push(plural(got.mems.length,'calendar highlight'));
     if(got.ticks.length) bits.push(plural(got.ticks.length,'goal')+' to tick');
     if(got.plans.length) bits.push(plural(got.plans.length,'planned goal'));
+    if(got.vision || got.bucket || got.score) bits.push('your Summit plan');
     if(got.items.length) bits.push(plural(got.items.length,'number')+' that would replace yours');
     h += '<div class="review-banner upd"><div class="rvb-title">New from Claude'+(q.at?' · '+esc(q.at):'')+'</div>'+
       '<div class="rvb-sub">'+bits.join(', ')+'. Have a look before they go in.</div>'+
