@@ -7,31 +7,33 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Life OS">
-<meta name="theme-color" content="#F7F5F0">
+<meta name="theme-color" content="#FFFFFF">
 <title>Kamil's Life OS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Sofia+Sans+Condensed:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:#F7F5F0;--surface:#FFFFFF;--surface2:#F0EDE8;
+  --bg:#FFFFFF;--surface:#F6F4F2;--surface2:#ECE8E4;
+  --card:#F6F4F2;--card2:#ECE8E4;--ink:#111111;--mut:#6A645F;--line:#E4DFDA;--hot:#FF4A1C;--hotink:#FFFFFF;--ok:#178A52;
+  --d:'Sofia Sans Condensed','Arial Narrow',system-ui,sans-serif;--b:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   --border:rgba(0,0,0,0.08);--border-med:rgba(0,0,0,0.16);
-  --text:#1A1A18;--text2:#5F5C55;--text3:#8C887F;
+  --text:#111111;--text2:#5F5C55;--text3:#8C887F;
   --mov:#0F6E56;--mov-bg:#E1F5EE;
   --warn:#8A560F;--warn-bg:#FAEEDA;--danger:#A8452B;--danger-bg:#FBEAE5;
   --radius:14px;--radius-sm:8px;--col:720px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
-body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+body{font-family:var(--b);background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 button,input,textarea{font-family:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--mov);outline-offset:2px}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 
 /* ── FRAME ─────────────────────────────────────────────────────────────── */
-.topbar{position:sticky;top:0;z-index:100;background:rgba(247,245,240,0.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:0.5px solid var(--border);padding-top:env(safe-area-inset-top)}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:0.5px solid var(--border);padding-top:env(safe-area-inset-top)}
 .topbar-in{max-width:var(--col);margin:0 auto;padding:10px 20px 9px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
 .topbar-brand{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topbar-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--text)}
+.topbar-title{font-family:var(--d);font-weight:800;font-size:18px;color:var(--text)}
 .topbar-right{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
 .topbar-date{font-size:12px;color:var(--text3);white-space:nowrap}
 .icon-btn{width:34px;height:34px;border-radius:50%;border:none;background:transparent;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
@@ -39,20 +41,20 @@ button{cursor:pointer}
 .icon-btn svg{width:19px;height:19px;stroke:var(--text2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .icon-btn .dot{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:#BA7517}
 
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(247,245,240,0.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:0.5px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:0.5px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
 .bottom-nav-in{max-width:var(--col);margin:0 auto;display:flex;padding:6px 0 4px}
 .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;border:none;background:none;position:relative}
 .nav-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;position:relative}
 .nav-icon svg{width:21px;height:21px;stroke:var(--text3);fill:none;stroke-width:1.5;stroke-linecap:round;transition:stroke .15s}
 .nav-label{font-size:11px;font-weight:500;color:var(--text3);letter-spacing:.02em;transition:color .15s}
-.nav-item.on .nav-icon svg{stroke:var(--text)}
+.nav-item.on .nav-icon svg{stroke:var(--hot)}
 .nav-item.on .nav-label{color:var(--text)}
 .nav-dot{position:absolute;top:-1px;right:-4px;width:8px;height:8px;border-radius:50%;background:#BA7517;border:1.5px solid var(--bg);display:none}
 .nav-dot.on{display:block}
 
 .page{display:none;padding:20px;max-width:var(--col);margin:0 auto}
 .page.on{display:block}
-.page-title{font-family:'DM Serif Display',serif;font-size:28px;color:var(--text);margin-bottom:4px;line-height:1.15}
+.page-title{font-family:var(--d);font-weight:800;font-size:34px;letter-spacing:.2px;color:var(--text);margin-bottom:4px;line-height:1.15}
 .page-sub{font-size:14px;color:var(--text2);margin-bottom:18px}
 .sl{font-size:11px;font-weight:500;letter-spacing:.11em;text-transform:uppercase;color:var(--text3);margin:22px 0 11px}
 .sl:first-child{margin-top:0}
@@ -216,7 +218,7 @@ div.gtext{cursor:default}
 /* ── REPORT ────────────────────────────────────────────────────────────── */
 .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px}
 .stat-card{background:var(--surface);border-radius:var(--radius-sm);padding:14px 8px;text-align:center;border:0.5px solid var(--border)}
-.stat-num{font-size:27px;color:var(--text);font-family:'DM Serif Display',serif;line-height:1.1}
+.stat-num{font-size:27px;color:var(--text);font-family:var(--d);font-weight:800;line-height:1.1}
 .stat-label{font-size:10.5px;color:var(--text3);margin-top:5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
 .bar-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--border)}
 .bar-row:last-child{border-bottom:none}
@@ -240,7 +242,7 @@ div.gtext{cursor:default}
 .num-row .bar-wrap{flex:none}
 .rec-row{display:flex;align-items:center;gap:12px;padding:12px 0;border:none;border-bottom:0.5px solid var(--border);background:none;width:100%;text-align:left}
 .rec-row:last-child{border-bottom:none}
-.rec-pct{font-family:'DM Serif Display',serif;font-size:21px;color:var(--text);width:54px;flex-shrink:0}
+.rec-pct{font-family:var(--d);font-weight:800;font-size:21px;color:var(--text);width:54px;flex-shrink:0}
 .rec-main{flex:1;min-width:0}
 .rec-title{font-size:14.5px;font-weight:500;color:var(--text)}
 .rec-note{font-size:12.5px;color:var(--text2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -249,7 +251,7 @@ div.gtext{cursor:default}
 .hist-row:last-child{border-bottom:none}
 .myself-card{background:var(--surface);border-radius:var(--radius);border:0.5px solid var(--border);padding:14px 16px;margin-bottom:10px}
 .myself-horizon{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:8px}
-.myself-text{font-size:15px;color:var(--text);line-height:1.65;font-style:italic;font-family:'DM Serif Display',serif}
+.myself-text{font-size:15px;color:var(--text);line-height:1.65;font-style:italic;font-family:var(--d);font-weight:800}
 
 /* ── SHEET + TOAST ─────────────────────────────────────────────────────── */
 .overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(26,26,24,0.5);align-items:flex-end;justify-content:center}
@@ -282,14 +284,14 @@ div.gtext{cursor:default}
 /* ── PERIOD REVIEW ─────────────────────────────────────────────────────── */
 .review-overlay{display:none;position:fixed;inset:0;z-index:150;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .review-overlay.on{display:block}
-.rv-head{position:sticky;top:0;z-index:2;background:rgba(247,245,240,0.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:0.5px solid var(--border);padding-top:env(safe-area-inset-top)}
+.rv-head{position:sticky;top:0;z-index:2;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:0.5px solid var(--border);padding-top:env(safe-area-inset-top)}
 .rv-head-in{max-width:var(--col);margin:0 auto;padding:14px 20px 12px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .rv-eyebrow{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
-.rv-month{font-family:'DM Serif Display',serif;font-size:25px;color:var(--text);line-height:1.15;margin-top:3px}
+.rv-month{font-family:var(--d);font-weight:800;font-size:25px;color:var(--text);line-height:1.15;margin-top:3px}
 .rv-x{font-size:24px;line-height:1;color:var(--text2);background:none;border:none;padding:4px 6px;flex-shrink:0}
 .rv-body{max-width:var(--col);margin:0 auto;padding:20px 20px calc(40px + env(safe-area-inset-bottom))}
 .rv-headline{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
-.rv-headline-num{font-family:'DM Serif Display',serif;font-size:40px;color:var(--text);line-height:1}
+.rv-headline-num{font-family:var(--d);font-weight:800;font-size:40px;color:var(--text);line-height:1}
 .rv-headline-txt{font-size:14px;color:var(--text2);line-height:1.5}
 .rv-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:8px 16px;margin-bottom:6px}
 .rv-row{display:flex;align-items:center;gap:9px;padding:8px 0}
@@ -317,9 +319,197 @@ div.gtext{cursor:default}
 .rv-missed-t{font-size:14px;color:var(--text2);line-height:1.4}
 .rv-missed-t small{display:block;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1px}
 .rv-list{font-size:14px;color:var(--text2);line-height:1.6;padding-left:18px}
-.rv-quote{font-family:'DM Serif Display',serif;font-style:italic;font-size:16px;color:var(--text);line-height:1.6;background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;white-space:pre-wrap}
+.rv-quote{font-family:var(--d);font-weight:800;font-style:italic;font-size:16px;color:var(--text);line-height:1.6;background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;white-space:pre-wrap}
 .rv-warn{display:none;font-size:13px;color:var(--danger);background:var(--danger-bg);border-radius:var(--radius-sm);padding:10px 12px;margin-top:14px;line-height:1.5}
 .rv-foot{font-size:12px;color:var(--text3);text-align:center;margin-top:11px;line-height:1.6}
+/* top bar */
+/* sprint strip */
+.z-sprint{display:grid;gap:8px;padding-block:6px 14px}
+.z-sprint .z-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px}
+.z-sprint .z-row b{font:800 18px var(--d)}
+.z-weeks{display:grid;grid-template-columns:repeat(13,1fr);gap:4px}
+.z-weeks i{height:8px;border-radius:4px;background:var(--card2)}
+.z-weeks i.past{background:var(--ink)}.z-weeks i.now{background:var(--hot)}
+/* hero rings */
+.z-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border-radius:28px;padding:18px}
+@media(max-width:520px){.z-hero{grid-template-columns:1fr}}
+.z-rings{position:relative;width:100%;max-width:300px;aspect-ratio:1;margin:auto}
+.z-rings svg{width:100%;height:100%;display:block;transform:rotate(-90deg)}
+.z-rings circle{fill:none;stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.2,.9,.3,1)}
+.z-rings .z-mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.z-rings .z-mid b{font:800 46px/1 var(--d);display:block}
+.z-rings .z-mid span{font-size:12.5px;color:var(--mut)}
+.z-musts{display:grid;gap:8px}
+.z-must{display:flex;align-items:center;gap:12px;border:0;background:var(--bg);border-radius:16px;padding:10px 12px;text-align:left;min-height:52px}
+.z-must .z-dot{width:26px;height:26px;border-radius:50%;border:3px solid var(--c);flex:none;display:grid;place-items:center;color:#fff;font-size:14px;transition:background .25s}
+.z-must.on .z-dot{background:var(--c)}
+.z-must b{font-weight:600;font-size:15px}
+.z-must small{display:block;color:var(--mut);font-size:12.5px}
+.z-streak{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--mut);padding:4px 2px}
+.z-streak b{font:800 22px var(--d);color:var(--hot)}
+/* sections */
+.z-sec{padding-block:22px 4px;display:grid;gap:12px}
+.z-sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.z-sh h2{font:800 26px/1.05 var(--d)}
+.z-sh a,.z-sh button.z-lnk{font-size:14px;color:var(--hot);font-weight:600;background:none;border:0;padding:6px 0;text-decoration:none}
+.z-note{font-size:13.5px;color:var(--mut)}
+/* carousel */
+.z-car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.z-car::-webkit-scrollbar{display:none}
+.z-bar{height:10px;border-radius:5px;background:rgba(255,255,255,.28);overflow:hidden}
+.z-bar i{display:block;height:100%;background:#fff;border-radius:5px;transition:width .6s}
+/* score */
+.z-sc{background:var(--card);border-radius:22px;padding:6px 14px}
+.z-scr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.z-scr:first-child{border-top:0}
+.z-scr b{font-weight:600;font-size:15px;line-height:1.3}
+.z-scr small{grid-column:1;font-size:12.5px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.z-scr .z-in{grid-row:1/3;grid-column:2;display:flex;align-items:center;gap:6px}
+.z-scr input{width:96px;text-align:right;padding:9px 10px;font-weight:600}
+.z-scr .z-hit{color:var(--ok);font-weight:700;font-size:13px}
+.z-cd{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+/* wheel */
+.z-wheel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:24px;padding:16px}
+@media(max-width:520px){.z-wheel{grid-template-columns:1fr}}
+.z-wheel svg{width:100%;max-width:320px;margin:auto;display:block}
+.z-wl{display:grid;gap:6px}
+.z-wl button{display:flex;align-items:center;gap:10px;border:0;background:var(--bg);border-radius:12px;padding:8px 10px;text-align:left;min-height:44px}
+.z-wl button span:not(.z-cd):not(.z-tag){flex:1;font-weight:600;font-size:14.5px}
+.z-wl button em{font-style:normal;font:800 20px var(--d)}
+.z-tag{font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 8px;background:var(--card2);color:var(--mut)}
+.z-tag.push{background:var(--hot);color:var(--hotink)}.z-tag.protect{background:var(--ink);color:var(--bg)}
+/* chips */
+.z-chips{display:flex;flex-wrap:wrap;gap:8px}
+.z-chip{border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:14px;background:var(--bg)}
+.z-chip.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* today card */
+.z-be{background:var(--ink);color:var(--bg);border-radius:24px;padding:20px;display:grid;gap:8px}
+.z-be small{font-size:12.5px;opacity:.7}
+.z-be b{font:800 30px/1.08 var(--d)}
+.z-be p{font-size:14.5px;opacity:.85}
+/* list rows */
+.z-list{background:var(--card);border-radius:22px;padding:4px 14px}
+.z-li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.z-li:first-child{border-top:0}
+.z-chk{width:26px;height:26px;border-radius:8px;border:2px solid var(--c,var(--ink));flex:none;display:grid;place-items:center;background:none;color:#fff;font-size:15px;margin-top:1px;padding:0}
+.z-chk.on{background:var(--c,var(--ink))}
+.z-li .z-t{flex:1;font-size:15px;line-height:1.4}
+.z-li.done .z-t{color:var(--mut);text-decoration:line-through}
+.z-li .z-t small{display:block;font-size:12.5px;color:var(--mut);text-decoration:none}
+.z-co{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--card2);color:var(--mut);margin-right:6px;vertical-align:1px}
+/* sprint board */
+.z-mtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.z-mtabs button{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:10px;font-weight:600;min-height:44px}
+.z-mtabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.z-goalc{background:var(--card);border-radius:22px;padding:16px;display:grid;gap:10px;border-left:6px solid var(--c)}
+.z-goalc h3{font:800 21px/1.1 var(--d)}
+.z-gbar{height:10px;border-radius:5px;background:var(--card2);overflow:hidden}
+.z-gbar i{display:block;height:100%;background:var(--c);border-radius:5px;transition:width .6s}
+.z-gline{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--mut)}
+.z-gline b{color:var(--ink)}
+.z-upd{display:flex;gap:8px}
+.z-upd input{flex:1}
+.z-btn{border:0;border-radius:14px;padding:11px 16px;font-weight:600;background:var(--ink);color:var(--bg);min-height:44px}
+.z-btn.hot{background:var(--hot);color:var(--hotink)}
+.z-btn.ghost{background:var(--card2);color:var(--ink)}
+.z-dates{display:grid;gap:8px}
+.z-date{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px}
+.z-date b{font:800 26px/1 var(--d);width:46px;text-align:center;flex:none}
+.z-date b small{display:block;font:600 11.5px var(--b);color:var(--mut)}
+/* areas */
+.z-agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.z-at{border:0;border-radius:22px;padding:16px;text-align:left;color:#fff;background:var(--c);display:grid;gap:6px;min-height:150px;align-content:space-between}
+.z-at h3{font:800 24px/1 var(--d)}
+.z-at small{opacity:.9;font-size:12.5px}
+.z-at .z-sc2{display:flex;justify-content:space-between;align-items:flex-end}
+.z-at .z-sc2 b{font:800 38px/1 var(--d)}
+.z-at .z-st{font-size:11.5px;font-weight:700;background:rgba(255,255,255,.22);border-radius:99px;padding:2px 9px}
+.z-ahero{border-radius:28px;padding:22px 20px;color:#fff;background:var(--c);display:grid;gap:12px;margin-top:8px}
+.z-ahero h2{font:800 42px/1 var(--d)}
+.z-ahero blockquote{margin:0;font-size:16.5px;line-height:1.5}
+.z-ahero .z-k{font-size:12.5px;font-weight:600;opacity:.85}
+.z-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.z-tabs button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap;min-height:40px}
+.z-tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* compass */
+.z-theme{background:var(--hot);color:var(--hotink);border-radius:28px;padding:24px 20px;display:grid;gap:10px}
+.z-theme h1{font:800 clamp(44px,12vw,72px)/.95 var(--d)}
+.z-theme p{font-size:15.5px;line-height:1.5;opacity:.95}
+.z-flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.z-flip{border:0;border-radius:18px;padding:14px;text-align:left;background:var(--card);min-height:96px;display:grid;align-content:space-between;gap:6px}
+.z-flip b{font:800 19px/1.1 var(--d)}
+.z-flip small{font-size:13px;color:var(--mut);line-height:1.4}
+.z-flip.open{background:var(--ink);color:var(--bg)}
+.z-flip.open small{color:var(--bg);opacity:.8}
+.z-gauges{display:grid;gap:10px}
+.z-gauge{background:var(--card);border-radius:18px;padding:12px 14px;display:grid;gap:8px}
+.z-gauge .z-gline b{font:800 20px var(--d)}
+.z-yes{background:var(--card);border-radius:22px;padding:16px;display:grid;gap:12px}
+.z-yes label{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.4;cursor:pointer}
+.z-yes input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--hot);margin-top:1px}
+.z-verdict{border-radius:16px;padding:14px;font:800 22px/1.15 var(--d);text-align:center}
+.z-verdict.y{background:var(--ok);color:#fff}.z-verdict.n{background:var(--hot);color:var(--hotink)}.z-verdict.w{background:var(--card2);color:var(--mut);font:600 14.5px var(--b)}
+.z-anti{display:grid;gap:8px}
+.z-anti div{border:2px solid var(--ink);border-radius:16px;padding:12px 14px;font-weight:600;font-size:15px}
+/* bucket */
+.z-bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.z-bc{border:0;text-align:left;border-radius:22px;padding:16px;background:var(--card);display:grid;gap:10px;align-content:space-between;min-height:132px;position:relative;overflow:hidden}
+.z-bc b{font:800 21px/1.12 var(--d)}
+.z-bc small{font-size:12.5px;color:var(--mut)}
+.z-bc .z-lv{justify-self:start;border:0;border-radius:99px;padding:7px 14px;font-weight:700;font-size:13px;background:var(--ink);color:var(--bg);min-height:36px}
+.z-bc.done{background:var(--ok);color:#fff}
+.z-bc.done small{color:#fff;opacity:.85}
+.z-bc.done .z-lv{background:#fff;color:var(--ok)}
+.z-hz{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+/* journal */
+.z-jadd{background:var(--card);border-radius:22px;padding:14px;display:grid;gap:10px}
+.z-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.z-seg button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:9px;font-weight:600;font-size:14px;min-height:42px}
+.z-seg button.on{color:#fff;border-color:transparent}
+.z-feed{display:grid;gap:8px}
+.z-je{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:16px;padding:12px 14px}
+.z-je i{font-style:normal;font-size:11.5px;font-weight:700;color:#fff;border-radius:99px;padding:3px 8px;flex:none;margin-top:2px}
+.z-je p{font-size:15px;line-height:1.4}
+.z-je small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+/* nav */
+/* sheet */
+
+/* ── 2027 screens ── */
+.z-top3{flex:0 0 min(86%,420px);scroll-snap-align:start;border-radius:24px;padding:18px;color:#fff;background:var(--c);display:grid;gap:10px;position:relative;overflow:hidden;border:0;text-align:left}
+.z-top3::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+.z-top3 .z-k{font-size:12.5px;opacity:.85;font-weight:600}
+.z-top3 h3{font:800 25px/1.05 var(--d)}
+.z-top3 .z-num{font:800 40px/1 var(--d)}
+.z-top3 .z-num small{font:600 14px var(--b);opacity:.85;margin-left:4px}
+.z-top3 .z-why{font-size:14px;line-height:1.4;opacity:.95}
+.z-top3 .z-role{display:inline-block;font-size:12.5px;font-weight:600;background:rgba(0,0,0,.18);border-radius:99px;padding:3px 10px;justify-self:start}
+.z .z-upd .btn{width:auto;flex:none;padding-left:18px;padding-right:18px}
+.z .z-upd input:not([type]){flex:1;width:auto;min-width:0}
+.z .z-scr input:not([type]){width:96px;text-align:right;padding:9px 10px;font-weight:600}
+.z input:not([type]),.z textarea{font:16px var(--b);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.z input:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.z button{font-family:inherit}
+.z .btn{min-height:44px}
+.z-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+.z-lvl{display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border-radius:99px;padding:6px 12px 6px 6px;border:0;flex:none}
+.z-lvl i{font-style:normal;background:var(--hot);color:var(--hotink);border-radius:99px;width:28px;height:28px;display:grid;place-items:center;font:800 15px var(--d)}
+.z-lvl span{font-size:13px;font-weight:600;white-space:nowrap}
+.z-theme small{font-size:12.5px;font-weight:700;opacity:.9}
+.z-theme .z-bar{margin-top:4px}
+.z .review-banner,.z .upd-banner{margin-bottom:12px}
+.z-sec .z-goalc + .z-goalc{margin-top:0}
+.z-yes input[type=checkbox]{width:22px;height:22px}
+.life-compass{display:grid;gap:6px;width:100%;border:0;text-align:left;background:var(--hot);color:var(--hotink);border-radius:24px;padding:18px 18px;margin-bottom:14px}
+.life-compass small{font-size:12.5px;font-weight:700;opacity:.9}
+.life-compass b{font:800 34px/1 var(--d)}
+.life-compass span{font-size:14px;opacity:.95}
+.life-links{display:flex;gap:8px;margin:-4px 0 14px}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(78px + env(safe-area-inset-bottom));z-index:99;border:0;border-radius:99px;background:var(--hot);color:var(--hotink);font-weight:700;font-size:15px;padding:13px 18px;box-shadow:0 8px 24px rgba(255,74,28,.35);display:none;align-items:center;gap:8px}
+.fab.on{display:flex}
+.fab .fdot{width:8px;height:8px;border-radius:50%;background:#fff;display:none}
+.fab .fdot.on{display:block}
+@media(min-width:900px){.fab{right:calc(50% - 340px)}}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:300;width:100%;height:100%}
 </style>
 </head>
 <body>
@@ -336,10 +526,15 @@ div.gtext{cursor:default}
   </div>
 </div></div>
 
-<div class="page on" id="page-home"><div id="home-view"></div></div>
+<div class="page on" id="page-today"><div id="today-view"></div></div>
+<div class="page" id="page-sprint"><div id="sprint-view"></div></div>
+<div class="page" id="page-home"><div id="home-view"></div></div>
+<div class="page" id="page-compass"><div id="compass-view"></div></div>
+<div class="page" id="page-dreams"><div id="dreams-view"></div></div>
 
 <div class="page" id="page-weekly">
-  <div class="page-title">Weekly check-in</div>
+  <button class="back-btn" onclick="showPage('today')">&lsaquo; Today</button>
+  <div class="page-title">Sunday check-in</div>
   <div class="page-sub" id="weekly-sub"></div>
   <div id="weekly-view"></div>
 </div>
@@ -351,29 +546,36 @@ div.gtext{cursor:default}
 </div>
 
 <div class="page" id="page-report">
+  <button class="back-btn" onclick="showPage('home')">&lsaquo; Life</button>
   <div class="page-title">Report</div>
   <div class="page-sub" id="report-sub"></div>
   <div id="report-view"></div>
 </div>
 
 <nav class="bottom-nav"><div class="bottom-nav-in">
-  <button class="nav-item on" id="nav-home" onclick="showPage('home')">
-    <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-dot" id="dot-home"></span></div>
-    <span class="nav-label">Life Plan</span>
+  <button class="nav-item on" id="nav-today" onclick="showPage('today')">
+    <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+    <span class="nav-label">Today</span>
   </button>
-  <button class="nav-item" id="nav-weekly" onclick="showPage('weekly')">
-    <div class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="nav-dot" id="dot-weekly"></span></div>
-    <span class="nav-label">Check-in</span>
+  <button class="nav-item" id="nav-sprint" onclick="showPage('sprint')">
+    <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+    <span class="nav-label">Sprint</span>
+  </button>
+  <button class="nav-item" id="nav-home" onclick="showPage('home')">
+    <div class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span class="nav-dot" id="dot-home"></span></div>
+    <span class="nav-label">Life</span>
+  </button>
+  <button class="nav-item" id="nav-dreams" onclick="showPage('dreams')">
+    <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></div>
+    <span class="nav-label">Dreams</span>
   </button>
   <button class="nav-item" id="nav-journal" onclick="showPage('journal')">
     <div class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
     <span class="nav-label">Journal</span>
   </button>
-  <button class="nav-item" id="nav-report" onclick="showPage('report')">
-    <div class="nav-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
-    <span class="nav-label">Report</span>
-  </button>
 </div></nav>
+<button class="fab on" id="fab" onclick="showPage('weekly')">Sunday check-in<span class="fdot" id="dot-weekly"></span></button>
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <div class="review-overlay" id="review-overlay"></div>
 
@@ -830,7 +1032,10 @@ function freshState(){
     jr:{},          // '<period key>' -> {mem:[],mov:[],mag:[]}
     seedDone:{},    // built-in journal entries already placed (so deleting one sticks)
     weeks:{},       // '<monday>' -> {scores,notes,sc,done,savedAt}
-    plan:{},        // from the Sabbatical Summit: v (visions), bucket, sc (weekly scorecard), at
+    plan:{},        // from the Sabbatical Summit: v (visions), bucket, sc (weekly scorecard), c (compass), at
+    daily:{},       // '<yyyy-mm-dd>' -> {ring index: true}, the daily musts
+    lim:{},         // '<year>' -> {nights, off, peer, mtg}: limits used
+    lvl:{},         // goal label -> {s: first reading, v: latest}, for level goals such as body fat
     lastBackupAt:null, upgradedAt:null };
 }
 
@@ -989,7 +1194,7 @@ function loadState(){
     try{ if(raw && !localStorage.getItem(BACKUP_KEY)) localStorage.setItem(BACKUP_KEY, raw); }catch(e2){}
     S = freshState();
   }
-  ['activePeriod','activeMMMType','userGoals','tpl','mv','mvSrc','updSeen','reviews','jr','seedDone','weeks','plan'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; });
+  ['activePeriod','activeMMMType','userGoals','tpl','mv','mvSrc','updSeen','reviews','jr','seedDone','weeks','plan','daily','lim','lvl'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; });
   applyTemplates();
   applySeeds();
 }
@@ -1101,9 +1306,12 @@ function overviewHtml(){
       line('M',m)+line('Q',q)+'</button>';
   }).join('');
 
-  return '<div class="page-title">Life Plan</div>'+
-    '<div class="page-sub">'+now.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+'</div>'+
+  const c = zC();
+  return '<div class="page-title">Life</div>'+
+    '<div class="page-sub">Seven areas, your compass and your record</div>'+
     updBannerHtml()+reviewBannerHtml()+
+    (c.theme ? '<button class="life-compass" onclick="showPage(\'compass\')"><small>Your '+esc(zPY())+' compass</small><b>'+esc(c.theme)+'</b><span>Theme, who you are becoming, your limits and your yes-rule</span></button>' : '')+
+    '<div class="life-links"><button class="btn btn-ghost btn-sm" onclick="showPage(\'report\')">Report</button><button class="btn btn-ghost btn-sm" onclick="showPage(\'weekly\')">Sunday check-in</button></div>'+
     '<div class="card"><div class="card-body" style="padding-top:8px">'+rows+'<div class="pulse-foot">'+foot+'</div></div></div>'+
     '<div class="sl">Your seven areas</div><div class="cat-grid">'+cards+'</div>'+
     '<div class="ghint" style="margin-top:12px">M = this month’s goals &middot; Q = this quarter’s</div>';
@@ -1162,7 +1370,7 @@ function bucketHtml(){
 }
 function toggleBucket(i){
   const b = (S.plan.bucket||[])[i]; if(!b) return;
-  b.done = !b.done; save(); renderHome();
+  b.done = !b.done; save(); refresh();
   if(b.done) askLog('Bucket List: '+b.t, pkNow('quarterly'), 'Lived it. Log it?', 'Add “'+b.t+'” to your journal as Magic?');
 }
 // Business goals planned at the Summit start with their company's name; show it as a tag.
@@ -1228,7 +1436,7 @@ function toggleGoal(catId, period, pk, idx){
   const g = goalsOf(catId, period, pk)[idx];
   if(!g || g.type==='metric') return;
   g.done = !g.done;
-  save(); renderHome();
+  save(); refresh();
   if(g.done) askLog(g.label, jrPeriodFor(period,pk), 'Nice. Log it?', 'Add “'+g.label+'” to your journal as a win?');
 }
 
@@ -1238,9 +1446,9 @@ function setMetric(catId, period, pk, idx, raw){
   const was = isDone(g,pk), v = parseMoney(raw);
   delete S.mvSrc[mKey(g,pk)];
   if(String(raw).trim()==='') delete S.mv[mKey(g,pk)];
-  else if(isNaN(v)){ toast('That doesn’t look like a number'); renderHome(); return; }
+  else if(isNaN(v)){ toast('That doesn’t look like a number'); refresh(); return; }
   else S.mv[mKey(g,pk)] = v;
-  save(); renderHome();
+  save(); refresh();
   if(!was && isDone(g,pk)) askLog(g.label+' — target hit ('+fmtVal(v,g.unit)+')', jrPeriodFor(period,pk), 'Target hit', '“'+g.label+'” reached '+fmtVal(v,g.unit)+'. Add it to your journal?');
 }
 
@@ -1831,7 +2039,7 @@ function confirmImport(){
   if(!pendingImport) return closeSheet();
   try{
     S = pendingImport.schema===SCHEMA ? Object.assign(freshState(), pendingImport) : upgradeFromV1(pendingImport);
-    ['activePeriod','activeMMMType','userGoals','tpl','mv','mvSrc','updSeen','reviews','jr','seedDone','weeks','plan'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; });
+    ['activePeriod','activeMMMType','userGoals','tpl','mv','mvSrc','updSeen','reviews','jr','seedDone','weeks','plan','daily','lim','lvl'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; });
     applyTemplates(); applySeeds(); save();
   }catch(e){ closeSheet(); toast('Couldn’t read that backup'); return; }
   pendingImport = null; activeCat = null; closeSheet(); refresh();
@@ -1963,12 +2171,33 @@ function readUpdateData(data){
     const same = JSON.stringify(w.map(x=>[x.t,x.target,x.goal]))===JSON.stringify((S.plan.sc||[]).map(x=>[x.t,x.target,x.goal]));
     if(w.length && !same) score = w;
   }
+  // c: the compass for the plan year (theme, daily musts, identity, limits, dates, Top 3 and the why of each goal).
+  let compass = null;
+  if(data.c && typeof data.c==='object') compass = readCompass(data.c);
+  if(compass && JSON.stringify(compass)===JSON.stringify(S.plan.c||{})) compass = null;
   // When the plan creates a month that does not exist yet, ask which monthly goals keep repeating.
   const repeats = [];
   // (or a coming month whose list was made by an earlier code)
   if(plans.some(x=>x.period==='monthly' && (!S.userGoals[gKey(x.cat.id,'monthly',x.pk)] || x.pk>pkNow('monthly'))) || (data.p||[]).some(e=>Array.isArray(e) && e[1]==='monthly' && String(e[2])>pkNow('monthly')))
     CATS.forEach(c=>(S.tpl[c.id+'_monthly']||[]).forEach(t=>repeats.push({cat:c, tid:t.tid, label:t.label})));
-  return (items.length || mems.length || ticks.length || plans.length || vision || bucket || score) ? {items, mems, ticks, plans, vision, bucket, score, repeats, at:typeof data.at==='string'?data.at:''} : null;
+  return (items.length || mems.length || ticks.length || plans.length || vision || bucket || score || compass) ? {items, mems, ticks, plans, vision, bucket, score, compass, repeats, at:typeof data.at==='string'?data.at:''} : null;
+}
+function readCompass(c){
+  const t = (x,n) => typeof x==='string' ? x.replace(/\s+$/,'').slice(0,n) : '';
+  const L = (x,n,m) => Array.isArray(x) ? x.filter(v=>typeof v==='string' && v.trim()).slice(0,n).map(v=>t(v.trim(),m)) : [];
+  const out = { y:/^\d{4}$/.test(String(c.y)) ? String(c.y) : '', theme:t(c.theme,120), why:t(c.why,1500), dec:t(c.dec,1500), won:t(c.won,1500),
+    bb:t(c.bb,80), nt:t(c.nt,80), rule:t(c.rule,1500), risk:t(c.risk,1000), day:t(c.day,3000),
+    daily:L(c.daily,4,80), week:L(c.week,8,120), stop:L(c.stop,12,160), protect:L(c.protect,12,80),
+    bets:L(c.bets,8,240), anti:L(c.anti,12,240), be:L(c.be,16,300), no:L(c.no,12,300) };
+  out.lim = {}; ['nights','off','peer','mtg','spend'].forEach(k=>{ const v=Number(c.lim&&c.lim[k]); if(isFinite(v) && v>0) out.lim[k]=v; });
+  out.dates = (Array.isArray(c.dates)?c.dates:[]).filter(d=>Array.isArray(d) && /^\d{4}-\d{2}-\d{2}$/.test(String(d[0])) && typeof d[1]==='string').slice(0,20).map(d=>[String(d[0]), t(d[1],80)]);
+  out.wheel = {}; out.st = {};
+  CATS.forEach(cat=>{ const w=Number(c.wheel&&c.wheel[cat.id]); if(w>=1 && w<=10) out.wheel[cat.id]=w; const st=c.st&&c.st[cat.id]; if(['push','hold','protect'].includes(st)) out.st[cat.id]=st; });
+  out.g = (Array.isArray(c.g)?c.g:[]).filter(g=>g && typeof g==='object' && typeof g.l==='string' && g.l.trim() && CATS.some(x=>x.id===Number(g.a))).slice(0,60).map(g=>({
+    l:t(g.l.trim(),200), a:Number(g.a), top:!!g.top, sp:!!g.sp, type:['count','level','yn'].includes(g.type)?g.type:'yn',
+    target:t(String(g.target==null?'':g.target),40), q1:t(String(g.q1==null?'':g.q1),40), unit:t(g.unit||'',12),
+    role:t(g.role,80), why:t(g.why,600), pain:t(g.pain,600), pull:t(g.pull,600) }));
+  return (out.theme || out.g.length || out.daily.length) ? out : null;
 }
 let pendingNumbers = null;
 function offerNumbers(text){
@@ -1989,7 +2218,8 @@ function showUpdate(got){
   const planRows = (got.plans||[]).map((x,i)=>pick('ip-'+i, x.label, x.cat.name+' · '+pkLabel(x.period,x.pk)+(x.metric?' · target '+fmtVal(x.target,x.unit):''))).join('');
   const extraRows = (got.vision ? pick('iv', 'Your visions for 2036 and 2029', Object.keys(got.vision).length+' areas · shown at the top of each area and under Vision') : '')+
     (got.bucket ? pick('ib', 'Your Bucket List', plural(got.bucket.length,'item')+' · '+got.bucket.filter(b=>b.h==='2027').length+' for 2027 · shown in Alive') : '')+
-    (got.score ? pick('iw', 'Your weekly scorecard', plural(got.score.length,'measure')+' · filled in each week with your check-in') : '');
+    (got.score ? pick('iw', 'Your weekly scorecard', plural(got.score.length,'measure')+' · filled in each week with your check-in') : '')+
+    (got.compass ? pick('ic', 'Your '+(got.compass.y||'year')+' compass', (got.compass.g.filter(g=>g.top).length ? 'Your Top 3, ' : '')+'daily musts, who you are becoming, limits, key dates · shown on Today, Sprint and Compass') : '');
   const repRows = (got.repeats||[]).map((x,i)=>'<label class="pick-row"><input type="checkbox" id="ir-'+i+'"><span>'+esc(x.label)+'<small>'+esc(x.cat.name)+' · repeats every month</small></span></label>').join('');
   openSheet('<div class="sheet-title">Add this update?</div>'+
     '<div class="sheet-body">Pulled together by Claude'+(got.at?' on '+esc(got.at):'')+'. Untick anything that isn’t right.</div>'+
@@ -2037,6 +2267,7 @@ function applyNumbers(){
     S.plan.sc = got.score.map(m=>{ const o=old.find(x=>normLabel(x.t)===normLabel(m.t)); return Object.assign({id:o?o.id:newId('m')}, m); });
     more.push('your weekly scorecard');
   }
+  if(got.compass && on('ic')){ S.plan.c = got.compass; more.push('your compass'); }
   if(more.length) S.plan.at = got.at||'';
   if(nr) more.push(plural(nr,'monthly repeat')+' retired');
   if(got.updId){ S.updSeen[got.updId] = 1; updQueue = updQueue.filter(x=>x.id!==got.updId); }
@@ -2101,7 +2332,7 @@ async function checkUpdates(){
   updAvail = (file && Array.isArray(file.updates) ? file.updates : []).filter(u=>
     u && typeof u.id==='string' && u.salt && u.iv && u.data && !S.updSeen[u.id] && !updQueue.some(q=>q.id===u.id));
   if(updAvail.length && getPass()) await processUpdates(getPass());
-  else if(currentPage==='home' && !$('sheet').classList.contains('on')) renderHome();
+  else if((currentPage==='home'||currentPage==='today') && !$('sheet').classList.contains('on')) refresh();
 }
 // Opens every waiting update the passphrase fits. False means it fitted none.
 async function processUpdates(pass){
@@ -2203,6 +2434,298 @@ function forgetPass(){
 }
 
 // ============================================================
+// LIFE OS 2027 — Today, Sprint, Compass and Dreams
+// Built on the same saved data as everything else: goals from userGoals,
+// numbers from mv, the scorecard and check-in from weeks, and the plan the
+// Sabbatical Summit sends (S.plan: visions, Bucket List, scorecard, compass).
+// New here: S.daily (the four daily rings) and S.lim (limits used per year).
+// ============================================================
+const ZDEF_MUSTS = ['Gratitude','Reading / Learning','Workout','Contribute'];
+const ZMC = ['var(--hot)','#1D9E75','#378ADD','#7F77DD'];
+const ZLV = [0,150,400,800,1300,2000,2900,4000,5400,7200], ZLN = ['Spark','Ignition','Momentum','Builder','Owner','Unhurried','Present','Strong','Free','Him'];
+let zMonth = null, zHz = null, zYes = {}, zFlip = {}, zNt = 'mag';
+
+function zEnsure(){ ['daily','lim','lvl'].forEach(k=>{ if(!S[k] || typeof S[k]!=='object') S[k]={}; }); }
+function zC(){ return (S.plan && S.plan.c) || {}; }
+function zDay(d){ d=d||new Date(); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+function zDate(s){ const [y,m,d]=String(s).split('-').map(Number); return new Date(y,m-1,d||1); }
+function zDays(a,b){ const t=x=>zDate(typeof x==='string'?x:zDay(x)); return Math.round((t(b)-t(a))/86400000); }
+function zPY(){ const y=zC().y; return /^\d{4}$/.test(String(y)) ? String(y) : String(new Date().getFullYear()); }
+function zBefore(){ return zDay() < zPY()+'-01-01'; }
+function zQuarter(){ return zBefore() ? zPY()+'-Q1' : pkNow('quarterly'); }
+function zMusts(){ const m=zC().daily; return (Array.isArray(m)&&m.length ? m : ZDEF_MUSTS).slice(0,4); }
+function zCatColor(id){ const c=CATS.find(x=>x.id===Number(id)); return c ? c.color : 'var(--ink)'; }
+function zCatName(id){ const c=CATS.find(x=>x.id===Number(id)); return c ? c.name : ''; }
+function zNum(v){ if(v==null || String(v).trim()==='') return null; const n=parseMoney(String(v)); return isNaN(n)?null:n; }
+function zLong(s){ return zDate(s).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}); }
+function zShort(s){ return zDate(s).toLocaleDateString('en-US',{month:'short',day:'numeric'}); }
+
+// ── points and levels ──
+function zFull(day){ const x=S.daily[day]||{}; return zMusts().every((_,i)=>x[i]); }
+function zStreak(){ let n=0, d=new Date(); if(!zFull(zDay(d))) d.setDate(d.getDate()-1); while(zFull(zDay(d))){ n++; d.setDate(d.getDate()-1); } return n; }
+// Points count for the plan year, starting with the December before it
+function zXP(){
+  zEnsure(); let x=0; const py=zPY(), from=(Number(py)-1)+'-12';
+  Object.entries(S.daily).forEach(([k,d])=>{ if(k<from) return; const n=Object.values(d).filter(Boolean).length; x+=n*10+(n>=4?20:0); });
+  Object.entries(S.weeks).forEach(([k,W])=>{ if(k<from) return; if(W.done) x+=60; x+=Object.keys(W.sc||{}).length*5; });
+  const per={monthly:25, quarterly:50, yearly:100};
+  Object.entries(S.userGoals).forEach(([k,list])=>{ const m=k.match(/^goals_\d+_(monthly|quarterly|yearly)_(\d{4}[^_]*)$/); if(!m || !Array.isArray(list) || !(m[2].slice(0,4)===py || m[2]===from)) return;
+    list.forEach(g=>{ if(isDone(g,m[2])) x+=per[m[1]]; }); });
+  x += (S.plan.bucket||[]).filter(b=>b.done).length*100;
+  return x;
+}
+function zLevel(){ const x=zXP(); let i=0; while(i<ZLV.length-1 && x>=ZLV[i+1]) i++; const next=ZLV[i+1]||ZLV[i]+2000; return {i, x, name:ZLN[i], next, pct:Math.min(100,Math.round((x-ZLV[i])/(next-ZLV[i])*100))}; }
+function zLevelBadge(){ const L=zLevel(); return '<button class="z-lvl" onclick="zLevelsSheet()" aria-label="Level '+(L.i+1)+', '+esc(L.name)+'. Points and badges"><i>'+(L.i+1)+'</i><span>'+esc(L.name)+'</span></button>'; }
+let zLastLevel = null;
+function zAfter(msg, big){
+  const L=zLevel();
+  if(zLastLevel!=null && L.i>zLastLevel){ zBoom(); toast('Level '+(L.i+1)+': '+L.name); }
+  else { if(big) zBoom(); if(msg) toast(msg); }
+  zLastLevel = L.i;
+  const b=$('z-lvl-slot'); if(b) b.innerHTML = zLevelBadge();
+}
+function zBoom(){
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c=$('fx'); if(!c || !c.getContext) return; const x=c.getContext('2d'), r=window.devicePixelRatio||1, W=c.width=innerWidth*r, H=c.height=innerHeight*r;
+  const col=['#ff4a1c','#1D9E75','#378ADD','#D4537E','#7F77DD','#BA7517','#111111'];
+  const ps=Array.from({length:120},()=>({x:W/2,y:H*.55,vx:(Math.random()-.5)*26*r,vy:(-Math.random()*24-8)*r,s:(3+Math.random()*5)*r,c:col[Math.random()*col.length|0],a:Math.random()*6}));
+  let f=0; (function tick(){ x.clearRect(0,0,W,H); ps.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=.9*r; p.vx*=.985; p.a+=.2; x.fillStyle=p.c; x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillRect(-p.s,-p.s/2,p.s*2,p.s); x.restore(); }); if(++f<90) requestAnimationFrame(tick); else x.clearRect(0,0,W,H); })();
+}
+function zLevelsSheet(){
+  const L=zLevel(), st=zStreak();
+  const B=[['First ring closed',Object.values(S.daily).some(d=>Object.values(d).some(Boolean))],['A perfect day: all four rings',Object.keys(S.daily).some(zFull)],
+    ['3-day streak',st>=3],['7-day streak',st>=7],['30-day streak',st>=30],['A Sunday check-in',Object.values(S.weeks).some(W=>W.done)],
+    ['A full scorecard week',(S.plan.sc||[]).length>0 && Object.values(S.weeks).some(W=>(S.plan.sc||[]).every(m=>W.sc && W.sc[m.id]!=null))],
+    ['Lived a dream',(S.plan.bucket||[]).some(b=>b.done)],['Five dreams lived',(S.plan.bucket||[]).filter(b=>b.done).length>=5]];
+  openSheet('<div class="sheet-title">Level '+(L.i+1)+': '+esc(L.name)+'</div><div class="z"><div class="z-gbar" style="--c:var(--hot)"><i style="width:'+L.pct+'%"></i></div>'+
+    '<p class="z-note" style="margin:8px 0 14px">'+L.x.toLocaleString()+' points · '+(L.next-L.x).toLocaleString()+' to '+esc(ZLN[L.i+1]||'beyond')+'. Each ring 10, a perfect day +20, a scorecard number 5, a check-in 60, a monthly goal 25, a quarterly goal 50, a yearly goal 100, a dream lived 100.</p>'+
+    '<div class="z-flips">'+B.map(b=>'<div class="z-flip'+(b[1]?' open':'')+'"><b>'+(b[1]?'★ ':'☆ ')+esc(b[0])+'</b><small>'+(b[1]?'Earned':'Not yet')+'</small></div>').join('')+'</div></div>'+
+    '<div class="sheet-actions"><button class="btn btn-ghost" onclick="closeSheet()">Close</button></div>');
+}
+
+// ── shared pieces ──
+function zSprintStrip(){
+  const q=zQuarter(), s=pkStart('quarterly',q), before=zBefore();
+  const w = before ? 0 : Math.min(13, Math.floor(zDays(s,new Date())/7)+1), left = Math.max(0, zDays(new Date(), new Date(pkEnd('quarterly',q)-1)));
+  return '<div class="z-sprint"><div class="z-row"><span><b>'+esc(pkLabel('quarterly',q))+' sprint</b> · '+(before?'starts '+zShort(zDay(s)):'week '+w+' of 13')+'</span><span>'+(before?zDays(new Date(),s)+' days to go':left+' days left')+'</span></div>'+
+    '<div class="z-weeks">'+Array.from({length:13},(_,i)=>'<i class="'+(i+1<w?'past':i+1===w?'now':'')+'"></i>').join('')+'</div></div>';
+}
+// A goal from the Summit plan, matched to its Life OS goal by the start of its label
+function zFind(gd, period, pk){
+  const list = S.userGoals[gKey(gd.a, period, pk)] || [], k = normLabel(gd.l);
+  const idx = list.findIndex(g=>normLabel(g.label).indexOf(k)===0);
+  return idx>=0 ? {g:list[idx], idx, period, pk} : null;
+}
+function zPlanFor(label){ const L=normLabel(label); return (zC().g||[]).find(d=>L.indexOf(normLabel(d.l))===0) || null; }
+function zIsDown(d){ const s=zNum(d.q1), t=zNum(d.target); return d.type==='level' && s!=null && t!=null && s>t; }
+// Progress of a Top 3 goal: a number goal reads its Life OS number; a level goal its last reading; any other goal is done or not
+function zTopState(d){
+  const py=zPY(), m=zFind(d,'yearly',py), t=zNum(d.target);
+  if(m && m.g.type==='metric'){ const v=mVal(m.g,py); return {m, v, p: m.g.target ? Math.max(0,Math.min(100,pct(v||0,m.g.target))) : 0, kind:'metric', unit:m.g.unit}; }
+  if(d.type==='level' && t!=null){
+    const r=S.lvl[d.l]; const v=r?r.v:null; let p=0;
+    if(v!=null){ if(zIsDown(d)){ const s=r.s; p = v<=t ? 100 : s>t ? Math.max(0,Math.min(100,Math.round((s-v)/(s-t)*100))) : 0; } else p=Math.max(0,Math.min(100,pct(v,t))); }
+    return {m, v, p, kind:'level', unit:d.unit};
+  }
+  const done = m ? isDone(m.g,py) : false;
+  return {m, v:null, p:done?100:0, kind:'yn', done};
+}
+function zFmt(v,u){ if(v==null) return '—'; if(u==='$') return fmtVal(v,'$'); return (Math.round(v*10)/10).toLocaleString()+(u==='%'?'%':u&&u!=='#'&&u!=='number'?' '+u:''); }
+
+// ── TODAY ──
+function renderToday(){
+  zEnsure(); if(zLastLevel==null) zLastLevel=zLevel().i;
+  const c=zC(), today=zDay(), d=S.daily[today]||{}, M=zMusts(), n=M.filter((_,i)=>d[i]).length, st=zStreak();
+  const R=[46,38,30,22], C=R.map(r=>2*Math.PI*r);
+  const rings='<svg viewBox="0 0 100 100" aria-hidden="true">'+R.map((r,i)=>i<M.length?'<circle cx="50" cy="50" r="'+r+'" stroke="var(--card2)" stroke-width="6.5"/><circle cx="50" cy="50" r="'+r+'" stroke="'+ZMC[i]+'" stroke-width="6.5" stroke-dasharray="'+C[i].toFixed(1)+'" stroke-dashoffset="'+(d[i]?0:C[i]).toFixed(1)+'"/>':'').join('')+'</svg>';
+  const py=zPY(), before=zBefore(), tops=(c.g||[]).filter(x=>x.top);
+  const be=(c.be||[]).map(x=>String(x).split(' — ')), beT=be.length ? be[Math.abs(zDays(py+'-01-01',new Date()))%be.length] : null;
+  const wk=weekKeyOf(new Date()), W=thisWeek(false), SC=S.plan.sc||[], logged=SC.filter(m=>W.sc && W.sc[m.id]!=null).length;
+  const cd = before && c.theme ? '<div class="z-theme"><small>'+esc(py)+' starts in '+plural(zDays(new Date(),zDate(py+'-01-01')),'day')+'</small><h1>'+esc(c.theme)+'</h1>'+(c.dec?'<p>'+esc(c.dec)+'</p>':'')+'</div>' : '';
+  $('today-view').innerHTML = '<div class="z">'+
+    '<div class="z-head"><div><div class="page-title">'+esc(new Date().toLocaleDateString('en-US',{weekday:'long'}))+'</div><div class="page-sub">'+esc(new Date().toLocaleDateString('en-US',{month:'long',day:'numeric'}))+(c.theme && !before?' · '+esc(c.theme):'')+'</div></div><span id="z-lvl-slot">'+zLevelBadge()+'</span></div>'+
+    updBannerHtml()+reviewBannerHtml()+cd+zSprintStrip()+
+    '<div class="z-hero"><div class="z-rings">'+rings+'<div class="z-mid"><div><b>'+n+'/'+M.length+'</b><span>daily musts</span></div></div></div>'+
+      '<div class="z-musts">'+M.map((m,i)=>'<button class="z-must'+(d[i]?' on':'')+'" style="--c:'+ZMC[i]+'" onclick="zMust('+i+')" aria-pressed="'+(!!d[i])+'"><span class="z-dot">'+(d[i]?'&#10003;':'')+'</span><span><b>'+esc(m)+'</b><small>'+(d[i]?'Closed':'Tap when done')+'</small></span></button>').join('')+
+      '<div class="z-streak"><b>'+st+'</b>day streak'+(st?'':' · close all four to start one')+'</div></div></div>'+
+    (tops.length ? '<div class="z-sec"><div class="z-sh"><h2>Your Top 3</h2><button class="z-lnk" onclick="showPage(\'sprint\')">Sprint board</button></div><div class="z-car">'+tops.map(zTopCard).join('')+'</div>'+(before?'<p class="z-note">Your '+esc(py)+' goals open on January 1. Numbers you enter here before then count toward '+esc(py)+'.</p>':'')+'</div>' : '')+
+    (beT ? '<div class="z-sec"><div class="z-be"><small>Today, be</small><b>'+esc(beT[0])+'</b>'+(beT[1]?'<p>'+esc(beT.slice(1).join(' — '))+'</p>':'')+'</div></div>' : '')+
+    (SC.length ? '<div class="z-sec"><div class="z-sh"><h2>This week’s scorecard</h2><span class="z-note">'+logged+' of '+SC.length+' logged</span></div>'+zScorecard()+'</div>' : '')+
+    '<div class="z-sec"><div class="z-sh"><h2>Life wheel</h2><button class="z-lnk" onclick="showPage(\'weekly\')">'+(W.done?'See this week':'Score this week')+'</button></div>'+zWheel()+'</div>'+
+    ((c.protect||[]).length||(c.week||[]).length ? '<div class="z-sec"><div class="z-sh"><h2>Protected</h2>'+(c.theme?'<button class="z-lnk" onclick="showPage(\'compass\')">Your compass</button>':'')+'</div><div class="z-chips">'+(c.protect||[]).map(x=>'<span class="z-chip dark">'+esc(x)+'</span>').join('')+(c.week||[]).map(x=>'<span class="z-chip">'+esc(x)+'</span>').join('')+'</div></div>' : '')+
+    zDreamSpot()+
+    (!c.theme ? '<div class="z-sec"><div class="z-be"><small>One more step</small><b>Bring in your 2027 compass</b><p>Open the Sabbatical Summit, copy the sync code at Lock it in, then paste it here under Settings, Paste an update code. Your Top 3, daily musts, identity, limits and key dates appear here.</p></div></div>' : '')+
+  '</div>';
+}
+function zTopCard(d){
+  const s=zTopState(d), col=zCatColor(d.a), co=coSplit(d.l);
+  const big = s.kind==='yn' ? (s.done?'Done':'Open') : zFmt(s.v, s.unit);
+  return '<button class="z-top3" style="--c:'+col+'" onclick="zGoalSheet('+(zC().g||[]).indexOf(d)+')"><span class="z-k">'+esc(zCatName(d.a))+(co?' · '+esc(co.tag):'')+'</span><h3>'+esc(co?co.text:d.l)+'</h3>'+
+    '<div class="z-num">'+esc(big)+'<small>target '+esc(d.target!==''&&d.target!=null?zFmt(zNum(d.target),d.unit):'done')+(d.q1?' · Q1 '+esc(zNum(d.q1)!=null?zFmt(zNum(d.q1),d.unit):d.q1):'')+'</small></div><div class="z-bar"><i style="width:'+s.p+'%"></i></div>'+
+    (d.role?'<span class="z-role">'+esc(d.role)+'</span>':'')+(d.pull?'<p class="z-why">'+esc(d.pull)+'</p>':'')+'</button>';
+}
+function zGoalSheet(i){
+  const d=(zC().g||[])[i]; if(!d) return; const s=zTopState(d), col=zCatColor(d.a);
+  let act='';
+  if(s.kind==='metric' || s.kind==='level') act='<div class="z-upd"><input id="z-gv" inputmode="decimal" placeholder="'+(zIsDown(d)?'Today’s reading':'Where it stands now')+'" aria-label="New number"><button class="btn btn-primary" onclick="zSetTop('+i+')">Update</button></div>';
+  else if(s.m) act='<button class="btn '+(s.done?'btn-ghost':'btn-primary')+'" onclick="zToggleTop('+i+')">'+(s.done?'Done. Tap to undo':'Mark done')+'</button>';
+  else act='<p class="z-note">This goal opens in your Life OS on January 1, once the Summit sync has added it.</p>';
+  openSheet('<div class="z"><div class="z-goalc" style="--c:'+col+'"><div class="z-gline"><span>'+esc(zCatName(d.a))+'</span>'+(d.role?'<span>'+esc(d.role)+'</span>':'')+'</div><h3>'+goalLabelHtml(d.l)+'</h3>'+
+    (s.kind!=='yn'?'<div class="z-gbar"><i style="width:'+s.p+'%"></i></div><div class="z-gline"><span>Now <b>'+esc(zFmt(s.v,s.unit))+'</b></span><span>Q1 <b>'+esc(d.q1||'—')+'</b> · '+esc(zPY())+' <b>'+esc(d.target!==''&&d.target!=null?zFmt(zNum(d.target),d.unit):'—')+'</b></span></div>':'')+act+'</div>'+
+    (d.why?'<div class="z-be" style="background:var(--card);color:var(--ink);margin-top:12px"><small>Why it matters</small><p style="opacity:1">'+esc(d.why)+'</p></div>':'')+
+    (d.pain?'<div class="z-be" style="margin-top:10px"><small>If I miss it</small><p style="opacity:1">'+esc(d.pain)+'</p></div>':'')+
+    (d.pull?'<div class="z-be" style="background:'+col+';margin-top:10px"><small>When I hit it</small><p style="opacity:1">'+esc(d.pull)+'</p></div>':'')+'</div>'+
+    '<div class="sheet-actions"><button class="btn btn-ghost" onclick="closeSheet()">Close</button></div>');
+}
+function zSetTop(i){
+  const d=(zC().g||[])[i], el=$('z-gv'); if(!d || !el) return; const v=zNum(el.value); if(v==null){ toast('Type a number'); return; }
+  const s=zTopState(d);
+  if(s.kind==='metric'){ const was=isDone(s.m.g,s.m.pk); S.mv[mKey(s.m.g,s.m.pk)]=v; delete S.mvSrc[mKey(s.m.g,s.m.pk)]; save(); closeSheet(); refresh(); zAfter(!was&&isDone(s.m.g,s.m.pk)?'Target hit!':'Updated', !was&&isDone(s.m.g,s.m.pk)); return; }
+  const r=S.lvl[d.l]||{s:zNum(d.q1)!=null&&zIsDown(d)?Math.max(v,zNum(d.q1)):v}; r.v=v; r.at=Date.now(); S.lvl[d.l]=r;
+  save(); closeSheet(); refresh(); const p=zTopState(d).p; zAfter(p>=100?'Target hit!':'Updated · '+p+'% of the way', p>=100);
+}
+function zToggleTop(i){ const d=(zC().g||[])[i], s=d&&zTopState(d); if(!s||!s.m) return; s.m.g.done=!s.m.g.done; save(); closeSheet(); refresh(); zAfter(s.m.g.done?'Goal done · +100':'', s.m.g.done); }
+function zMust(i){
+  zEnsure(); const k=zDay(), x=S.daily[k]=S.daily[k]||{}; x[i]=!x[i]; if(!Object.values(x).some(Boolean)) delete S.daily[k];
+  save(); renderToday();
+  if(x[i]) zAfter(zFull(k)?'All rings closed. '+plural(zStreak(),'day')+' in a row':zMusts()[i]+' · +10', zFull(k)); else zAfter('');
+}
+function zScorecard(){
+  const W=thisWeek(false);
+  return '<div class="z-sc">'+(S.plan.sc||[]).map(m=>{ const v=(W.sc||{})[m.id], t=zNum(m.target), hit=t!=null&&zNum(v)!=null&&zNum(v)>=t, pl=m.goal?zPlanFor(m.goal):null;
+    return '<div class="z-scr"><b>'+esc(m.t)+'</b><small>'+(m.goal?'<span class="z-cd" style="--c:'+(pl?zCatColor(pl.a):'var(--mut)')+'"></span>'+goalLabelHtml(m.goal):'')+'</small><div class="z-in">'+(hit?'<span class="z-hit">&#10003;</span>':'')+
+      '<input inputmode="decimal" value="'+esc(v??'')+'" placeholder="'+esc(m.target?'Target '+m.target:'This week')+'" aria-label="'+esc(m.t)+'" oninput="setSc(\''+m.id+'\',this.value)" onchange="zAfter(this.value.trim()?\'Logged · +5\':\'\')"></div></div>'; }).join('')+'</div>';
+}
+function zScores(){
+  const ks=scoredWeeks(), last=ks.length?S.weeks[ks[ks.length-1]].scores:null, base=zC().wheel||{};
+  return CATS.map(c=>({c, v: last && last[c.id] ? last[c.id] : (Number(base[c.id])||0)}));
+}
+function zWheel(){
+  const sc=zScores(), n=sc.length, cx=110, cy=110, R=86, st=zC().st||{};
+  const pt=(i,r)=>{ const an=-Math.PI/2+i*2*Math.PI/n; return [cx+r*Math.cos(an), cy+r*Math.sin(an)]; };
+  let g='';
+  [2,4,6,8,10].forEach(k=>{ g+='<polygon points="'+sc.map((_,i)=>pt(i,R*k/10).join(',')).join(' ')+'" fill="none" stroke="var(--line)" stroke-width="1"/>'; });
+  sc.forEach((_,i)=>{ const [x,y]=pt(i,R); g+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x+'" y2="'+y+'" stroke="var(--line)"/>'; });
+  if(sc.some(s=>s.v)){
+    g+='<polygon points="'+sc.map((s,i)=>pt(i,R*s.v/10).join(',')).join(' ')+'" fill="var(--hot)" fill-opacity=".18" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round"/>';
+    sc.forEach((s,i)=>{ const [x,y]=pt(i,R*s.v/10); g+='<circle cx="'+x+'" cy="'+y+'" r="5.5" fill="'+s.c.color+'" stroke="var(--bg)" stroke-width="2"/>'; });
+  }
+  const ks=scoredWeeks();
+  return '<div class="z-wheel"><svg viewBox="0 0 220 220" role="img" aria-label="Life wheel: seven areas scored out of ten">'+g+'</svg><div class="z-wl">'+sc.map(s=>'<button onclick="showPage(\'home\');openCat('+s.c.id+')"><span class="z-cd" style="--c:'+s.c.color+'"></span><span>'+esc(s.c.name)+'</span>'+(st[s.c.id]?'<span class="z-tag '+esc(st[s.c.id])+'">'+esc(st[s.c.id])+'</span>':'')+'<em>'+(s.v||'–')+'</em></button>').join('')+
+    '<p class="z-note">'+(ks.length?'From your check-in, '+esc(weekLabel(ks[ks.length-1]).toLowerCase()):zC().wheel?'Scores from your sabbatical':'Score each area in your Sunday check-in')+'</p></div></div>';
+}
+function zDreamSpot(){
+  const B=S.plan.bucket||[]; if(!B.length) return '';
+  const yr=zBefore()?zPY():String(new Date().getFullYear()), open=B.map((b,i)=>({b,i})).filter(x=>!x.b.done && x.b.h===yr);
+  if(!open.length) return '';
+  const x=open[Math.abs(zDays(yr+'-01-01',new Date()))%open.length];
+  return '<div class="z-sec"><div class="z-sh"><h2>A dream to move closer</h2><button class="z-lnk" onclick="showPage(\'dreams\')">All dreams</button></div><div class="z-bk">'+zDreamCard(x.b,x.i)+'</div></div>';
+}
+function zDreamCard(b,i){
+  return '<div class="z-bc'+(b.done?' done':'')+'"><div><small>'+esc(b.h==='someday'?'Someday':(Number(b.h)<=new Date().getFullYear()+1?b.h:'By '+b.h)+(b.q?' · Q'+b.q:''))+(b.who?' · with '+esc(b.who):'')+'</small><br><b>'+esc(b.t)+'</b></div>'+
+    '<button class="z-lv" onclick="zLived('+i+')">'+(b.done?'Lived &#10003;':'I lived it')+'</button></div>';
+}
+function zLived(i){
+  const b=(S.plan.bucket||[])[i]; if(!b) return; b.done=!b.done; save(); refresh();
+  zAfter(b.done?'Lived it · +100':'', b.done);
+  if(b.done) setTimeout(()=>askLog('Bucket List: '+b.t, pkNow('quarterly'), 'You lived it', 'Add “'+b.t+'” to your journal?'), 900);
+}
+
+// ── SPRINT ──
+function renderSprint(){
+  zEnsure(); const c=zC(), q=zQuarter(), s=pkStart('quarterly',q), py=zPY(), isQ1=q===py+'-Q1';
+  const months=[0,1,2].map(i=>monthKeyOf(new Date(s.getFullYear(), s.getMonth()+i, 1)));
+  if(!months.includes(zMonth)) zMonth = months.includes(pkNow('monthly')) ? pkNow('monthly') : months[0];
+  const qgoals=[]; CATS.forEach(cat=>(S.userGoals[gKey(cat.id,'quarterly',q)]||[]).forEach((g,idx)=>qgoals.push({cat,g,idx})));
+  const ms=[]; CATS.forEach(cat=>(S.userGoals[gKey(cat.id,'monthly',zMonth)]||[]).forEach((g,idx)=>{ if(g.type!=='metric') ms.push({cat,g,idx}); }));
+  const hit=qgoals.filter(x=>isDone(x.g,q)).length, msDone=ms.filter(x=>x.g.done).length;
+  const dates=(c.dates||[]).filter(x=>x[0]>=zDay()).slice().sort((a,b)=>a[0]<b[0]?-1:1);
+  $('sprint-view').innerHTML='<div class="z">'+
+    '<div class="z-head"><div><div class="page-title">'+esc(pkLabel('quarterly',q))+' sprint</div><div class="page-sub">'+esc(zShort(zDay(s)))+' to '+esc(zShort(zDay(new Date(pkEnd('quarterly',q)-1))))+'</div></div></div>'+
+    zSprintStrip()+
+    (isQ1 && c.won ? '<div class="z-theme" style="margin-top:6px"><small>Winning the quarter means</small><p style="font-size:17px">'+esc(c.won)+'</p></div>' : '')+
+    (isQ1 && (c.bb||c.nt) ? '<div class="z-sec"><div class="z-sh"><h2>Q1 business floor</h2></div><div class="z-flips">'+[['B&B Siding & Roofing',c.bb],['Nu-Tek Roof Systems',c.nt]].filter(x=>x[1]).map(x=>'<div class="z-flip"><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b><small>revenue, net</small></div>').join('')+'</div></div>' : '')+
+    '<div class="z-sec"><div class="z-sh"><h2>Sprint goals</h2><span class="z-note">'+hit+' of '+qgoals.length+' hit</span></div>'+
+      (qgoals.length ? qgoals.filter(x=>x.g.type==='metric').map(x=>zGoalCard(x,'quarterly',q)).join('')+zCheckList(qgoals.filter(x=>x.g.type!=='metric'),'quarterly',q) : '<p class="z-note">No goals for this quarter yet. Add them in Life, or sync your plan from the Summit.</p>')+'</div>'+
+    '<div class="z-sec"><div class="z-sh"><h2>Milestones</h2><span class="z-note">'+msDone+' of '+ms.length+'</span></div>'+
+      '<div class="z-mtabs">'+months.map(m=>'<button class="'+(m===zMonth?'on':'')+'" onclick="zMonth=\''+m+'\';renderSprint()">'+esc(zDate(m+'-01').toLocaleDateString('en-US',{month:'long'}))+'</button>').join('')+'</div>'+
+      (ms.length ? zCheckList(ms,'monthly',zMonth) : '<div class="z-list"><p class="z-note" style="padding:12px 0">Nothing planned for this month yet.</p></div>')+'</div>'+
+    (dates.length ? '<div class="z-sec"><div class="z-sh"><h2>Dates that matter</h2></div><div class="z-dates">'+dates.map(x=>'<div class="z-date"><b>'+zDate(x[0]).getDate()+'<small>'+esc(zDate(x[0]).toLocaleDateString('en-US',{month:'short'}))+'</small></b><div><strong>'+esc(x[1])+'</strong><div class="z-note">'+esc(zLong(x[0]))+' · in '+plural(Math.max(0,zDays(new Date(),zDate(x[0]))),'day')+'</div></div></div>').join('')+'</div></div>' : '')+
+  '</div>';
+}
+function zCheckList(rows, period, pk){
+  if(!rows.length) return '';
+  const closed=!!S.reviews[rKey(period,pk)];
+  return '<div class="z-list">'+rows.map(x=>{ const on=!!x.g.done, pl=zPlanFor(x.g.label);
+    return '<div class="z-li'+(on?' done':'')+'"><button class="z-chk'+(on?' on':'')+'" style="--c:'+x.cat.color+'" '+(closed?'disabled':'onclick="zTick('+x.cat.id+',\''+period+'\',\''+pk+'\','+x.idx+')"')+' aria-pressed="'+on+'" aria-label="'+esc(x.g.label)+'">'+(on?'&#10003;':'')+'</button><div class="z-t">'+goalLabelHtml(x.g.label)+'<small>'+esc(x.cat.name)+(pl&&pl.top?' · Top 3':'')+'</small></div></div>'; }).join('')+'</div>';
+}
+function zGoalCard(x, period, pk){
+  const g=x.g, col=x.cat.color, pl=zPlanFor(g.label), args=x.cat.id+',\''+period+'\',\''+pk+'\','+x.idx, closed=!!S.reviews[rKey(period,pk)];
+  let body;
+  if(g.type==='metric'){ const v=mVal(g,pk), p=g.target?Math.max(0,Math.min(100,pct(v||0,g.target))):0;
+    body='<div class="z-gbar"><i style="width:'+p+'%"></i></div><div class="z-gline"><span>Now <b>'+esc(v!=null?fmtVal(v,g.unit):'—')+'</b></span><span>Target <b>'+esc(fmtVal(g.target,g.unit))+'</b>'+(isDone(g,pk)?' &#10003;':'')+'</span></div>'+
+      (closed?'':'<div class="z-upd"><input id="zg-'+g.id+'" inputmode="decimal" placeholder="New total so far" aria-label="Update '+esc(g.label)+'" onkeydown="if(event.key===\'Enter\')zMetric('+args+',\''+g.id+'\')"><button class="btn btn-primary" onclick="zMetric('+args+',\''+g.id+'\')">Update</button></div>'); }
+  else body='<button class="btn '+(g.done?'btn-ghost':'btn-primary')+'" '+(closed?'disabled':'onclick="zTick('+args+')"')+'>'+(g.done?'Done &#10003;  (tap to undo)':'Mark done')+'</button>';
+  return '<div class="z-goalc" style="--c:'+col+'"><div class="z-gline"><span><span class="z-cd" style="--c:'+col+';display:inline-block;margin-right:6px"></span>'+esc(x.cat.name)+'</span>'+(pl&&pl.top?'<span class="z-tag push">Top 3</span>':'')+'</div><h3>'+goalLabelHtml(g.label)+'</h3>'+body+(pl&&pl.top&&pl.why?'<p class="z-note">'+esc(pl.why)+'</p>':'')+'</div>';
+}
+function zTick(catId, period, pk, idx){
+  const list=S.userGoals[gKey(catId,period,pk)]||[], g=list[idx]; if(!g || g.type==='metric') return;
+  g.done=!g.done; save(); refresh(); zAfter(g.done?'Done · +'+({monthly:25,quarterly:50,yearly:100}[period]):'', g.done && period!=='monthly');
+  if(g.done) setTimeout(()=>askLog(g.label, jrPeriodFor(period,pk), 'Nice. Log it?', 'Add “'+g.label+'” to your journal as a win?'), 900);
+}
+function zMetric(catId, period, pk, idx, gid){
+  const g=(S.userGoals[gKey(catId,period,pk)]||[])[idx], el=$('zg-'+gid); if(!g || !el) return;
+  const v=zNum(el.value); if(v==null){ toast('Type a number'); return; }
+  const was=isDone(g,pk); S.mv[mKey(g,pk)]=v; delete S.mvSrc[mKey(g,pk)]; save(); refresh();
+  const now=isDone(g,pk); zAfter(now&&!was?'Target hit!':'Updated · '+(g.target?Math.min(100,pct(v,g.target)):0)+'% of the way', now&&!was);
+}
+
+// ── COMPASS ──
+function renderCompass(){
+  zEnsure(); const c=zC(), py=zPY();
+  if(!c.theme){ $('compass-view').innerHTML='<div class="z"><button class="back-btn" onclick="showPage(\'home\')">&lsaquo; Life</button><div class="page-title">Compass</div><p class="z-note">Your compass comes from the Sabbatical Summit. Copy the sync code at Lock it in, then paste it here under Settings, Paste an update code.</p></div>'; return; }
+  const rule=String(c.rule||''), tests=[...rule.matchAll(/(First|Second|Third),\s*([\s\S]*?)(?=\s(?:Second|Third),|\sIf it fails|$)/g)].map(m=>m[2].trim().replace(/\.$/,''));
+  const ok=tests.length && tests.every((_,i)=>zYes[i]), any=tests.some((_,i)=>zYes[i]);
+  const be=(c.be||[]).map(x=>String(x).split(' — ')), no=(c.no||[]).map(x=>String(x).replace(/^-\s*/,'').split(' — '));
+  const L=c.lim||{}, used=S.lim[py]||{};
+  const lim=[['nights','Nights away from home',L.nights],['off','Full days off, marked',L.off],['peer','Trips with a peer group',L.peer],['mtg','Meetings I run each week',L.mtg]].filter(x=>zNum(x[2]));
+  $('compass-view').innerHTML='<div class="z">'+
+    '<button class="back-btn" onclick="showPage(\'home\')">&lsaquo; Life</button>'+
+    '<div class="z-theme"><small>The theme of '+esc(py)+'</small><h1>'+esc(c.theme)+'</h1>'+(c.why?'<p>'+esc(c.why)+'</p>':'')+(c.dec?'<p><b>December '+esc(py)+':</b> '+esc(c.dec)+'</p>':'')+'</div>'+
+    (be.length?'<div class="z-sec"><div class="z-sh"><h2>Who I am becoming</h2><span class="z-note">Tap a card</span></div><div class="z-flips">'+be.map((x,i)=>'<button class="z-flip'+(zFlip[i]?' open':'')+'" onclick="zFlip['+i+']=!zFlip['+i+'];renderCompass()"><b>'+esc(x[0])+'</b><small>'+(zFlip[i]&&x[1]?esc(x.slice(1).join(' — ')):'I am')+'</small></button>').join('')+'</div>'+
+      (no.length?'<p class="z-note" style="margin-top:4px">No longer</p><div class="z-chips">'+no.map(x=>'<span class="z-chip">'+esc(x[0])+'</span>').join('')+'</div>':'')+'</div>':'')+
+    (tests.length?'<div class="z-sec"><div class="z-sh"><h2>Should I say yes?</h2></div><div class="z-yes"><input id="z-ask" placeholder="What is being asked of you?" value="'+esc(zYes.ask||'')+'" oninput="zYes.ask=this.value">'+
+      tests.map((t,i)=>'<label><input type="checkbox"'+(zYes[i]?' checked':'')+' onchange="zYes['+i+']=this.checked;renderCompass()"><span>'+esc(t.charAt(0).toUpperCase()+t.slice(1))+'</span></label>').join('')+
+      '<div class="z-verdict '+(ok?'y':any?'n':'w')+'">'+(ok?'Yes. It passes all three.':any?'No. It fails a test, and the answer does not get renegotiated later.':'Tick each test it passes')+'</div><button class="btn btn-ghost" onclick="zYes={};renderCompass()">Clear</button></div></div>':'')+
+    (lim.length||zNum(L.spend)?'<div class="z-sec"><div class="z-sh"><h2>My limits for '+esc(py)+'</h2><span class="z-note">Tap + when one is used</span></div><div class="z-gauges">'+lim.map(l=>{ const u=used[l[0]]||0, cap=zNum(l[2]), p=Math.min(100,Math.round(u/cap*100));
+        return '<div class="z-gauge"><div class="z-gline"><span>'+esc(l[1])+'</span><span><b>'+u+'</b> of '+cap+'</span></div><div class="z-gbar" style="--c:'+(p>=90?'var(--hot)':'var(--ink)')+'"><i style="width:'+p+'%"></i></div><div class="z-upd"><button class="btn btn-ghost" onclick="zLim(\''+l[0]+'\',-1)" aria-label="One less">&minus;</button><button class="btn btn-primary" onclick="zLim(\''+l[0]+'\',1)" aria-label="One more">+</button></div></div>'; }).join('')+
+      (zNum(L.spend)?'<div class="z-gauge"><div class="z-gline"><span>Personal spending, each month</span><span><b>$'+esc(L.spend)+'K</b></span></div><p class="z-note">Tracked in your weekly scorecard.</p></div>':'')+'</div></div>':'')+
+    ((c.anti||[]).length?'<div class="z-sec"><div class="z-sh"><h2>Never, even if it would work</h2></div><div class="z-anti">'+c.anti.map(x=>'<div>'+esc(x)+'</div>').join('')+'</div></div>':'')+
+    ((c.bets||[]).length?'<div class="z-sec"><div class="z-sh"><h2>Bets to 2029</h2></div><div class="z-list">'+c.bets.map(x=>'<div class="z-li"><div class="z-t">'+esc(x)+'</div></div>').join('')+'</div></div>':'')+
+    (c.risk?'<div class="z-sec"><div class="z-sh"><h2>Watch for</h2></div><div class="z-be"><small>Most likely to knock you off course</small><p style="opacity:1;font-size:15.5px">'+esc(c.risk)+'</p></div></div>':'')+
+    ((c.stop||[]).length?'<div class="z-sec"><div class="z-sh"><h2>Stopped</h2></div><div class="z-chips">'+c.stop.map(x=>'<span class="z-chip">'+esc(x)+'</span>').join('')+'</div></div>':'')+
+    (c.day?'<div class="z-sec"><div class="z-sh"><h2>My Dream Day, 2036</h2></div><div class="z-list" style="padding:16px;white-space:pre-line;font-size:15.5px">'+esc(c.day)+'</div></div>':'')+
+    '<p class="z-note" style="margin-top:18px">From your Sabbatical Summit'+(S.plan.at?', '+esc(S.plan.at):'')+'. Change it there and sync again.</p>'+
+  '</div>';
+}
+function zLim(k, d){ zEnsure(); const py=zPY(), u=S.lim[py]=S.lim[py]||{}; u[k]=Math.max(0,(u[k]||0)+d); save(); renderCompass(); }
+
+// ── DREAMS ──
+function renderDreams(){
+  zEnsure(); const B=(S.plan.bucket||[]).map((b,i)=>({b,i})), lived=B.filter(x=>x.b.done).length;
+  if(!B.length){ $('dreams-view').innerHTML='<div class="z"><div class="page-title">Dreams</div><p class="z-note">Your Bucket List comes from the Sabbatical Summit. Copy the sync code at Lock it in, then paste it under Settings, Paste an update code.</p></div>'; return; }
+  const hs=[...new Set(B.map(x=>x.b.h))].sort((a,b)=>(a==='someday'?9999:Number(a))-(b==='someday'?9999:Number(b)));
+  if(zHz==null || (zHz!=='lived' && !hs.includes(zHz))) zHz = hs.includes(zPY()) ? zPY() : hs[0];
+  const show=B.filter(x=>zHz==='lived'?x.b.done:x.b.h===zHz);
+  const name=h=>h==='someday'?'Someday':(Number(h)<=new Date().getFullYear()+1?h:'By '+h);
+  $('dreams-view').innerHTML='<div class="z">'+
+    '<div class="z-theme" style="background:#378ADD"><small>Bucket List</small><h1>'+lived+'<span style="font-size:.45em;opacity:.8"> / '+B.length+'</span></h1><p>Everything you want to see, do, own and give. Tap “I lived it” when it happens.</p><div class="z-bar"><i style="width:'+Math.round(lived/B.length*100)+'%"></i></div></div>'+
+    '<div class="z-sec"><div class="z-tabs">'+hs.concat(['lived']).map(h=>'<button class="'+(zHz===h?'on':'')+'" onclick="zHz=\''+h+'\';renderDreams()">'+esc(h==='lived'?'Lived':name(h))+' · '+(h==='lived'?lived:B.filter(x=>x.b.h===h).length)+'</button>').join('')+'</div>'+
+    '<div class="z-bk">'+(show.length?show.map(x=>zDreamCard(x.b,x.i)).join(''):'<p class="z-note">Nothing here yet.</p>')+'</div></div>'+
+    '<p class="z-note" style="margin-top:18px">From your Sabbatical Summit. Change the list there and sync again; what you have lived is kept.</p></div>';
+}
+
+// ============================================================
 // SHEET, TOAST, NAVIGATION
 // ============================================================
 function openSheet(html){
@@ -2223,18 +2746,23 @@ function toast(msg, undo){
 }
 function runUndo(){ const f=toastUndo; toastUndo=null; $('toast').classList.remove('on'); if(f) f(); }
 
-let currentPage = 'home';
+let currentPage = 'today';
+const PAGES = ['today','sprint','home','compass','dreams','weekly','journal','report'];
+const NAV_OF = {today:'today', sprint:'sprint', home:'home', compass:'home', report:'home', dreams:'dreams', journal:'journal', weekly:'today'};
 function showPage(p){
-  if(p==='home' && currentPage==='home' && activeCat!=null) activeCat = null;   // tapping Life Plan again goes back to the overview
+  if(p==='home' && currentPage==='home' && activeCat!=null) activeCat = null;   // tapping Life again goes back to the overview
   currentPage = p;
-  ['home','weekly','journal','report'].forEach(x=>{
-    $('page-'+x).classList.toggle('on', x===p);
-    $('nav-'+x).classList.toggle('on', x===p);
-  });
+  PAGES.forEach(x=>{ $('page-'+x).classList.toggle('on', x===p); const n=$('nav-'+x); if(n) n.classList.toggle('on', NAV_OF[p]===x); });
+  $('fab').classList.toggle('on', p==='today' || p==='sprint');
   refresh(); window.scrollTo(0,0);
 }
 function refresh(){
-  if(currentPage==='home') renderHome();
+  zEnsure();
+  if(currentPage==='today') renderToday();
+  else if(currentPage==='sprint') renderSprint();
+  else if(currentPage==='home') renderHome();
+  else if(currentPage==='compass') renderCompass();
+  else if(currentPage==='dreams') renderDreams();
   else if(currentPage==='weekly') renderWeekly();
   else if(currentPage==='journal') renderJournal();
   else renderReport();
